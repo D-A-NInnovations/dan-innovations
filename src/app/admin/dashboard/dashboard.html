@@ -1,0 +1,131 @@
+<div class="dashboard-page">
+
+    <header class="dashboard-header">
+        <div>
+            <span class="eyebrow">OVERVIEW</span>
+            <h1>Dashboard</h1>
+            <p>Welcome back, {{ admin()?.name || admin()?.email }}.</p>
+        </div>
+
+        <button class="refresh-button" type="button" (click)="loadDashboard()" [disabled]="loading()">
+            ↻ {{ loading() ? 'Refreshing...' : 'Refresh' }}
+        </button>
+    </header>
+
+    @if (errorMessage()) {
+    <div class="error-banner" role="alert">
+        {{ errorMessage() }}
+    </div>
+    }
+
+    @if (loading()) {
+    <div class="loading-state">
+        Loading dashboard statistics...
+    </div>
+    } @else {
+
+    <section class="stats-grid">
+
+        <article class="stat-card">
+            <span>Services</span>
+            <strong>{{ stats().services }}</strong>
+            <a routerLink="/admin/services">Manage services →</a>
+        </article>
+
+        <article class="stat-card">
+            <span>Technologies</span>
+            <strong>{{ stats().technologies }}</strong>
+            <a routerLink="/admin/technologies">Manage technologies →</a>
+        </article>
+
+        <article class="stat-card">
+            <span>Projects</span>
+            <strong>{{ stats().projects }}</strong>
+            <a routerLink="/admin/portfolio">Manage portfolio →</a>
+        </article>
+
+        <article class="stat-card">
+            <span>Total enquiries</span>
+            <strong>{{ stats().enquiries }}</strong>
+            <a routerLink="/admin/enquiries">View enquiries →</a>
+        </article>
+
+        <article class="stat-card">
+            <span>New enquiries</span>
+            <strong>{{ stats().newEnquiries }}</strong>
+            <a routerLink="/admin/enquiries">Review new →</a>
+        </article>
+
+        <article class="stat-card">
+            <span>Team members</span>
+            <strong>{{ stats().team }}</strong>
+            <a routerLink="/admin/team">Manage team →</a>
+        </article>
+
+        <article class="stat-card">
+            <span>Job openings</span>
+            <strong>{{ stats().careers }}</strong>
+            <a routerLink="/admin/careers">Manage careers →</a>
+        </article>
+
+        <article class="stat-card">
+            <span>Applications</span>
+            <strong>{{ stats().applications }}</strong>
+            <a routerLink="/admin/careers">Review applications →</a>
+        </article>
+
+    </section>
+
+    <section class="recent-section">
+
+        <div class="section-heading">
+            <div>
+                <span class="eyebrow">LATEST ACTIVITY</span>
+                <h2>Recent enquiries</h2>
+            </div>
+
+            <a routerLink="/admin/enquiries">View all →</a>
+        </div>
+
+        @if (recentEnquiries().length) {
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Subject</th>
+                        <th>Status</th>
+                        <th>Date</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @for (item of recentEnquiries(); track item.id) {
+                    <tr>
+                        <td>{{ item.name }}</td>
+                        <td>{{ item.email }}</td>
+                        <td>{{ item.subject }}</td>
+                        <td>
+                            <span class="status">
+                                {{ item.status }}
+                            </span>
+                        </td>
+                        <td>{{ item.created_at | date:'mediumDate' }}</td>
+                    </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+        } @else {
+        <div class="empty-state">
+            No enquiries received yet.
+        </div>
+        }
+
+    </section>
+    }
+
+</div>

@@ -1,0 +1,41 @@
+<header class="navbar">
+    <div class="container navbar-inner">
+
+        <a routerLink="/" class="brand" aria-label="NAD Innovations Home" (click)="closeMenu()">
+
+            <span class="brand-icon">N</span>
+
+            <span class="brand-content">
+                <strong>NAD</strong>
+                <small>INNOVATIONS</small>
+            </span>
+        </a>
+
+        <nav id="main-navigation" class="navigation" [class.open]="menuOpen()" aria-label="Main navigation">
+
+            <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact:true}"
+                (click)="closeMenu()">Home</a>
+
+            <a routerLink="/services" routerLinkActive="active" (click)="closeMenu()">Services</a>
+
+            <a routerLink="/technologies" routerLinkActive="active" (click)="closeMenu()">Technologies</a>
+
+            <a routerLink="/portfolio" routerLinkActive="active" (click)="closeMenu()">Portfolio</a>
+
+            <a routerLink="/contact" routerLinkActive="active" (click)="closeMenu()">Contact</a>
+
+            <a routerLink="/contact" class="nav-cta" (click)="closeMenu()">
+                Let's Talk <span>↗</span>
+            </a>
+        </nav>
+
+        <button type="button" class="menu-toggle" (click)="toggleMenu()" [attr.aria-expanded]="menuOpen()"
+            aria-controls="main-navigation" [attr.aria-label]="menuOpen() ? 'Close menu' : 'Open menu'">
+
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+    </div>
+</header>

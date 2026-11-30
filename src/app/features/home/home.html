@@ -1,0 +1,307 @@
+<main class="home-page">
+
+    @if (isLoading()) {
+    <section class="home-loading">
+        <div class="loading-logo">N</div>
+        <span class="loading-rule"></span>
+        <p>PREPARING SOMETHING EXCEPTIONAL</p>
+    </section>
+    } @else if (hasError()) {
+    <section class="home-error container">
+        <span class="eyebrow">A MOMENTARY INTERRUPTION</span>
+        <h1>Let's try that again.</h1>
+        <p>We couldn't load the homepage content right now.</p>
+        <button class="button button-gold" (click)="retryLoading()">
+            Reload homepage <span>↗</span>
+        </button>
+    </section>
+    } @else {
+
+    <!-- HERO -->
+    <section class="hero-section">
+        <div class="hero-grid"></div>
+        <div class="hero-orb hero-orb-one"></div>
+        <div class="hero-orb hero-orb-two"></div>
+
+        <div class="container hero-container">
+
+            <div class="hero-content">
+                <div class="eyebrow hero-eyebrow">
+                    <span class="eyebrow-line"></span>
+                    {{ hero().eyebrow || 'INNOVATION MEETS EXCELLENCE' }}
+                </div>
+
+                <h1>
+                    {{ hero().title || 'Building Digital Experiences That Inspire.' }}
+                    @if (hero().highlight) {
+                    <span class="hero-highlight">{{ hero().highlight }}</span>
+                    }
+                </h1>
+
+                <p class="hero-description">
+                    {{ hero().description }}
+                </p>
+
+                <div class="hero-actions">
+                    <a class="button button-gold" [routerLink]="hero().primary_button_link || '/contact'">
+                        {{ hero().primary_button || 'Start a Project' }}
+                        <span>↗</span>
+                    </a>
+
+                    <a class="button button-outline" [routerLink]="hero().secondary_button_link || '/portfolio'">
+                        {{ hero().secondary_button || 'Explore Our Work' }}
+                        <span>→</span>
+                    </a>
+                </div>
+
+                <div class="hero-note">
+                    <span class="status-dot"></span>
+                    {{ hero().bottom_text || 'Technology with purpose. Innovation with impact.' }}
+                </div>
+            </div>
+
+            <div class="hero-visual">
+                <div class="hero-visual-orbit orbit-a"></div>
+                <div class="hero-visual-orbit orbit-b"></div>
+
+                <div class="hero-image-frame">
+                    @if (hero().image_url) {
+                    <img [src]="hero().image_url" alt="Creative technology team collaborating on digital solutions"
+                        fetchpriority="high">
+                    } @else {
+                    <div class="hero-image-placeholder">
+                        <span>N</span>
+                        <small>INNOVATE · CREATE · ELEVATE</small>
+                    </div>
+                    }
+
+                    <div class="hero-image-gradient"></div>
+
+                    <div class="hero-image-label">
+                        <span>01</span>
+                        <span>IDEAS INTO IMPACT</span>
+                    </div>
+                </div>
+
+                <div class="hero-floating-card">
+                    <span class="floating-icon">✦</span>
+                    <div>
+                        <strong>Built for What's Next</strong>
+                        <small>Ideas. Technology. Impact.</small>
+                    </div>
+                </div>
+
+                <span class="hero-vertical-label">NAD INNOVATIONS / DIGITAL FUTURE</span>
+            </div>
+
+        </div>
+
+        <div class="hero-bottom container">
+            <span>SCROLL TO EXPLORE</span>
+            <span class="scroll-track"><i></i></span>
+            <span>01 — 04</span>
+        </div>
+    </section>
+
+
+    <!-- ABOUT -->
+    <section class="about-section section-padding">
+        <div class="container">
+
+            <div class="section-topline">
+                <span class="eyebrow">01 — ABOUT NAD</span>
+                <span class="section-topline-note">A TECHNOLOGY-DRIVEN VISION</span>
+            </div>
+
+            <div class="about-intro">
+                <div class="about-heading">
+                    <span class="eyebrow about-eyebrow">
+                        {{ about().eyebrow || 'WHO WE ARE' }}
+                    </span>
+                    <h2>{{ about().title }}</h2>
+                    <span class="heading-accent"></span>
+                </div>
+
+                <div class="about-copy">
+                    <p class="about-lead">{{ about().description }}</p>
+                    <p>{{ about().secondary_description }}</p>
+
+                    <a class="text-link" [routerLink]="about().button_link || '/team'">
+                        {{ about().button_text || 'Discover Our Story' }}
+                        <span>↗</span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="about-image-wrap">
+                @if (about().image_url) {
+                <img [src]="about().image_url" alt="Team collaborating on innovative digital solutions" loading="lazy">
+                } @else {
+                <div class="about-image-placeholder">
+                    <span>N</span>
+                    <small>BUILT ON INNOVATION</small>
+                </div>
+                }
+
+                <div class="about-image-overlay"></div>
+
+                <div class="about-image-caption">
+                    <span class="caption-line"></span>
+                    {{ about().caption || 'Driven by Innovation' }}
+                </div>
+
+                <span class="about-image-number">NAD / 001</span>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- MISSION AND VISION -->
+    <section class="purpose-section">
+        <div class="container">
+
+            <div class="purpose-heading">
+                <div>
+                    <span class="eyebrow">02 — OUR PURPOSE</span>
+                    <h2>Driven by purpose.<br><span>Defined by possibility.</span></h2>
+                </div>
+                <p>
+                    Every meaningful solution begins with a clear purpose
+                    and a vision for something better.
+                </p>
+            </div>
+
+            <div class="purpose-grid">
+
+                <article class="purpose-card">
+                    <div class="purpose-card-header">
+                        <span class="purpose-number">01</span>
+                        <span class="purpose-icon">✳</span>
+                    </div>
+
+                    <div class="purpose-card-body">
+                        <span class="eyebrow">OUR MISSION</span>
+                        <h3>What Drives Us.</h3>
+                        <p>{{ about().mission }}</p>
+                    </div>
+
+                    <span class="purpose-watermark">M</span>
+                </article>
+
+                <article class="purpose-card purpose-card-featured">
+                    <div class="purpose-card-header">
+                        <span class="purpose-number">02</span>
+                        <span class="purpose-icon">◎</span>
+                    </div>
+
+                    <div class="purpose-card-body">
+                        <span class="eyebrow">OUR VISION</span>
+                        <h3>Where We Aspire.</h3>
+                        <p>{{ about().vision }}</p>
+                    </div>
+
+                    <span class="purpose-watermark">V</span>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- STATISTICS -->
+    @if (statistics().length > 0) {
+    <section class="stats-section">
+        <div class="container">
+
+            <div class="stats-heading">
+                <span class="eyebrow">03 — OUR COMMITMENT</span>
+                <h2>Progress that speaks for itself.</h2>
+            </div>
+
+            <div class="stats-grid">
+                @for (stat of statistics(); track stat.label; let i = $index) {
+                <article class="stat-item">
+                    <span class="stat-number">0{{ i + 1 }}</span>
+                    <strong>{{ stat.value }}</strong>
+                    <span class="stat-label">{{ stat.label }}</span>
+                </article>
+                }
+            </div>
+
+        </div>
+    </section>
+    }
+
+
+    <!-- WHY NAD -->
+    <section class="why-section section-padding">
+        <div class="container why-layout">
+
+            <div class="why-intro">
+                <span class="eyebrow">
+                    {{ whyChooseUs().eyebrow || '04 — WHY CHOOSE US' }}
+                </span>
+
+                <h2>{{ whyChooseUs().title || 'Technology That Moves Your Business Forward.' }}</h2>
+
+                <p>
+                    {{ whyChooseUs().description || 'We deliver more than software. We build reliable digital
+                    partnerships.' }}
+                </p>
+
+                <a routerLink="/contact" class="text-link">
+                    Let's build together <span>↗</span>
+                </a>
+
+                <span class="why-watermark">N</span>
+            </div>
+
+            <div class="why-list">
+                @for (item of whyChooseUs().items || []; track item.title; let i = $index) {
+                <article class="why-item">
+                    <span class="why-index">0{{ i + 1 }}</span>
+
+                    <div class="why-item-content">
+                        <h3>{{ item.title }}</h3>
+                        <p>{{ item.description }}</p>
+                    </div>
+
+                    <span class="why-arrow">↗</span>
+                </article>
+                }
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- SIMPLE CONTACT CTA -->
+    <section class="contact-cta">
+        <div class="container">
+            <div class="contact-cta-content">
+
+                <span class="eyebrow">LET'S BUILD SOMETHING MEANINGFUL</span>
+
+                <h2>
+                    Have an Idea?
+                    <span>Let's Make It Happen.</span>
+                </h2>
+
+                <p>
+                    Every great innovation begins with a conversation.
+                    Tell us what you have in mind.
+                </p>
+
+                <a routerLink="/contact" class="cta-button">
+                    Start a Conversation
+                    <span>↗</span>
+                </a>
+
+            </div>
+        </div>
+    </section>
+
+    }
+
+</main>

@@ -1,0 +1,48 @@
+/* =====================================================
+   NAD INNOVATIONS
+   PUBLIC WEBSITE LAYOUT
+   ===================================================== */
+
+:host {
+    display: flex;
+    flex-direction: column;
+
+    min-height: 100vh;
+    width: 100%;
+
+    background: var(--color-background);
+    color: var(--color-text);
+}
+
+/* ================= MAIN CONTENT ================= */
+
+main {
+    display: block;
+    flex: 1 0 auto;
+    width: 100%;
+    min-width: 0;
+
+    position: relative;
+}
+
+/* ================= PAGE TRANSITIONS ================= */
+
+main router-outlet {
+    display: contents;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media (max-width: 768px) {
+    main {
+        overflow-x: clip;
+    }
+}
+
+/* ================= ACCESSIBILITY ================= */
+
+@media (prefers-reduced-motion: reduce) {
+    :host {
+        scroll-behavior: auto;
+    }
+}

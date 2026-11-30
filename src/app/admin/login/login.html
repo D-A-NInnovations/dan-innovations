@@ -1,0 +1,64 @@
+<div class="login-page">
+
+    <div class="login-background"></div>
+
+    <section class="login-card">
+
+        <a routerLink="/" class="brand">
+            <span class="brand-mark">N</span>
+
+            <span class="brand-name">
+                <strong>NAD</strong>
+                <small>INNOVATIONS</small>
+            </span>
+        </a>
+
+        <div class="login-heading">
+            <span class="eyebrow">SECURE ADMINISTRATION</span>
+
+            <h1>Welcome back</h1>
+
+            <p>
+                Enter your registered administrator email.
+                We'll send you a secure sign-in link.
+            </p>
+        </div>
+
+        <form (ngSubmit)="sendMagicLink()">
+
+            <label for="email">Email address</label>
+
+            <input id="email" type="email" name="email" [(ngModel)]="email" placeholder="admin@example.com"
+                autocomplete="email" required [disabled]="loading()" />
+
+            <button type="submit" class="primary-button" [disabled]="loading()">
+                {{ loading() ? 'Sending link...' : 'Send Sign-in Link' }}
+                <span>→</span>
+            </button>
+
+        </form>
+
+        @if (errorMessage()) {
+        <div class="message error-message" role="alert">
+            {{ errorMessage() }}
+        </div>
+        }
+
+        @if (successMessage()) {
+        <div class="message success-message" role="status">
+            {{ successMessage() }}
+        </div>
+        }
+
+        <div class="login-footer">
+            <span class="security-icon">◈</span>
+            Secure authentication powered by Supabase
+        </div>
+
+    </section>
+
+    <p class="copyright">
+        © {{ currentYear }} NAD Innovations. All rights reserved.
+    </p>
+
+</div>

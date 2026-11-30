@@ -1,0 +1,74 @@
+<div class="admin-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="admin-sidebar">
+
+        <a routerLink="/admin/dashboard" class="admin-brand">
+            <span class="brand-icon">N</span>
+            <span class="brand-content">
+                <strong>NAD</strong>
+                <small>ADMINISTRATION</small>
+            </span>
+        </a>
+
+        <div class="sidebar-section">
+            MAIN MENU
+        </div>
+
+        <nav class="sidebar-navigation">
+
+            <a routerLink="/admin/dashboard" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+                Dashboard
+            </a>
+
+            <a routerLink="/admin/services" routerLinkActive="active">
+                Services
+            </a>
+
+            <a routerLink="/admin/technologies" routerLinkActive="active">
+                Technologies
+            </a>
+
+            <a routerLink="/admin/portfolio" routerLinkActive="active">
+                Portfolio
+            </a>
+
+            <a routerLink="/admin/enquiries" routerLinkActive="active">
+                Enquiries
+            </a>
+
+            <a routerLink="/admin/team" routerLinkActive="active">
+                Our Team
+            </a>
+
+            <a routerLink="/admin/careers" routerLinkActive="active">
+                Careers
+            </a>
+
+            <a routerLink="/admin/settings" routerLinkActive="active">
+                Settings
+            </a>
+
+        </nav>
+
+        <div class="sidebar-footer">
+            NAD Innovations © 2026
+        </div>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="admin-main">
+
+        <header class="admin-header">
+            <span>Administration Panel</span>
+            <span class="header-brand">NAD INNOVATIONS</span>
+        </header>
+
+        <section class="admin-content">
+            <router-outlet />
+        </section>
+
+    </main>
+
+</div>

@@ -1,0 +1,151 @@
+.admin-layout {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 250px minmax(0, 1fr);
+    background: var(--color-background);
+}
+
+.sidebar {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    padding: 28px 18px;
+    background: #0c120e;
+    border-right: 1px solid var(--color-border);
+}
+
+.admin-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 45px;
+}
+
+.brand-mark {
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--color-gold);
+    border-radius: 8px;
+    color: var(--color-gold);
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.admin-brand strong,
+.admin-brand small {
+    display: block;
+}
+
+.admin-brand strong {
+    font-size: 18px;
+    letter-spacing: 2px;
+}
+
+.admin-brand small {
+    margin-top: 4px;
+    font-size: 9px;
+    color: var(--color-gold);
+    letter-spacing: 2px;
+}
+
+.menu-label {
+    margin-bottom: 15px;
+    padding-left: 12px;
+    color: var(--color-muted);
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+nav {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+nav a {
+    padding: 12px;
+    border-radius: 7px;
+    color: var(--color-muted);
+    font-size: 13px;
+    transition: 0.2s;
+}
+
+nav a:hover,
+nav a.active {
+    background: var(--color-forest);
+    color: var(--color-gold);
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+    padding-top: 20px;
+    border-top: 1px solid var(--color-border);
+    color: var(--color-muted);
+    font-size: 10px;
+}
+
+.admin-main {
+    min-width: 0;
+}
+
+.admin-header {
+    height: 75px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-inline: 30px;
+    border-bottom: 1px solid var(--color-border);
+    color: var(--color-text);
+    font-size: 13px;
+}
+
+.admin-brand-label {
+    color: var(--color-gold);
+    letter-spacing: 2px;
+    font-size: 10px;
+}
+
+.admin-page {
+    padding: 30px;
+}
+
+@media(max-width: 768px) {
+    .admin-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .sidebar {
+        position: relative;
+        height: auto;
+        padding: 18px;
+    }
+
+    .admin-brand {
+        margin-bottom: 18px;
+    }
+
+    nav {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    nav a {
+        padding: 9px;
+    }
+
+    .sidebar-bottom {
+        display: none;
+    }
+
+    .admin-page {
+        padding: 18px;
+    }
+
+    .admin-header {
+        padding-inline: 18px;
+    }
+}
