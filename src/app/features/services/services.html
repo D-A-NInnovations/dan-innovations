@@ -1,1 +1,167 @@
-<p>services works!</p>
+<div class="services-page">
+
+    <!-- PAGE HERO -->
+    <section class="services-hero">
+        <div class="hero-glow"></div>
+
+        <div class="container hero-container">
+
+            <span class="eyebrow">
+                <span class="eyebrow-line"></span>
+                WHAT WE DO
+            </span>
+
+            <h1>
+                Technology that
+                <span>moves you forward.</span>
+            </h1>
+
+            <p>
+                We combine innovative thinking, engineering excellence and
+                modern technology to create digital solutions that make
+                a meaningful difference.
+            </p>
+
+            <div class="hero-meta">
+                <span>01 — OUR SERVICES</span>
+                <span>IDEAS. TECHNOLOGY. IMPACT.</span>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- SERVICES LIST -->
+    <section class="services-section">
+        <div class="container">
+
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">OUR EXPERTISE</span>
+
+                    <h2>
+                        Solutions built around
+                        <span>your ambitions.</span>
+                    </h2>
+                </div>
+
+                <p>
+                    From concept to execution, we deliver reliable digital
+                    experiences designed to support your business goals.
+                </p>
+            </div>
+
+
+            @if (isLoading) {
+            <div class="services-grid skeleton-grid">
+
+                @for (item of [1, 2, 3, 4, 5, 6]; track item) {
+                <div class="service-skeleton">
+                    <div class="skeleton-number"></div>
+                    <div class="skeleton-image"></div>
+                    <div class="skeleton-title"></div>
+                    <div class="skeleton-description"></div>
+                    <div class="skeleton-description short"></div>
+                </div>
+                }
+
+            </div>
+            }
+            @else if (hasError) {
+            <div class="services-state">
+                <h3>We couldn't load our services.</h3>
+                <p>Please check your connection and try again.</p>
+                <button class="retry-button" (click)="retryLoading()">
+                    Try Again ↗
+                </button>
+            </div>
+            }
+            @else if (services.length === 0) {
+            <div class="services-state">
+                <h3>Our services are coming soon.</h3>
+                <p>We're preparing something exceptional.</p>
+            </div>
+            }
+            <!-- SERVICE CARDS -->
+            @else {
+            <div class="services-grid">
+
+                @for (service of services; track service.id; let i = $index) {
+
+                <article class="service-card">
+
+                    <div class="service-card-top">
+                        <span class="service-number">
+                            {{ (i + 1).toString().padStart(2, '0') }}
+                        </span>
+
+                        <span class="service-arrow">↗</span>
+                    </div>
+
+                    <div class="service-image">
+
+                        @if (service.image_url) {
+                        <img [src]="service.image_url" [alt]="service.title" loading="lazy">
+                        } @else {
+                        <div class="image-placeholder">
+                            <span>{{ service.title.charAt(0) }}</span>
+                        </div>
+                        }
+
+                        <div class="image-overlay"></div>
+
+                    </div>
+
+                    <div class="service-content">
+
+                        <h3>{{ service.title }}</h3>
+
+                        <p>{{ service.description }}</p>
+
+                        <a routerLink="/contact" [queryParams]="{ service: service.title }" class="service-link">
+
+                            Discuss this service
+                            <span>↗</span>
+
+                        </a>
+
+                    </div>
+
+                </article>
+
+                }
+
+            </div>
+            }
+
+        </div>
+    </section>
+
+    <!-- CONTACT CTA -->
+    <section class="services-cta">
+        <div class="container">
+
+            <div class="cta-content">
+
+                <span class="eyebrow">HAVE A PROJECT IN MIND?</span>
+
+                <h2>
+                    Let's create
+                    <span>something extraordinary.</span>
+                </h2>
+
+                <p>
+                    Have an idea or looking for the right technology partner?
+                    Let's start a conversation.
+                </p>
+
+                <a routerLink="/contact" class="cta-button">
+                    Start a Conversation
+                    <span>↗</span>
+                </a>
+
+            </div>
+
+        </div>
+    </section>
+
+</div>

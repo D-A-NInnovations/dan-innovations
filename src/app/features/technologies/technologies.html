@@ -1,1 +1,230 @@
-<p>technologies works!</p>
+<div class="technologies-page">
+
+    <!-- HERO -->
+    <section class="technology-hero">
+        <div class="container">
+
+            <div class="hero-topline">
+                <span class="eyebrow">
+                    <span class="eyebrow-line"></span>
+                    OUR TECHNOLOGY ECOSYSTEM
+                </span>
+                <span class="hero-index">01 / TECHNOLOGIES</span>
+            </div>
+
+            <div class="hero-content">
+                <div>
+                    <h1>
+                        Technology that
+                        <span>moves ideas forward.</span>
+                    </h1>
+                </div>
+
+                <div class="hero-description">
+                    <p>
+                        We bring together powerful programming languages, modern
+                        frameworks and reliable infrastructure to create meaningful
+                        digital experiences.
+                    </p>
+
+                    <a routerLink="/contact" class="text-link">
+                        Let's build something <span>↗</span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="hero-bottom">
+                <span>ENGINEERED FOR PERFORMANCE</span>
+                <span>DESIGNED FOR THE FUTURE ↘</span>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- TECHNOLOGY STACK -->
+    <section class="technology-section">
+        <div class="container">
+
+            <div class="section-heading">
+                <div>
+                    <span class="section-label">02 — WHAT WE WORK WITH</span>
+                    <h2>
+                        Our technology
+                        <span>stack.</span>
+                    </h2>
+                </div>
+
+                <p>
+                    The right technology makes all the difference.
+                    Explore the tools and platforms behind our digital solutions.
+                </p>
+            </div>
+
+            <!-- STATS -->
+            @if (!isLoading && !hasError && technologies.length > 0) {
+            <div class="technology-stats">
+
+                <div class="stat-item">
+                    <span class="stat-number">{{ technologyCount }}</span>
+                    <span class="stat-label">Technologies</span>
+                </div>
+
+                <div class="stat-item">
+                    <span class="stat-number">{{ categoryCount }}</span>
+                    <span class="stat-label">Technology Domains</span>
+                </div>
+
+                <div class="stat-item">
+                    <span class="stat-number">∞</span>
+                    <span class="stat-label">Possibilities</span>
+                </div>
+
+            </div>
+            }
+
+            <!-- FILTER TOOLBAR -->
+            @if (!isLoading && !hasError && technologies.length > 0) {
+            <div class="technology-toolbar">
+
+                <div class="category-filters">
+                    @for (category of categories; track category) {
+                    <button type="button" [class.active]="selectedCategory === category"
+                        (click)="selectCategory(category)">
+                        {{ category }}
+                    </button>
+                    }
+                </div>
+
+                <label class="search-box">
+                    <span class="search-icon">⌕</span>
+                    <input type="search" placeholder="Find a technology..." [(ngModel)]="searchTerm"
+                        aria-label="Search technologies">
+                    @if (searchTerm) {
+                    <button type="button" class="clear-search" (click)="searchTerm = ''" aria-label="Clear search">
+                        ×
+                    </button>
+                    }
+                </label>
+
+            </div>
+
+            <div class="results-line">
+                <span>TECHNOLOGY DIRECTORY</span>
+                <span>{{ filteredTechnologies.length }} RESULTS</span>
+            </div>
+            }
+
+            <!-- LOADING -->
+            @if (isLoading) {
+            <div class="technology-grid">
+                @for (item of [1,2,3,4,5,6,7,8]; track item) {
+                <div class="technology-skeleton">
+                    <div class="skeleton-top"></div>
+                    <div class="skeleton-icon"></div>
+                    <div class="skeleton-title"></div>
+                    <div class="skeleton-category"></div>
+                </div>
+                }
+            </div>
+            }
+
+            <!-- ERROR -->
+            @else if (hasError) {
+            <div class="technology-state">
+                <span class="state-icon">!</span>
+                <h3>Something went wrong</h3>
+                <p>We couldn't retrieve the technology directory.</p>
+                <button type="button" (click)="retryLoading()">
+                    Try Again ↗
+                </button>
+            </div>
+            }
+
+            <!-- EMPTY DATABASE -->
+            @else if (technologies.length === 0) {
+            <div class="technology-state">
+                <span class="state-icon">◇</span>
+                <h3>Our technology stack is being updated</h3>
+                <p>Please check back soon.</p>
+            </div>
+            }
+
+            <!-- NO SEARCH RESULTS -->
+            @else if (filteredTechnologies.length === 0) {
+            <div class="technology-state">
+                <span class="state-icon">⌕</span>
+                <h3>No technologies found</h3>
+                <p>Try another keyword or choose a different category.</p>
+                <button type="button" (click)="resetFilters()">
+                    Reset Filters
+                </button>
+            </div>
+            }
+
+            <!-- TECHNOLOGY CARDS -->
+            @else {
+            <div class="technology-grid">
+
+                @for (technology of filteredTechnologies; track technology.id) {
+                <article class="technology-card">
+
+                    <div class="card-top">
+                        <span class="card-dot"></span>
+                        <span class="card-category">
+                            {{ technology.category }}
+                        </span>
+                    </div>
+
+                    <div class="technology-icon">
+                        @if (technology.icon_url) {
+                        <img [src]="technology.icon_url" [alt]="technology.name + ' logo'" loading="lazy"
+                            decoding="async">
+                        } @else {
+                        <span class="fallback-icon">
+                            {{ technology.name.charAt(0).toUpperCase() }}
+                        </span>
+                        }
+                    </div>
+
+                    <div class="technology-info">
+                        <h3>{{ technology.name }}</h3>
+                        <span>TECHNOLOGY <span class="card-arrow">↗</span></span>
+                    </div>
+
+                </article>
+                }
+
+            </div>
+            }
+
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="technology-cta">
+        <div class="container">
+
+            <div class="cta-content">
+                <div class="cta-decoration">NAD / INNOVATION</div>
+
+                <span class="section-label">03 — LET'S CREATE WHAT'S NEXT</span>
+
+                <h2>
+                    Have an idea?
+                    <span>Let's make it real.</span>
+                </h2>
+
+                <p>
+                    From choosing the right technology to delivering the final
+                    product, we're ready to help bring your vision to life.
+                </p>
+
+                <a routerLink="/contact" class="cta-button">
+                    Start a Project <span>↗</span>
+                </a>
+            </div>
+
+        </div>
+    </section>
+
+</div>

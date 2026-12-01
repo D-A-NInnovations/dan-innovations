@@ -43,15 +43,40 @@
                 </p>
 
                 <div class="hero-actions">
-                    <a class="button button-gold" [routerLink]="hero().primary_button_link || '/contact'">
-                        {{ hero().primary_button || 'Start a Project' }}
-                        <span>↗</span>
+
+                    <!-- Primary CTA: Explore Services -->
+                    <a class="button button-gold hero-btn hero-btn-primary"
+                        [routerLink]="hero().primary_button_link || '/services'">
+
+                        <span class="button-label">
+                            {{ hero().primary_button || 'Explore Our Services' }}
+                        </span>
+
+                        <span class="button-icon">↗</span>
                     </a>
 
-                    <a class="button button-outline" [routerLink]="hero().secondary_button_link || '/portfolio'">
-                        {{ hero().secondary_button || 'Explore Our Work' }}
-                        <span>→</span>
+                    <!-- Secondary CTA: Explore Portfolio -->
+                    <a class="button button-outline hero-btn hero-btn-secondary"
+                        [routerLink]="hero().portfolio_button_link || '/portfolio'">
+
+                        <span class="button-label">
+                            {{ hero().portfolio_button || 'Explore Our Works' }}
+                        </span>
+
+                        <span class="button-icon">↗</span>
                     </a>
+
+                    <!-- Tertiary CTA: Start a Project -->
+                    <a class="button button-text hero-btn hero-btn-tertiary"
+                        [routerLink]="hero().secondary_button_link || '/contact'">
+
+                        <span class="button-label">
+                            {{ hero().secondary_button || 'Start a Project' }}
+                        </span>
+
+                        <span class="button-icon">→</span>
+                    </a>
+
                 </div>
 
                 <div class="hero-note">

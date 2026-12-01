@@ -1,1 +1,454 @@
-<p>contact works!</p>
+<main class="contact-page">
+
+    <!-- ================= HERO ================= -->
+    <section class="contact-hero">
+        <div class="hero-grid"></div>
+        <div class="hero-orb hero-orb-one"></div>
+        <div class="hero-orb hero-orb-two"></div>
+
+        <div class="container hero-content">
+            <div class="eyebrow">
+                <span class="eyebrow-line"></span>
+                CONNECT WITH NAD
+                <span class="eyebrow-line"></span>
+            </div>
+
+            <h1>
+                Let's start a
+                <span>conversation.</span>
+            </h1>
+
+            <p>
+                Have an idea, a challenge, or a project in mind?
+                We'd love to hear about it. Let's turn your vision
+                into something meaningful.
+            </p>
+
+            <a routerLink="/contact" fragment="contact-details" class="hero-link">
+                EXPLORE CONTACT DETAILS
+                <span>↓</span>
+            </a>
+        </div>
+
+        <div class="hero-bottom">
+            <span>INNOVATE</span>
+            <span class="hero-bottom-line"></span>
+            <span>CREATE</span>
+            <span class="hero-bottom-line"></span>
+            <span>ELEVATE</span>
+        </div>
+    </section>
+
+    <!-- ================= MAIN CONTACT ================= -->
+    <section class="contact-main section-padding" id="contact-details">
+        <div class="container">
+
+            <div class="section-heading">
+                <div>
+                    <span class="section-label">GET IN TOUCH</span>
+                    <h2>
+                        We'd love to hear
+                        <span>from you.</span>
+                    </h2>
+                </div>
+
+                <p>
+                    Whether you're looking for a technology partner,
+                    exploring an idea, or simply want to say hello —
+                    our team is ready to connect.
+                </p>
+            </div>
+
+            @if (isLoading) {
+            <div class="loading-state">
+                <span class="loader"></span>
+                <p>Loading contact information...</p>
+            </div>
+            } @else if (hasError) {
+            <div class="error-state">
+                <span class="error-symbol">!</span>
+                <h3>Unable to load contact information</h3>
+                <p>Please check your connection and try again.</p>
+                <button type="button" class="gold-button" (click)="loadPageData()">
+                    TRY AGAIN <span>↗</span>
+                </button>
+            </div>
+            } @else {
+
+            <div class="contact-layout">
+
+                <!-- CONTACT INFORMATION -->
+                <div class="contact-information">
+
+                    <div class="information-header">
+                        <span class="section-label">CONTACT INFORMATION</span>
+                        <h3>Let's make something<br /><span>remarkable together.</span></h3>
+                        <p>
+                            Reach out through any of the channels below.
+                            We'll be happy to discuss your requirements.
+                        </p>
+                    </div>
+
+                    <div class="information-list">
+
+                        @if (contact?.email) {
+                        <a class="information-card" [href]="'mailto:' + contact!.email">
+                            <span class="info-icon">
+                                <svg viewBox="0 0 24 24" aria-hidden="true">
+                                    <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+                                    <path d="m3 7 9 6 9-6"></path>
+                                </svg>
+                            </span>
+
+                            <span class="info-copy">
+                                <small>EMAIL US</small>
+                                <strong>{{ contact!.email }}</strong>
+                                <em>Send us an email ↗</em>
+                            </span>
+                        </a>
+                        }
+
+                        @if (contact?.phone) {
+                        <a class="information-card" [href]="'tel:' + phoneLink">
+                            <span class="info-icon">
+                                <svg viewBox="0 0 24 24" aria-hidden="true">
+                                    <path
+                                        d="M21 16.5v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.4 19.4 0 0 1-6-6A19.8 19.8 0 0 1 1.1 3.8 2 2 0 0 1 3.1 1.6h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L7 9.6a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2z">
+                                    </path>
+                                </svg>
+                            </span>
+
+                            <span class="info-copy">
+                                <small>CALL US</small>
+                                <strong>{{ contact!.phone }}</strong>
+                                <em>Give us a call ↗</em>
+                            </span>
+                        </a>
+                        }
+
+                        @if (contact?.whatsapp) {
+                        <a class="information-card" [href]="whatsappLink" target="_blank" rel="noopener noreferrer">
+                            <span class="info-icon">
+                                <svg viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M20.5 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20l1.2-4.7A8.5 8.5 0 1 1 20.5 11.5Z">
+                                    </path>
+                                    <path d="M8.5 8.2c.4 2.5 2.1 4.2 4.6 5"></path>
+                                </svg>
+                            </span>
+
+                            <span class="info-copy">
+                                <small>WHATSAPP</small>
+                                <strong>{{ contact!.whatsapp }}</strong>
+                                <em>Chat with us ↗</em>
+                            </span>
+                        </a>
+                        }
+
+                        @if (contactAddress) {
+                        <a class="information-card" [href]="mapsLink" target="_blank" rel="noopener noreferrer">
+                            <span class="info-icon">
+                                <svg viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"></path>
+                                    <circle cx="12" cy="10" r="2.5"></circle>
+                                </svg>
+                            </span>
+
+                            <span class="info-copy">
+                                <small>OUR LOCATION</small>
+                                <strong>{{ contactAddress }}</strong>
+                                <em>View location ↗</em>
+                            </span>
+                        </a>
+                        }
+
+                    </div>
+
+                    <div class="information-footer">
+                        <span class="availability-dot"></span>
+                        <span>Available for new project enquiries</span>
+                    </div>
+                </div>
+
+                <!-- CONTACT FORM -->
+                <div class="contact-form-card">
+                    <div class="form-heading">
+                        <span class="section-label">START A PROJECT</span>
+                        <h3>Tell us about<br /><span>your idea.</span></h3>
+                        <p>
+                            Share a few details and we'll help you take
+                            the next step.
+                        </p>
+                    </div>
+
+                    <form #contactForm="ngForm" (ngSubmit)="submitEnquiry(contactForm)">
+
+                        <div class="form-row">
+                            <div class="form-field">
+                                <label for="fullName">Your name <span>*</span></label>
+                                <input id="fullName" type="text" name="fullName" [(ngModel)]="formData.fullName"
+                                    placeholder="Enter your name" autocomplete="name" required minlength="2"
+                                    #fullName="ngModel" />
+
+                                @if (fullName.invalid && fullName.touched) {
+                                <small class="field-error">Please enter your name.</small>
+                                }
+                            </div>
+
+                            <div class="form-field">
+                                <label for="email">Email address <span>*</span></label>
+                                <input id="email" type="email" name="email" [(ngModel)]="formData.email"
+                                    placeholder="you@example.com" autocomplete="email" required email
+                                    #email="ngModel" />
+
+                                @if (email.invalid && email.touched) {
+                                <small class="field-error">Enter a valid email address.</small>
+                                }
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-field">
+                                <label for="phone">Phone number</label>
+                                <input id="phone" type="tel" name="phone" [(ngModel)]="formData.phone"
+                                    placeholder="+91 00000 00000" autocomplete="tel" />
+                            </div>
+
+                            <div class="form-field">
+                                <label for="service">What do you need?</label>
+                                <select id="service" name="service" [(ngModel)]="formData.service">
+                                    <option value="">Select a service</option>
+                                    <option value="Web Development">Web Development</option>
+                                    <option value="Mobile App Development">Mobile App Development</option>
+                                    <option value="Software Development">Software Development</option>
+                                    <option value="UI/UX Design">UI/UX Design</option>
+                                    <option value="Cloud & DevOps">Cloud & DevOps</option>
+                                    <option value="Consulting">Technology Consulting</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-field">
+                            <label for="subject">Subject</label>
+                            <input id="subject" type="text" name="subject" [(ngModel)]="formData.subject"
+                                placeholder="What is this regarding?" />
+                        </div>
+
+                        <div class="form-field">
+                            <label for="message">Your message <span>*</span></label>
+                            <textarea id="message" name="message" [(ngModel)]="formData.message" rows="5"
+                                placeholder="Tell us a little about your project..." required minlength="10"
+                                #message="ngModel"></textarea>
+
+                            @if (message.invalid && message.touched) {
+                            <small class="field-error">
+                                Please enter at least 10 characters.
+                            </small>
+                            }
+                        </div>
+
+                        <button type="submit" class="submit-button" [disabled]="isSubmitting">
+
+                            @if (isSubmitting) {
+                            <span class="button-loader"></span>
+                            OPENING EMAIL...
+                            } @else {
+                            SEND YOUR ENQUIRY
+                            <span>↗</span>
+                            }
+                        </button>
+
+                        <p class="form-note">
+                            Your email app will open with your enquiry prepared.
+                            You can review and send it from there.
+                        </p>
+
+                    </form>
+                </div>
+            </div>
+            }
+        </div>
+    </section>
+
+    <!-- ================= BUSINESS HOURS ================= -->
+    @if (!isLoading && !hasError) {
+    <section class="hours-section">
+        <div class="container hours-layout">
+
+            <div class="hours-intro">
+                <span class="section-label">WHEN TO REACH US</span>
+                <h2>We're here<br /><span>to help.</span></h2>
+                <p>
+                    Our working hours are listed below.
+                    Send us a message anytime and we'll get back to you
+                    during business hours.
+                </p>
+            </div>
+
+            <div class="hours-card">
+                <div class="hours-card-heading">
+                    <span class="hours-icon">◷</span>
+                    <div>
+                        <h3>Business Hours</h3>
+                        <p>Our standard working schedule</p>
+                    </div>
+                </div>
+
+                <div class="hours-row">
+                    <span>Monday – Friday</span>
+                    <strong>{{ businessHours['monday_friday'] || 'Please enquire' }}</strong>
+                </div>
+
+                <div class="hours-row">
+                    <span>Saturday</span>
+                    <strong>{{ businessHours['saturday'] || 'Please enquire' }}</strong>
+                </div>
+
+                <div class="hours-row">
+                    <span>Sunday</span>
+                    <strong class="closed">{{ businessHours['sunday'] || 'Please enquire' }}</strong>
+                </div>
+
+                <div class="hours-note">
+                    <span class="availability-dot"></span>
+                    <span>We look forward to hearing from you.</span>
+                </div>
+            </div>
+
+        </div>
+    </section>
+    }
+
+    <!-- ================= LOCATION ================= -->
+    @if (!isLoading && !hasError && contactAddress) {
+    <section class="location-section">
+        <div class="container">
+
+            <div class="location-card">
+                <div class="location-copy">
+                    <span class="section-label">FIND US</span>
+                    <h2>Rooted in Kerala.<br /><span>Connected globally.</span></h2>
+                    <p>{{ contactAddress }}</p>
+
+                    <a [href]="mapsLink" target="_blank" rel="noopener noreferrer" class="gold-button">
+                        OPEN IN GOOGLE MAPS <span>↗</span>
+                    </a>
+                </div>
+
+                <div class="location-visual">
+                    <div class="location-pattern"></div>
+                    <div class="location-pin">
+                        <span>✦</span>
+                    </div>
+                    <div class="location-caption">
+                        <small>OUR LOCATION</small>
+                        <strong>{{ contact?.city || 'Kerala' }}, {{ contact?.country || 'India' }}</strong>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+    }
+
+    <!-- ================= TEAM ================= -->
+    @if (!isLoading && !hasError && teamMembers.length) {
+    <section class="team-section">
+        <div class="container">
+
+            <div class="section-heading team-heading">
+                <div>
+                    <span class="section-label">THE PEOPLE BEHIND THE WORK</span>
+                    <h2>Meet the <span>team.</span></h2>
+                </div>
+
+                <p>
+                    A team driven by curiosity, collaboration and
+                    a shared passion for building meaningful technology.
+                </p>
+            </div>
+
+            <div class="team-grid">
+                @for (member of teamMembers; track member.id) {
+                <article class="team-card">
+
+                    <div class="team-photo">
+                        @if (member.photo_url) {
+                        <img [src]="member.photo_url" [alt]="member.name" loading="lazy" />
+                        } @else {
+                        <div class="team-placeholder">
+                            <span>{{ getInitials(member.name) }}</span>
+                            <small>NAD INNOVATIONS</small>
+                        </div>
+                        }
+
+                        @if (member.linkedin_url) {
+                        <a class="team-linkedin" [href]="member.linkedin_url" target="_blank" rel="noopener noreferrer"
+                            [attr.aria-label]="'Visit ' + member.name + ' on LinkedIn'">
+                            in ↗
+                        </a>
+                        }
+                    </div>
+
+                    <div class="team-details">
+                        <h3>{{ member.name }}</h3>
+                        <p>{{ member.designation }}</p>
+                    </div>
+
+                </article>
+                }
+            </div>
+
+        </div>
+    </section>
+    }
+
+    <!-- ================= SOCIAL LINKS ================= -->
+    @if (!isLoading && !hasError && socialLinks.length) {
+    <section class="social-section">
+        <div class="container social-inner">
+            <div>
+                <span class="section-label">STAY CONNECTED</span>
+                <h2>Follow our <span>journey.</span></h2>
+            </div>
+
+            <div class="social-links">
+                @for (social of socialLinks; track social.name) {
+                <a [href]="social.url" target="_blank" rel="noopener noreferrer">
+                    {{ social.name }}
+                    <span>↗</span>
+                </a>
+                }
+            </div>
+        </div>
+    </section>
+    }
+
+    <!-- ================= FINAL CTA ================= -->
+    <section class="contact-final-cta">
+        <div class="container">
+            <div class="final-cta-card">
+                <div class="final-cta-glow"></div>
+
+                <span class="section-label">YOUR NEXT BIG IDEA STARTS HERE</span>
+
+                <h2>
+                    Ready to build<br />
+                    <span>something extraordinary?</span>
+                </h2>
+
+                <p>
+                    Let's bring the right people, ideas and technology
+                    together to make it happen.
+                </p>
+
+                <a routerLink="/contact" fragment="contact-details" class="gold-button">
+                    LET'S TALK <span>↗</span>
+                </a>
+
+                <div class="cta-watermark">N</div>
+            </div>
+        </div>
+    </section>
+
+</main>

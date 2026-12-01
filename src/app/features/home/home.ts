@@ -4,15 +4,18 @@ import { RouterLink } from '@angular/router';
 import { SupabaseService } from '../../core/services/supabase.service';
 
 interface HomeHero {
-  eyebrow: string;
   title: string;
+  eyebrow: string;
   highlight: string;
+  image_url: string | null;
   description: string;
   primary_button: string;
   primary_button_link: string;
+  portfolio_button: string;
+  portfolio_button_link?: string;
   secondary_button: string;
   secondary_button_link: string;
-  image_url: string;
+  background_image: string | null;
   bottom_text: string;
 }
 
@@ -80,17 +83,21 @@ export class Home implements OnInit {
   // HOMEPAGE CONTENT
   // ==========================================
 
+  // Hero content
   readonly hero = signal<HomeHero>({
-    eyebrow: 'WELCOME TO NAD INNOVATIONS',
-    title: 'Ideas Into',
-    highlight: 'Innovation.',
+    title: 'Building Digital Experiences That Inspire.',
+    eyebrow: 'INNOVATION MEETS EXCELLENCE',
+    highlight: 'Digital Experiences',
+    image_url: null,
     description:
-      'We transform ambitious ideas into meaningful digital experiences through thoughtful design, modern technology and reliable engineering.',
-    primary_button: 'Start a Project',
-    primary_button_link: '/contact',
-    secondary_button: 'Explore Our Work',
-    secondary_button_link: '/portfolio',
-    image_url: '',
+      'We transform ambitious ideas into powerful digital solutions through innovation, technology and creativity.',
+    primary_button: 'Explore Our Services',
+    primary_button_link: '/services',
+    portfolio_button: 'Explore Our Works',
+    portfolio_button_link: '/portfolio',
+    secondary_button: 'Start a Project',
+    secondary_button_link: '/contact',
+    background_image: null,
     bottom_text: 'Technology with purpose. Innovation with impact.'
   });
 

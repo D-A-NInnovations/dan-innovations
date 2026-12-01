@@ -1,1 +1,511 @@
-<p>portfolio works!</p>
+<section class="portfolio-hero">
+
+    <div class="hero-glow hero-glow-one"></div>
+    <div class="hero-glow hero-glow-two"></div>
+    <div class="hero-grid"></div>
+
+    <div class="container hero-container">
+
+        <div class="hero-topline">
+
+            <span class="eyebrow">
+                <span class="eyebrow-line"></span>
+                OUR SELECTED WORK
+            </span>
+
+            <span class="hero-index">PORTFOLIO / 01</span>
+
+        </div>
+
+        <div class="hero-content">
+
+            <div class="hero-title-wrap">
+
+                <span class="hero-kicker">
+                    THOUGHTFULLY BUILT. PURPOSEFULLY DESIGNED.
+                </span>
+
+                <h1>
+                    Ideas into
+                    <span class="gold-text">Impact.</span>
+                </h1>
+
+            </div>
+
+            <div class="hero-description">
+
+                <p class="hero-intro">
+                    Explore a curated collection of digital experiences,
+                    innovative solutions, and purpose-driven technologies —
+                    thoughtfully designed to transform ideas into meaningful results.
+                </p>
+
+                <a href="#selected-projects" class="hero-scroll" (click)="scrollToProjects($event)"
+                    aria-label="Explore our selected projects">
+                    <span class="hero-scroll-label">
+                        EXPLORE OUR WORK
+                    </span>
+
+                    <span class="hero-scroll-icon" aria-hidden="true">
+                        ↓
+                    </span>
+                </a>
+
+            </div>
+
+        </div>
+
+        <div class="hero-bottom">
+
+            <span>CREATIVITY MEETS TECHNOLOGY</span>
+            <span>EST. NAD INNOVATIONS</span>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ==========================================
+     01 / SELECTED PROJECTS
+========================================== -->
+
+<section class="portfolio-section" #projectsSection id="selected-projects">
+
+    <div class="container">
+
+        <!-- Section Heading -->
+
+        <div class="section-heading">
+
+            <div class="heading-content">
+
+                <span class="section-eyebrow">
+                    01 / SELECTED PROJECTS
+                </span>
+
+                <h2>
+                    Work that speaks
+                    <span class="gold-text">for itself.</span>
+                </h2>
+
+                <p>
+                    Explore our projects and discover how we transform
+                    ambitious ideas into meaningful digital solutions.
+                </p>
+
+            </div>
+
+            <div class="project-stats">
+
+                <div class="stat-item">
+                    <span class="stat-number">{{ projectCount }}</span>
+                    <span class="stat-label">PROJECTS</span>
+                </div>
+
+                <div class="stat-divider"></div>
+
+                <div class="stat-item">
+                    <span class="stat-number">{{ categoryCount }}</span>
+                    <span class="stat-label">CATEGORIES</span>
+                </div>
+
+                <div class="stat-divider"></div>
+
+                <div class="stat-item">
+                    <span class="stat-number">{{ totalGalleryImages }}</span>
+                    <span class="stat-label">VISUALS</span>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Search and Category Filters -->
+
+        <div class="portfolio-toolbar">
+
+            <div class="category-filters">
+
+                @for (category of categories; track category) {
+
+                <button type="button" class="filter-button" [class.active]="selectedCategory === category"
+                    [attr.aria-pressed]="selectedCategory === category" (click)="selectCategory(category)">
+                    {{ category }}
+                </button>
+
+                }
+
+            </div>
+
+            <div class="search-box">
+
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <circle cx="11" cy="11" r="7"></circle>
+                    <path d="m16 16 4 4"></path>
+                </svg>
+
+                <input type="search" [(ngModel)]="searchTerm" placeholder="Search projects..."
+                    aria-label="Search projects">
+
+                @if (searchTerm) {
+
+                <button type="button" class="clear-search" aria-label="Clear search" (click)="searchTerm = ''">
+                    ×
+                </button>
+
+                }
+
+            </div>
+
+        </div>
+
+
+        <!-- Loading Skeleton -->
+
+        @if (isLoading) {
+
+        <div class="project-grid">
+
+            @for (item of [1, 2, 3, 4, 5, 6]; track item) {
+
+            <div class="project-skeleton">
+
+                <div class="skeleton-image"></div>
+
+                <div class="skeleton-content">
+                    <div class="skeleton-line short"></div>
+                    <div class="skeleton-line medium"></div>
+                    <div class="skeleton-line long"></div>
+                </div>
+
+            </div>
+
+            }
+
+        </div>
+
+        }
+
+
+        <!-- Error State -->
+
+        @else if (hasError) {
+
+        <div class="portfolio-state">
+
+            <div class="state-icon">!</div>
+
+            <h3>Unable to load projects</h3>
+
+            <p>
+                Something went wrong while connecting to our project
+                collection. Please try again.
+            </p>
+
+            <button type="button" class="state-button" (click)="retryLoading()">
+                TRY AGAIN <span>↗</span>
+            </button>
+
+        </div>
+
+        }
+
+
+        <!-- Empty Portfolio -->
+
+        @else if (projects.length === 0) {
+
+        <div class="portfolio-state">
+
+            <div class="state-icon">✦</div>
+
+            <h3>Something exciting is coming.</h3>
+
+            <p>
+                Our project collection is being updated.
+                Check back soon to explore our work.
+            </p>
+
+        </div>
+
+        }
+
+
+        <!-- Project Grid -->
+
+        @else if (filteredProjects.length > 0) {
+
+        <div class="results-line">
+
+            <span>
+                SHOWING {{ filteredProjects.length }} PROJECTS
+            </span>
+
+            <span>
+                DISCOVER OUR WORK ↘
+            </span>
+
+        </div>
+
+
+        <div class="project-grid">
+
+            @for (
+            project of filteredProjects;
+            track trackByProjectId($index, project);
+            let i = $index
+            ) {
+
+            <article class="project-card">
+
+                <!-- Project Gallery -->
+
+                <div class="project-gallery">
+
+                    @if (project.image_urls.length > 0) {
+
+                    <div class="gallery-viewport">
+
+                        @for (
+                        image of project.image_urls;
+                        track image;
+                        let imageIndex = $index
+                        ) {
+
+                        <div class="gallery-slide" [class.active]="getImageIndex(project) === imageIndex">
+
+                            @if (!isImageFailed(image)) {
+
+                            <img [src]="image" [alt]="project.title + ' preview ' + (imageIndex + 1)" loading="lazy"
+                                (error)="onImageError(image)">
+
+                            } @else {
+
+                            <div class="image-placeholder">
+                                <span>NAD</span>
+                                <small>INNOVATIONS</small>
+                            </div>
+
+                            }
+
+                        </div>
+
+                        }
+
+                    </div>
+
+                    } @else {
+
+                    <div class="image-placeholder">
+                        <span>NAD</span>
+                        <small>INNOVATIONS</small>
+                    </div>
+
+                    }
+
+
+                    <!-- Image Overlay -->
+
+                    <div class="image-overlay"></div>
+
+
+                    <!-- Project Number -->
+
+                    <span class="project-number">
+                        {{ (i + 1).toString().padStart(2, '0') }}
+                    </span>
+
+
+                    <!-- Project Category -->
+
+                    <span class="project-category">
+                        {{ project.category }}
+                    </span>
+
+
+                    <!-- Gallery Controls -->
+
+                    @if (project.image_urls.length > 1) {
+
+                    <div class="gallery-controls">
+
+                        <button type="button" class="gallery-arrow" aria-label="Previous project image"
+                            (click)="previousImage(project)">
+                            ←
+                        </button>
+
+                        <span class="gallery-counter">
+                            {{ getImageIndex(project) + 1 }}
+                            <span>/</span>
+                            {{ project.image_urls.length }}
+                        </span>
+
+                        <button type="button" class="gallery-arrow" aria-label="Next project image"
+                            (click)="nextImage(project)">
+                            →
+                        </button>
+
+                    </div>
+
+                    }
+
+
+                    <!-- External Project Link -->
+
+                    @if (project.project_url) {
+
+                    <a class="project-open" [href]="project.project_url" target="_blank" rel="noopener noreferrer"
+                        [attr.aria-label]="'View ' + project.title">
+                        ↗
+                    </a>
+
+                    }
+
+                </div>
+
+
+                <!-- Gallery Indicators -->
+
+                @if (project.image_urls.length > 1) {
+
+                <div class="gallery-indicators">
+
+                    @for (
+                    image of project.image_urls;
+                    track image;
+                    let imageIndex = $index
+                    ) {
+
+                    <button type="button" class="gallery-indicator"
+                        [class.active]="getImageIndex(project) === imageIndex"
+                        [attr.aria-label]="'Show image ' + (imageIndex + 1)"
+                        [attr.aria-pressed]="getImageIndex(project) === imageIndex"
+                        (click)="selectImage(project, imageIndex)">
+                    </button>
+
+                    }
+
+                </div>
+
+                }
+
+
+                <!-- Project Information -->
+
+                <div class="project-info">
+
+                    <div class="project-title-row">
+
+                        <h3>{{ project.title }}</h3>
+
+                        @if (project.project_url) {
+
+                        <a class="project-link" [href]="project.project_url" target="_blank" rel="noopener noreferrer"
+                            [attr.aria-label]="'Visit ' + project.title">
+                            ↗
+                        </a>
+
+                        }
+
+                    </div>
+
+                    <p>{{ project.description }}</p>
+
+                    <div class="project-footer">
+
+                        <span class="project-type">
+                            <span class="status-dot"></span>
+                            {{ project.category }}
+                        </span>
+
+                        <span class="project-label">
+                            NAD INNOVATIONS
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+            }
+
+        </div>
+
+        }
+
+
+        <!-- No Search Results -->
+
+        @else {
+
+        <div class="portfolio-state">
+
+            <div class="state-icon">⌕</div>
+
+            <h3>No matching projects found</h3>
+
+            <p>
+                Try another search term or explore a different category.
+            </p>
+
+            <button type="button" class="state-button" (click)="resetFilters()">
+                CLEAR FILTERS <span>↗</span>
+            </button>
+
+        </div>
+
+        }
+
+    </div>
+
+</section>
+
+
+<!-- ==========================================
+     PORTFOLIO CTA
+========================================== -->
+
+<section class="portfolio-cta">
+
+    <div class="container">
+
+        <div class="cta-card">
+
+            <div class="cta-glow"></div>
+
+            <div class="cta-content">
+
+                <span class="section-eyebrow">
+                    HAVE AN IDEA?
+                </span>
+
+                <h2>
+                    Let's create something
+                    <span class="gold-text">remarkable.</span>
+                </h2>
+
+                <p>
+                    Have a project in mind? Let's collaborate and build
+                    something extraordinary together.
+                </p>
+
+                <a routerLink="/contact" class="cta-button">
+                    START A PROJECT
+                    <span>↗</span>
+                </a>
+
+            </div>
+
+            <div class="cta-decoration" aria-hidden="true">
+                <span>N</span>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>

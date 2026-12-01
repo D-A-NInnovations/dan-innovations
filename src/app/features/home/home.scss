@@ -277,11 +277,236 @@
     line-height: 1.95;
 }
 
+
+/* ==========================================
+   HERO ACTION BUTTONS
+   NAD INNOVATIONS - PREMIUM GOLD DESIGN
+========================================== */
+
 .hero-actions {
+    position: relative;
     display: flex;
+    align-items: center;
     flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 38px;
+}
+
+/* Shared button structure */
+.hero-actions .hero-btn {
+    position: relative;
+    min-height: 54px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 22px;
+    padding: 0 23px;
+    overflow: hidden;
+    border: 1px solid transparent;
+    border-radius: 5px;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.1px;
+    text-decoration: none;
+    white-space: nowrap;
+    transition:
+        color 0.35s ease,
+        background 0.35s ease,
+        border-color 0.35s ease,
+        transform 0.35s ease,
+        box-shadow 0.35s ease;
+}
+
+.hero-actions .button-label {
+    position: relative;
+    z-index: 2;
+    font-size: inherit;
+    transition: color 0.3s ease;
+}
+
+.hero-actions .button-icon {
+    position: relative;
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 25px;
+    height: 25px;
+    border-radius: 50%;
+    font-size: 16px;
+    line-height: 1;
+    transition:
+        transform 0.35s ease,
+        background 0.35s ease,
+        color 0.35s ease;
+}
+
+/* Primary CTA - Explore Services */
+.hero-actions .hero-btn-primary {
+    color: #10130e;
+    background: linear-gradient(135deg, #e6cb83 0%, #c6a45a 100%);
+    border-color: #d6b96f;
+    box-shadow:
+        0 5px 20px rgba(198, 164, 90, 0.12),
+        inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+.hero-actions .hero-btn-primary .button-icon {
+    color: #10130e;
+    background: rgba(16, 19, 14, 0.09);
+}
+
+.hero-actions .hero-btn-primary:hover {
+    color: #080c09;
+    background: linear-gradient(135deg, #f0d995 0%, #d6b66c 100%);
+    border-color: #f0d995;
+    transform: translateY(-4px);
+    box-shadow:
+        0 12px 30px rgba(198, 164, 90, 0.22),
+        0 0 18px rgba(198, 164, 90, 0.08);
+}
+
+.hero-actions .hero-btn-primary:hover .button-icon {
+    transform: translate(3px, -3px);
+    background: rgba(16, 19, 14, 0.15);
+}
+
+/* Secondary CTA - Explore Portfolio */
+.hero-actions .hero-btn-secondary {
+    color: #f4f3ee;
+    background: rgba(255, 255, 255, 0.025);
+    border-color: rgba(198, 164, 90, 0.38);
+    backdrop-filter: blur(8px);
+}
+
+.hero-actions .hero-btn-secondary .button-icon {
+    color: #e6cb83;
+    background: rgba(198, 164, 90, 0.09);
+}
+
+.hero-actions .hero-btn-secondary:hover {
+    color: #e6cb83;
+    background: rgba(198, 164, 90, 0.08);
+    border-color: #c6a45a;
+    transform: translateY(-4px);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.2);
+}
+
+.hero-actions .hero-btn-secondary:hover .button-icon {
+    transform: translate(3px, -3px);
+    background: rgba(198, 164, 90, 0.18);
+}
+
+/* Tertiary CTA - Start a Project */
+.hero-actions .hero-btn-tertiary {
+    min-height: 48px;
     gap: 13px;
-    margin-top: 35px;
+    padding: 0 10px;
+    color: #e6cb83;
+    background: transparent;
+    border-color: transparent;
+}
+
+.hero-actions .hero-btn-tertiary .button-icon {
+    width: 24px;
+    height: 24px;
+    color: #c6a45a;
+    background: rgba(198, 164, 90, 0.08);
+}
+
+.hero-actions .hero-btn-tertiary::after {
+    position: absolute;
+    right: 10px;
+    bottom: 5px;
+    left: 10px;
+    height: 1px;
+    background: #c6a45a;
+    content: '';
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.35s ease;
+}
+
+.hero-actions .hero-btn-tertiary:hover {
+    color: #f0d995;
+    transform: translateY(-2px);
+}
+
+.hero-actions .hero-btn-tertiary:hover::after {
+    transform: scaleX(1);
+}
+
+.hero-actions .hero-btn-tertiary:hover .button-icon {
+    color: #080c09;
+    background: #c6a45a;
+    transform: translateX(4px);
+}
+
+/* Keyboard accessibility */
+.hero-actions .hero-btn:focus-visible {
+    outline: 2px solid #e6cb83;
+    outline-offset: 5px;
+}
+
+/* Tablet */
+@media (max-width: 1000px) {
+    .hero-actions {
+        gap: 12px;
+    }
+
+    .hero-actions .hero-btn {
+        min-height: 51px;
+        gap: 15px;
+        padding: 0 17px;
+        font-size: 10px;
+    }
+}
+
+/* Mobile and tablet */
+@media (max-width: 760px) {
+    .hero-actions {
+        gap: 13px;
+        margin-top: 30px;
+    }
+
+    .hero-actions .hero-btn {
+        min-height: 50px;
+        padding: 0 19px;
+    }
+}
+
+/* Small mobile */
+@media (max-width: 480px) {
+    .hero-actions {
+        align-items: stretch;
+        flex-direction: column;
+        gap: 12px;
+        width: 100%;
+    }
+
+    .hero-actions .hero-btn {
+        width: 100%;
+        min-height: 53px;
+        justify-content: space-between;
+        box-sizing: border-box;
+        padding: 0 20px;
+    }
+
+    .hero-actions .hero-btn-tertiary {
+        justify-content: center;
+        gap: 16px;
+    }
+}
+
+/* Reduced motion accessibility */
+@media (prefers-reduced-motion: reduce) {
+
+    .hero-actions .hero-btn,
+    .hero-actions .button-icon,
+    .hero-actions .hero-btn-tertiary::after {
+        transition: none !important;
+    }
 }
 
 .hero-note {
