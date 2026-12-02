@@ -1,5 +1,5 @@
 
-name: Deploy NAD Innovations to GitHub Pages
+name: Deploy NAD Innovations to GitHub Pages 
 
 on:
   push:
