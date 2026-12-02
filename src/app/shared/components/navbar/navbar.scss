@@ -1,6 +1,6 @@
 /* =====================================================
-   NAD INNOVATIONS
-   PREMIUM RESPONSIVE NAVBAR
+   NAD INNOVATIONS — PREMIUM RESPONSIVE NAVBAR
+   Dynamic brand icon from Supabase contact_details
    Black | Forest Green | Luxury Gold
    ===================================================== */
 
@@ -8,363 +8,320 @@
     display: block;
     position: relative;
     z-index: 1000;
+
+    --nav-bg: rgba(8, 12, 9, .92);
+    --nav-bg-solid: #0b110d;
+    --nav-text: #f3f1e9;
+    --nav-muted: #a7afa6;
+    --nav-gold: #c9a45c;
+    --nav-gold-light: #e4c887;
+    --nav-green: #183b29;
+    --nav-border: rgba(201, 164, 92, .17);
 }
 
-/* ================= HEADER ================= */
-
+/* HEADER */
 .navbar {
     position: sticky;
     top: 0;
     z-index: 1000;
     width: 100%;
-
-    background: rgba(8, 11, 9, 0.92);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
-
-    border-bottom: 1px solid var(--color-border);
-
-    transition: background 0.3s ease;
+    background: var(--nav-bg);
+    border-bottom: 1px solid var(--nav-border);
+    -webkit-backdrop-filter: blur(18px);
+    backdrop-filter: blur(18px);
+    transition: background .25s ease, border-color .25s ease;
 }
 
 .navbar:hover {
-    background: rgba(8, 11, 9, 0.97);
+    background: rgba(8, 12, 9, .97);
+    border-bottom-color: rgba(201, 164, 92, .25);
 }
 
-/* ================= CONTAINER ================= */
+/* INNER CONTAINER */
+.container {
+    width: min(1200px, calc(100% - 48px));
+    margin-inline: auto;
+}
 
 .navbar-inner {
-    min-height: 84px;
-
+    position: relative;
     display: flex;
+    min-height: 82px;
     align-items: center;
     justify-content: space-between;
-    gap: 30px;
+    gap: 32px;
 }
 
-/* ================= BRAND ================= */
-
+/* BRAND */
 .brand {
     display: inline-flex;
+    flex: 0 0 auto;
     align-items: center;
-    gap: 13px;
-
-    flex-shrink: 0;
+    gap: 12px;
+    color: var(--nav-text);
     text-decoration: none;
 }
 
-/* Logo Icon */
-
 .brand-icon {
+    position: relative;
+    display: grid;
     width: 46px;
     height: 46px;
-
-    display: grid;
+    flex: 0 0 46px;
     place-items: center;
-
-    border: 1px solid var(--color-gold);
+    overflow: hidden;
+    border: 1px solid var(--nav-gold);
     border-radius: 10px;
-
-    background: linear-gradient(145deg,
-            var(--color-forest),
-            #080b09);
-
-    color: var(--color-gold);
-
-    font-family: var(--font-heading);
-    font-size: 27px;
-    font-weight: 800;
-
-    transition: all 0.3s ease;
+    background: linear-gradient(145deg, rgba(24, 59, 41, .9), rgba(8, 12, 9, .95));
+    color: var(--nav-gold);
+    transform-origin: center;
+    transition:
+        transform .35s cubic-bezier(.2, .8, .2, 1),
+        border-color .3s ease,
+        background .3s ease,
+        box-shadow .3s ease;
 }
 
+/* Subtle tilt on logo hover */
 .brand:hover .brand-icon {
-    background: var(--color-gold);
-    color: var(--color-background);
-
-    transform: rotate(-5deg);
-
-    box-shadow: 0 0 22px rgba(198, 164, 90, 0.2);
+    transform: rotate(-7deg) translateY(-2px);
+    border-color: var(--nav-gold-light);
+    box-shadow: 0 7px 22px rgba(201, 164, 92, .17);
 }
 
-/* Brand Text */
+.brand-icon-image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    padding: 5px;
+    transition: transform .35s ease, filter .3s ease;
+}
+
+.brand:hover .brand-icon-image {
+    transform: scale(1.06);
+}
+
+.brand-fallback {
+    display: grid;
+    width: 100%;
+    height: 100%;
+    place-items: center;
+    font-family: var(--font-heading, Georgia, serif);
+    font-size: 26px;
+    font-weight: 750;
+    letter-spacing: -.06em;
+    transition: color .3s ease;
+}
+
+.brand:hover .brand-fallback {
+    color: var(--nav-gold-light);
+}
 
 .brand-content {
     display: flex;
     flex-direction: column;
-    gap: 4px;
-
-    line-height: 1.1;
+    gap: 5px;
+    line-height: 1;
 }
 
 .brand-content strong {
-    color: var(--color-text);
-
-    font-family: var(--font-heading);
-    font-size: 21px;
-    font-weight: 700;
-    letter-spacing: 3px;
-
-    transition: color 0.3s ease;
+    color: var(--nav-text);
+    font-family: var(--font-heading, Arial, sans-serif);
+    font-size: 20px;
+    font-weight: 750;
+    letter-spacing: .15em;
+    transition: color .25s ease;
 }
 
 .brand-content small {
-    color: var(--color-gold);
-
-    font-family: var(--font-body);
-    font-size: 9px;
-    font-weight: 600;
-    letter-spacing: 3.2px;
+    color: var(--nav-gold);
+    font-family: var(--font-body, Arial, sans-serif);
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: .25em;
 }
 
 .brand:hover .brand-content strong {
-    color: var(--color-gold-light);
+    color: var(--nav-gold-light);
 }
 
-/* ================= DESKTOP NAVIGATION ================= */
-
+/* DESKTOP NAVIGATION */
 .navigation {
     display: flex;
     align-items: center;
-    justify-content: center;
-    gap: 32px;
+    justify-content: flex-end;
+    gap: clamp(19px, 2.5vw, 34px);
 }
 
 .navigation>a:not(.nav-cta) {
     position: relative;
-
-    padding-block: 10px;
-
-    color: var(--color-muted);
-
-    font-size: 13px;
-    font-weight: 500;
-
+    display: inline-flex;
+    align-items: center;
+    min-height: 42px;
+    color: var(--nav-muted);
+    font-size: 12px;
+    font-weight: 550;
+    letter-spacing: .015em;
     text-decoration: none;
     white-space: nowrap;
-
-    transition: color 0.25s ease;
+    transition: color .22s ease;
 }
-
-/* Gold underline animation */
 
 .navigation>a:not(.nav-cta)::after {
-    content: '';
-
     position: absolute;
+    right: 0;
+    bottom: 5px;
     left: 0;
-    bottom: 2px;
-
-    width: 0;
     height: 1px;
-
-    background: var(--color-gold);
-
-    transition: width 0.3s ease;
-}
-
-.navigation>a:not(.nav-cta):hover::after,
-.navigation>a:not(.nav-cta).active::after {
-    width: 100%;
+    background: var(--nav-gold);
+    content: "";
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform .25s ease;
 }
 
 .navigation>a:not(.nav-cta):hover,
 .navigation>a:not(.nav-cta).active {
-    color: var(--color-gold);
+    color: var(--nav-gold-light);
 }
 
-/* ================= CTA BUTTON ================= */
+.navigation>a:not(.nav-cta):hover::after,
+.navigation>a:not(.nav-cta).active::after {
+    transform: scaleX(1);
+}
 
+/* NAVIGATION CTA */
 .nav-cta {
     display: inline-flex;
+    min-height: 42px;
     align-items: center;
     justify-content: center;
-    gap: 9px;
-
-    padding: 12px 21px;
-
-    border: 1px solid var(--color-gold);
-    border-radius: 7px;
-
-    background: rgba(198, 164, 90, 0.04);
-
-    color: var(--color-gold);
-
-    font-size: 12px;
-    font-weight: 600;
-    letter-spacing: 0.4px;
-
+    gap: 12px;
+    padding: 0 18px;
+    border: 1px solid rgba(201, 164, 92, .8);
+    border-radius: 6px;
+    background: rgba(201, 164, 92, .055);
+    color: var(--nav-gold-light);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .035em;
     text-decoration: none;
     white-space: nowrap;
-
-    transition: all 0.3s ease;
+    transition: background .25s ease, color .25s ease, border-color .25s ease, transform .25s ease, box-shadow .25s ease;
 }
 
 .nav-cta:hover {
-    background: var(--color-gold);
-    color: var(--color-background);
-
-    border-color: var(--color-gold);
-
     transform: translateY(-2px);
-
-    box-shadow: 0 6px 20px rgba(198, 164, 90, 0.15);
+    border-color: var(--nav-gold);
+    background: var(--nav-gold);
+    color: #10150f;
+    box-shadow: 0 7px 20px rgba(201, 164, 92, .13);
 }
 
-.nav-cta span {
+.cta-arrow {
     font-size: 15px;
-    transition: transform 0.3s ease;
+    font-weight: 400;
+    transition: transform .25s ease;
 }
 
-.nav-cta:hover span {
-    transform: translate(3px, -3px);
+.nav-cta:hover .cta-arrow {
+    transform: translate(2px, -2px);
 }
 
-/* ================= MOBILE MENU BUTTON ================= */
-
+/* MOBILE MENU BUTTON */
 .menu-toggle {
     display: none;
-
-    width: 44px;
-    height: 44px;
-
+    width: 43px;
+    height: 43px;
+    flex: 0 0 auto;
     flex-direction: column;
     align-items: center;
     justify-content: center;
     gap: 5px;
-
-    border: 1px solid var(--color-border);
-    border-radius: 9px;
-
-    background: var(--color-surface);
-    color: var(--color-gold);
-
+    border: 1px solid var(--nav-border);
+    border-radius: 8px;
+    background: rgba(20, 32, 23, .75);
+    color: var(--nav-gold-light);
     cursor: pointer;
-
-    transition: all 0.3s ease;
+    transition: border-color .25s ease, background .25s ease;
 }
 
 .menu-toggle:hover {
-    background: var(--color-forest);
-    border-color: var(--color-gold);
+    border-color: var(--nav-gold);
+    background: rgba(24, 59, 41, .75);
 }
 
 .menu-toggle span {
     display: block;
-
-    width: 20px;
-    height: 2px;
-
-    background: currentColor;
+    width: 19px;
+    height: 1.5px;
     border-radius: 2px;
-
-    transition: all 0.3s ease;
+    background: currentColor;
+    transition: transform .25s ease, opacity .2s ease, width .25s ease;
 }
 
-/* Animate hamburger into X */
+.menu-toggle span:nth-child(2) {
+    width: 14px;
+    margin-left: 5px;
+}
 
 .menu-toggle[aria-expanded="true"] span:first-child {
-    transform: translateY(7px) rotate(45deg);
+    transform: translateY(6.5px) rotate(45deg);
 }
 
 .menu-toggle[aria-expanded="true"] span:nth-child(2) {
+    width: 19px;
+    margin-left: 0;
     opacity: 0;
 }
 
 .menu-toggle[aria-expanded="true"] span:last-child {
-    transform: translateY(-7px) rotate(-45deg);
+    transform: translateY(-6.5px) rotate(-45deg);
 }
 
-/* ================= TABLET ================= */
-
-@media (max-width: 1050px) {
-
-    .navigation {
-        gap: 20px;
-    }
-
-    .navigation>a:not(.nav-cta) {
-        font-size: 12px;
-    }
-
-    .brand-content strong {
-        font-size: 19px;
-    }
-
-    .brand-content small {
-        font-size: 8px;
-    }
-
-}
-
-/* ================= MOBILE NAVIGATION ================= */
-
-@media (max-width: 850px) {
-
+/* TABLET / MOBILE NAVIGATION */
+@media (max-width: 900px) {
     .navbar-inner {
         min-height: 74px;
     }
-
-    .brand-icon {
-        width: 42px;
-        height: 42px;
-        font-size: 24px;
-    }
-
-    .brand-content strong {
-        font-size: 19px;
-    }
-
-    /* Show mobile button */
 
     .menu-toggle {
         display: flex;
     }
 
-    /* Dropdown navigation */
-
     .navigation {
         position: absolute;
-        top: 100%;
-        left: 0;
+        top: calc(100% + 1px);
         right: 0;
-
+        left: 0;
         display: none;
-
         flex-direction: column;
         align-items: stretch;
         justify-content: flex-start;
-        gap: 5px;
-
-        padding: 18px 24px 24px;
-
-        background: #0c120e;
-
-        border-top: 1px solid var(--color-border);
-        border-bottom: 1px solid var(--color-border);
-
-        box-shadow: 0 18px 35px rgba(0, 0, 0, 0.35);
-
+        gap: 4px;
         max-height: calc(100dvh - 74px);
         overflow-y: auto;
+        padding: 16px 22px 22px;
+        border: 1px solid var(--nav-border);
+        border-top: 0;
+        background:
+            radial-gradient(ellipse at 90% 0%, rgba(24, 59, 41, .2), transparent 45%),
+            var(--nav-bg-solid);
+        box-shadow: 0 20px 35px rgba(0, 0, 0, .35);
     }
-
-    /* Open menu */
 
     .navigation.open {
         display: flex;
-        animation: menuEnter 0.25s ease both;
+        animation: navDropIn .22s ease both;
     }
 
     .navigation>a:not(.nav-cta) {
+        min-height: 46px;
         width: 100%;
-        padding: 14px 12px;
-
-        border-radius: 6px;
-
-        font-size: 14px;
-
-        transition: all 0.25s ease;
+        padding: 0 13px;
+        border-radius: 5px;
+        font-size: 13px;
     }
 
     .navigation>a:not(.nav-cta)::after {
@@ -373,31 +330,28 @@
 
     .navigation>a:not(.nav-cta):hover,
     .navigation>a:not(.nav-cta).active {
-        padding-left: 19px;
-
-        background: rgba(198, 164, 90, 0.06);
+        padding-left: 18px;
+        background: rgba(201, 164, 92, .065);
     }
-
-    /* Mobile CTA */
 
     .navigation .nav-cta {
         width: 100%;
         min-height: 46px;
-
+        justify-content: space-between;
         margin-top: 12px;
-        padding: 13px;
-
-        border-radius: 7px;
+        padding-inline: 15px;
     }
-
 }
 
-/* ================= SMALL MOBILE ================= */
-
+/* SMALL MOBILE */
 @media (max-width: 480px) {
+    .container {
+        width: calc(100% - 36px);
+    }
 
     .navbar-inner {
-        min-height: 70px;
+        min-height: 69px;
+        gap: 14px;
     }
 
     .brand {
@@ -405,19 +359,21 @@
     }
 
     .brand-icon {
-        width: 39px;
-        height: 39px;
-        font-size: 22px;
+        width: 40px;
+        height: 40px;
+        flex-basis: 40px;
+        border-radius: 9px;
+        font-size: 23px;
     }
 
     .brand-content strong {
         font-size: 17px;
-        letter-spacing: 2px;
+        letter-spacing: .13em;
     }
 
     .brand-content small {
-        font-size: 8px;
-        letter-spacing: 2.5px;
+        font-size: 7px;
+        letter-spacing: .23em;
     }
 
     .menu-toggle {
@@ -426,44 +382,37 @@
     }
 
     .navigation {
-        padding-inline: 16px;
+        padding-inline: 17px;
     }
-
 }
 
-/* ================= ANIMATION ================= */
-
-@keyframes menuEnter {
-
+/* MENU ANIMATION */
+@keyframes navDropIn {
     from {
         opacity: 0;
-        transform: translateY(-8px);
+        transform: translateY(-7px);
     }
 
     to {
         opacity: 1;
         transform: translateY(0);
     }
-
 }
 
-/* ================= ACCESSIBILITY ================= */
-
-.menu-toggle:focus-visible,
+/* ACCESSIBILITY */
+.brand:focus-visible,
 .navigation a:focus-visible,
-.brand:focus-visible {
-    outline: 2px solid var(--color-gold);
+.menu-toggle:focus-visible {
+    outline: 2px solid var(--nav-gold);
     outline-offset: 4px;
 }
 
-/* ================= REDUCED MOTION ================= */
-
 @media (prefers-reduced-motion: reduce) {
 
+    .navbar,
     .navbar *,
-    .navbar {
+    .navigation.open {
         animation: none !important;
         transition: none !important;
     }
-
 }

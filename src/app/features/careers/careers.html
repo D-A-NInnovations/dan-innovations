@@ -1,1 +1,250 @@
-<p>careers works!</p>
+<main class="careers-page">
+
+    <!-- HERO -->
+    <section class="careers-hero">
+        <div class="hero-grid" aria-hidden="true"></div>
+        <div class="hero-glow hero-glow-a" aria-hidden="true"></div>
+        <div class="hero-glow hero-glow-b" aria-hidden="true"></div>
+
+        <div class="container hero-content">
+            <div class="eyebrow">
+                <span class="eyebrow-line"></span>
+                CAREERS AT NAD
+                <span class="eyebrow-line"></span>
+            </div>
+
+            <h1>
+                Make your work<br>
+                <span>mean something.</span>
+            </h1>
+
+            <p>
+                Bring your curiosity, ambition and ideas. Join a team that believes
+                thoughtful technology and great people can move businesses forward.
+            </p>
+
+            <a routerLink="/careers" fragment="open-positions" class="hero-link">
+                EXPLORE OPPORTUNITIES <span aria-hidden="true">↓</span>
+            </a>
+        </div>
+
+        <div class="hero-signature" aria-hidden="true">
+            <span>PEOPLE</span><i></i><span>IDEAS</span><i></i><span>IMPACT</span>
+        </div>
+    </section>
+
+    <!-- INTRO -->
+    <section class="careers-intro">
+        <div class="container intro-grid">
+            <div>
+                <span class="section-label">MORE THAN A JOB</span>
+                <h2>Build what’s next.<br><span>Grow along the way.</span></h2>
+            </div>
+            <p>
+                At NAD Innovations, we value fresh thinking, ownership and a willingness
+                to keep learning. Whether you're an experienced professional or taking
+                your next step, we'd love to hear what you can bring to the team.
+            </p>
+        </div>
+    </section>
+
+    <!-- OPEN POSITIONS -->
+    <section class="open-positions section-padding" id="open-positions">
+        <div class="container">
+            <div class="section-topline">
+                <span class="section-label">FIND YOUR PLACE</span>
+                <span class="section-index">01 / OPPORTUNITIES</span>
+            </div>
+
+            <div class="positions-heading">
+                <div>
+                    <h2>Open <span>positions.</span></h2>
+                    <p>Explore current opportunities and find the role that fits your ambition.</p>
+                </div>
+                @if (!isLoading && !loadError) {
+                <div class="open-count">
+                    <strong>{{ jobs.length.toString().padStart(2, '0') }}</strong>
+                    <span>{{ jobs.length === 1 ? 'OPEN ROLE' : 'OPEN ROLES' }}</span>
+                </div>
+                }
+            </div>
+
+            @if (isLoading) {
+            <div class="careers-state">
+                <span class="loader" aria-hidden="true"></span>
+                <p>Finding the right opportunities for you...</p>
+            </div>
+            } @else if (loadError) {
+            <div class="careers-state">
+                <span class="state-symbol" aria-hidden="true">!</span>
+                <h3>We couldn't load the openings.</h3>
+                <p>Please try again in a moment.</p>
+                <button class="outline-button" type="button" (click)="loadJobs()">
+                    TRY AGAIN <span aria-hidden="true">↗</span>
+                </button>
+            </div>
+            } @else if (jobs.length === 0) {
+            <div class="careers-state empty-state">
+                <span class="state-symbol" aria-hidden="true">✦</span>
+                <h3>No open positions at the moment.</h3>
+                <p>We're always interested in meeting thoughtful people. Please check back soon.</p>
+                <a routerLink="/contact" fragment="contact-details" class="outline-button">
+                    GET IN TOUCH <span aria-hidden="true">↗</span>
+                </a>
+            </div>
+            } @else {
+            <div class="job-list">
+                @for (job of jobs; track job.id; let index = $index) {
+                <article class="job-card">
+                    <div class="job-number">{{ (index + 1).toString().padStart(2, '0') }}</div>
+
+                    <div class="job-main">
+                        <div class="job-tags">
+                            <span class="job-tag">{{ job.job_type }}</span>
+                            <span class="job-location">
+                                <span aria-hidden="true">⌖</span> {{ job.location }}
+                            </span>
+                        </div>
+                        <h3>{{ job.title }}</h3>
+                        <div class="job-description">
+                            @for (line of formatJobDescription(job.description); track $index) {
+                            <p>{{ line }}</p>
+                            }
+                        </div>
+                    </div>
+
+                    <div class="job-action">
+                        <button type="button" class="apply-button" (click)="openApplication(job)">
+                            APPLY NOW <span aria-hidden="true">↗</span>
+                        </button>
+                    </div>
+                </article>
+                }
+            </div>
+            }
+        </div>
+    </section>
+
+    <!-- APPLICATION FORM -->
+    @if (selectedJob) {
+    <section class="application-section section-padding" id="application-form">
+        <div class="container application-layout">
+            <div class="application-aside">
+                <span class="section-label">TAKE THE NEXT STEP</span>
+                <h2>Your next chapter<br><span>starts here.</span></h2>
+                <p>
+                    Tell us a little about yourself and share your resume.
+                    Our team will review your application.
+                </p>
+
+                <div class="selected-role">
+                    <span>YOU'RE APPLYING FOR</span>
+                    <strong>{{ selectedJob.title }}</strong>
+                    <small>{{ selectedJob.location }} · {{ selectedJob.job_type }}</small>
+                </div>
+
+                <button type="button" class="text-button" (click)="closeApplication()">
+                    <span aria-hidden="true">←</span> BACK TO OPEN POSITIONS
+                </button>
+            </div>
+
+            <div class="application-form-wrap">
+                @if (applicationSuccess) {
+                <div class="application-success">
+                    <span class="success-icon" aria-hidden="true">✓</span>
+                    <span class="section-label">APPLICATION RECEIVED</span>
+                    <h3>Thank you for<br><span>your interest.</span></h3>
+                    <p>
+                        Your application has been submitted successfully.
+                        We appreciate you considering NAD Innovations.
+                    </p>
+                    <button type="button" class="gold-button" (click)="closeApplication()">
+                        BACK TO CAREERS <span aria-hidden="true">↗</span>
+                    </button>
+                </div>
+                } @else {
+                <div class="form-heading">
+                    <span class="section-label">APPLICATION FORM</span>
+                    <h3>Let's get to know you.</h3>
+                    <p>Fields marked with * are required.</p>
+                </div>
+
+                <form #applicationForm="ngForm" (ngSubmit)="submitApplication(applicationForm)" novalidate>
+                    <div class="form-field">
+                        <label for="applicant-name">FULL NAME <span>*</span></label>
+                        <input id="applicant-name" name="applicantName" type="text" [(ngModel)]="applicantName" required
+                            minlength="2" maxlength="150" autocomplete="name" placeholder="Enter your full name"
+                            #nameControl="ngModel">
+                        @if (nameControl.invalid && (nameControl.touched || applicationForm.submitted)) {
+                        <small class="field-error">Please enter your name (at least 2 characters).</small>
+                        }
+                    </div>
+
+                    <div class="form-field">
+                        <label for="applicant-email">EMAIL ADDRESS <span>*</span></label>
+                        <input id="applicant-email" name="applicantEmail" type="email" [(ngModel)]="applicantEmail"
+                            required email maxlength="255" autocomplete="email" placeholder="you@example.com"
+                            #emailControl="ngModel">
+                        @if (emailControl.invalid && (emailControl.touched || applicationForm.submitted)) {
+                        <small class="field-error">Please enter a valid email address.</small>
+                        }
+                    </div>
+
+                    <div class="form-field">
+                        <label for="resume-file">UPLOAD YOUR RESUME <span>*</span></label>
+                        <label class="upload-box" for="resume-file">
+                            <span class="upload-icon" aria-hidden="true">↑</span>
+                            <span class="upload-copy">
+                                <strong>{{ selectedResume ? selectedResume.name : 'Choose a file or drag it here'
+                                    }}</strong>
+                                <small>PDF, DOC or DOCX · Maximum 5 MB</small>
+                            </span>
+                            <span class="browse-label">BROWSE</span>
+                        </label>
+                        <input id="resume-file" class="visually-hidden" type="file"
+                            accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+                            (change)="onResumeSelected($event)">
+                        @if (resumeError) {
+                        <small class="field-error">{{ resumeError }}</small>
+                        }
+                    </div>
+
+                    @if (applicationError) {
+                    <div class="form-alert" role="alert">{{ applicationError }}</div>
+                    }
+
+                    <button class="gold-button submit-button" type="submit" [disabled]="isSubmitting">
+                        @if (isSubmitting) {
+                        <span class="button-spinner" aria-hidden="true"></span>
+                        SUBMITTING...
+                        } @else {
+                        SUBMIT APPLICATION <span aria-hidden="true">↗</span>
+                        }
+                    </button>
+
+                    <p class="privacy-note">
+                        Your information will be used only for recruitment and handled
+                        in accordance with our privacy practices.
+                    </p>
+                </form>
+                }
+            </div>
+        </div>
+    </section>
+    }
+
+    <!-- CULTURE / CTA -->
+    <section class="careers-cta">
+        <div class="container cta-inner">
+            <div>
+                <span class="section-label">DON'T SEE YOUR ROLE?</span>
+                <h2>Good people make<br><span>great things happen.</span></h2>
+                <p>Tell us about your skills and the kind of work you want to do.</p>
+            </div>
+            <a routerLink="/contact" fragment="contact-details" class="gold-button">
+                CONNECT WITH US <span aria-hidden="true">↗</span>
+            </a>
+        </div>
+    </section>
+
+</main>
