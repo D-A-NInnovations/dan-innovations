@@ -1,0 +1,96 @@
+
+name: Deploy NAD Innovations to GitHub Pages
+
+on:
+  push:
+    branches:
+      - main
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build Angular Application
+    runs-on: ubuntu-latest
+
+    steps:
+      # Checkout source code
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      # Setup Node.js
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      # Install dependencies
+      - name: Install Dependencies
+        run: npm ci
+
+      # Build Angular application for GitHub Pages
+      - name: Build Angular Application
+        run: |
+          npx ng build --configuration production --base-href /dan-innovations/
+
+      # Prepare static files for GitHub Pages
+      - name: Prepare Deployment Files
+        run: |
+          BUILD_DIR=""
+
+          # Find Angular browser output (SSR/static build)
+          if [ -d "dist" ]; then
+            BUILD_DIR=$(find dist -type f -path "*/browser/index.html" -print -quit | xargs -r dirname)
+          fi
+
+          # Fallback for a standard Angular SPA build
+          if [ -z "$BUILD_DIR" ]; then
+            BUILD_DIR=$(find dist -type f -name "index.html" ! -path "*/server/*" -print -quit | xargs -r dirname)
+          fi
+
+          if [ -z "$BUILD_DIR" ] || [ ! -f "$BUILD_DIR/index.html" ]; then
+            echo "ERROR: Angular index.html was not found."
+            echo "Check angular.json and the production build output."
+            exit 1
+          fi
+
+          echo "Deploying directory: $BUILD_DIR"
+
+          # Prevent GitHub Pages from ignoring underscore folders
+          touch "$BUILD_DIR/.nojekyll"
+
+          # SPA route fallback
+          cp "$BUILD_DIR/index.html" "$BUILD_DIR/404.html"
+
+          echo "BUILD_DIR=$BUILD_DIR" >> "$GITHUB_ENV"
+
+      # Upload deployment artifact
+      - name: Upload GitHub Pages Artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ${{ env.BUILD_DIR }}
+
+  deploy:
+    name: Deploy to GitHub Pages
+    runs-on: ubuntu-latest
+    needs: build
+
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      # Deploy website
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
