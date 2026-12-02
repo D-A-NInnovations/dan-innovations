@@ -42,8 +42,12 @@ export class Login {
 
     try {
 
-      const redirectTo =
-        `${window.location.origin}/admin/auth-callback`;
+      // Respects the application's configured base href,
+      // including GitHub Pages subdirectory deployments.
+      const redirectTo = new URL(
+        'admin/auth-callback',
+        document.baseURI
+      ).toString();
 
       await this.authService.sendMagicLink(
         normalizedEmail,
@@ -51,15 +55,17 @@ export class Login {
       );
 
       this.successMessage.set(
-        'Magic Link sent successfully. Please check your inbox and click the sign-in link.'
+        'Your secure sign-in link has been sent. Please check your inbox.'
       );
+
+      this.email = '';
 
     } catch (error: unknown) {
 
       this.errorMessage.set(
         error instanceof Error
           ? error.message
-          : 'Unable to send the sign-in link.'
+          : 'Unable to send the sign-in link. Please try again.'
       );
 
     } finally {
