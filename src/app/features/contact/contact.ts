@@ -7,13 +7,9 @@ import {
 
 import { CommonModule } from '@angular/common';
 import { FormsModule, NgForm } from '@angular/forms';
-
-import { SupabaseService } from '../../core/services/supabase.service';
 import { RouterLink } from '@angular/router';
 
-/* =========================================================
-   INTERFACES
-========================================================= */
+import { SupabaseService } from '../../core/services/supabase.service';
 
 interface ContactDetails {
   id: number;
@@ -32,22 +28,15 @@ interface ContactDetails {
   is_public: boolean;
 }
 
-interface TeamMember {
-  id: string;
-  name: string;
-  designation: string;
-  photo_url: string | null;
-  linkedin_url: string | null;
-}
-
 interface SocialLink {
   name: string;
   url: string;
 }
 
-/* =========================================================
-   CONTACT COMPONENT
-========================================================= */
+interface ServiceOption {
+  id: string;
+  title: string;
+}
 
 @Component({
   selector: 'app-contact',
@@ -61,25 +50,18 @@ interface SocialLink {
   styleUrl: './contact.scss'
 })
 export class Contact implements OnInit {
-
-  /* =======================================================
-     DEPENDENCIES
-  ======================================================= */
-
   private readonly supabase = inject(SupabaseService);
   private readonly cdr = inject(ChangeDetectorRef);
 
-  /* =======================================================
-     COMPONENT STATE
-  ======================================================= */
-
   contact: ContactDetails | null = null;
-
-  teamMembers: TeamMember[] = [];
+  services: ServiceOption[] = [];
 
   isLoading = true;
   hasError = false;
+
   isSubmitting = false;
+  submitSuccess = false;
+  submitError = '';
 
   formData = {
     fullName: '',
@@ -90,30 +72,17 @@ export class Contact implements OnInit {
     message: ''
   };
 
-  /* =======================================================
-     LIFECYCLE
-  ======================================================= */
-
   ngOnInit(): void {
     void this.loadPageData();
   }
 
-  /* =======================================================
-     LOAD CONTACT & TEAM DATA FROM SUPABASE
-  ======================================================= */
-
   async loadPageData(): Promise<void> {
-
     this.isLoading = true;
     this.hasError = false;
-
     this.cdr.markForCheck();
 
     try {
-
-      const [contactResult, teamResult] = await Promise.all([
-
-        // Contact details
+      const [contactResult, servicesResult] = await Promise.all([
         this.supabase.client
           .from('contact_details')
           .select(`
@@ -136,115 +105,66 @@ export class Contact implements OnInit {
           .eq('is_public', true)
           .maybeSingle(),
 
-        // Team members
         this.supabase.client
-          .from('team_members')
-          .select(`
-            id,
-            name,
-            designation,
-            photo_url,
-            linkedin_url
-          `)
-          .order('created_at', {
-            ascending: true
-          })
-
+          .from('services')
+          .select('id, title')
+          .eq('is_active', true)
+          .order('title', { ascending: true })
       ]);
 
-      // Check Supabase errors
       if (contactResult.error) {
         throw contactResult.error;
       }
 
-      if (teamResult.error) {
-        throw teamResult.error;
-      }
-
-      // Assign contact details
       this.contact = contactResult.data as ContactDetails | null;
 
-      // Assign team members
-      this.teamMembers = (teamResult.data ?? []) as TeamMember[];
-
-      // Set default JSONB values
       if (this.contact) {
-
         this.contact.business_hours =
           this.contact.business_hours ?? {};
 
         this.contact.social_links =
           this.contact.social_links ?? {};
+      }
 
+      // Service loading is independent of contact information.
+      // A services query error should not break the entire contact page.
+      if (servicesResult.error) {
+        console.error(
+          '[Contact] Failed to load services:',
+          servicesResult.error
+        );
+        this.services = [];
+      } else {
+        this.services = (servicesResult.data ?? []) as ServiceOption[];
       }
 
       this.hasError = false;
-
     } catch (error) {
-
-      console.error(
-        '[Contact] Failed to load page data:',
-        error
-      );
+      console.error('[Contact] Failed to load contact data:', error);
 
       this.hasError = true;
-
       this.contact = null;
-      this.teamMembers = [];
-
+      this.services = [];
     } finally {
-
       this.isLoading = false;
-
-      // Update the UI after asynchronous Supabase requests
       this.cdr.detectChanges();
-
     }
-
   }
-
-  /* =======================================================
-     BUSINESS HOURS
-  ======================================================= */
 
   get businessHours(): Record<string, string> {
-
     return this.contact?.business_hours ?? {};
-
   }
-
-  /* =======================================================
-     PHONE LINK
-  ======================================================= */
 
   get phoneLink(): string {
-
-    return (this.contact?.phone ?? '')
-      .replace(/[^\d+]/g, '');
-
+    return (this.contact?.phone ?? '').replace(/[^\d+]/g, '');
   }
-
-  /* =======================================================
-     WHATSAPP LINK
-  ======================================================= */
 
   get whatsappLink(): string {
-
-    const number = (this.contact?.whatsapp ?? '')
-      .replace(/\D/g, '');
-
-    return number
-      ? `https://wa.me/${number}`
-      : '';
-
+    const number = (this.contact?.whatsapp ?? '').replace(/\D/g, '');
+    return number ? `https://wa.me/${number}` : '';
   }
 
-  /* =======================================================
-     CONTACT ADDRESS
-  ======================================================= */
-
   get contactAddress(): string {
-
     if (!this.contact) {
       return '';
     }
@@ -256,21 +176,12 @@ export class Contact implements OnInit {
       this.contact.postal_code,
       this.contact.country
     ]
-      .filter((part): part is string =>
-        Boolean(part?.trim())
-      )
+      .filter((part): part is string => Boolean(part?.trim()))
       .join(', ');
-
   }
 
-  /* =======================================================
-     GOOGLE MAPS LINK
-  ======================================================= */
-
   get mapsLink(): string {
-
-    const configuredUrl =
-      this.contact?.google_maps_url?.trim();
+    const configuredUrl = this.contact?.google_maps_url?.trim();
 
     if (configuredUrl) {
       return configuredUrl;
@@ -281,15 +192,9 @@ export class Contact implements OnInit {
     );
 
     return `https://www.google.com/maps/search/?api=1&query=${query}`;
-
   }
 
-  /* =======================================================
-     SOCIAL LINKS
-  ======================================================= */
-
   get socialLinks(): SocialLink[] {
-
     const links = this.contact?.social_links ?? {};
 
     const supportedPlatforms = [
@@ -300,110 +205,66 @@ export class Contact implements OnInit {
     ];
 
     return supportedPlatforms
-
-      .filter(platform => {
-        const value = links[platform]?.trim();
-        return Boolean(value);
-      })
-
+      .filter(platform => Boolean(links[platform]?.trim()))
       .map(platform => ({
         name: this.capitalize(platform),
         url: links[platform].trim()
       }));
-
   }
-
-  /* =======================================================
-     TEAM MEMBER INITIALS
-  ======================================================= */
-
-  getInitials(name: string): string {
-
-    return name
-      .trim()
-      .split(/\s+/)
-      .slice(0, 2)
-      .map(part => part.charAt(0).toUpperCase())
-      .join('');
-
-  }
-
-  /* =======================================================
-     CAPITALIZE TEXT
-  ======================================================= */
 
   private capitalize(value: string): string {
-
     return value.charAt(0).toUpperCase() + value.slice(1);
-
   }
 
-  /* =======================================================
-     SUBMIT CONTACT ENQUIRY
-  ======================================================= */
+  async submitEnquiry(form: NgForm): Promise<void> {
+    this.submitError = '';
 
-  submitEnquiry(form: NgForm): void {
-
-    // Validate form
-    if (
-      form.invalid ||
-      !this.contact?.email ||
-      this.isSubmitting
-    ) {
-
-      form.control.markAllAsTouched();
-
-      this.cdr.markForCheck();
-
+    if (this.isSubmitting) {
       return;
+    }
 
+    if (form.invalid) {
+      form.control.markAllAsTouched();
+      this.cdr.markForCheck();
+      return;
+    }
+
+    const fullName = this.formData.fullName.trim();
+    const email = this.formData.email.trim().toLowerCase();
+    const phone = this.formData.phone.trim();
+    const service = this.formData.service.trim();
+    const subject = this.formData.subject.trim();
+    const message = this.formData.message.trim();
+
+    if (fullName.length < 2 || message.length < 10) {
+      this.submitError =
+        'Please check your name and project description.';
+      return;
     }
 
     this.isSubmitting = true;
-
     this.cdr.markForCheck();
 
-    const recipient = this.contact.email;
-
-    const subject =
-      this.formData.subject.trim() ||
-      `New enquiry from ${this.formData.fullName.trim()}`;
-
-    const body = [
-
-      `Name: ${this.formData.fullName.trim()}`,
-
-      `Email: ${this.formData.email.trim()}`,
-
-      `Phone: ${this.formData.phone.trim() || 'Not provided'}`,
-
-      `Service: ${this.formData.service || 'Not specified'}`,
-
-      '',
-
-      'Message:',
-
-      this.formData.message.trim(),
-
-      '',
-
-      '---',
-
-      `Sent through the ${this.contact.company_name} website contact form.`
-
-    ].join('\n');
-
-    const mailtoUrl =
-      `mailto:${encodeURIComponent(recipient)}` +
-      `?subject=${encodeURIComponent(subject)}` +
-      `&body=${encodeURIComponent(body)}`;
-
     try {
+      const { error } = await this.supabase.client
+        .from('project_enquiries')
+        .insert({
+          full_name: fullName,
+          email,
+          phone: phone || null,
+          service: service || null,
+          subject: subject || null,
+          message,
+          status: 'new'
+        });
 
-      // Open the user's default email application
-      window.location.href = mailtoUrl;
+      if (error) {
+        throw error;
+      }
 
-      // Reset form
+      this.submitSuccess = true;
+      this.submitError = '';
+
       form.resetForm();
 
       this.formData = {
@@ -414,22 +275,34 @@ export class Contact implements OnInit {
         subject: '',
         message: ''
       };
-
     } catch (error) {
-
       console.error(
-        '[Contact] Unable to open email application:',
+        '[Contact] Project enquiry submission failed:',
         error
       );
 
+      this.submitSuccess = false;
+      this.submitError =
+        'We could not submit your enquiry right now. Please try again. If the problem continues, contact us directly using the details on this page.';
     } finally {
-
       this.isSubmitting = false;
-
       this.cdr.detectChanges();
-
     }
-
   }
 
+  startAnotherEnquiry(): void {
+    this.submitSuccess = false;
+    this.submitError = '';
+
+    this.formData = {
+      fullName: '',
+      email: '',
+      phone: '',
+      service: '',
+      subject: '',
+      message: ''
+    };
+
+    this.cdr.markForCheck();
+  }
 }

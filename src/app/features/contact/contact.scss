@@ -1458,236 +1458,6 @@ html {
     font-weight: 600;
 }
 
-/* =========================================================
-   11. TEAM SECTION
-========================================================= */
-
-.team-section {
-    position: relative;
-
-    padding: 110px 0;
-
-    overflow: hidden;
-
-    border-top: 1px solid rgba(198, 164, 90, 0.08);
-
-    background:
-        radial-gradient(ellipse at 50% 100%,
-            rgba(29, 71, 39, 0.14),
-            transparent 55%),
-        #0a110c;
-}
-
-.team-heading {
-    margin-bottom: 48px;
-}
-
-.team-grid {
-    display: grid;
-
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-
-    gap: 24px;
-}
-
-.team-card {
-    position: relative;
-
-    overflow: hidden;
-
-    border: 1px solid var(--border);
-    border-radius: var(--radius-md);
-
-    background: linear-gradient(145deg,
-            #121d15,
-            #0c130e);
-
-    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.18);
-
-    transition:
-        transform 0.4s ease,
-        border-color 0.4s ease,
-        box-shadow 0.4s ease;
-}
-
-.team-card:hover {
-    transform: translateY(-8px);
-
-    border-color: rgba(198, 164, 90, 0.55);
-
-    box-shadow:
-        0 25px 55px rgba(0, 0, 0, 0.3),
-        0 0 30px rgba(198, 164, 90, 0.07);
-}
-
-.team-photo {
-    position: relative;
-
-    display: grid;
-
-    height: 310px;
-
-    place-items: center;
-
-    overflow: hidden;
-
-    background:
-        radial-gradient(circle at 50% 30%,
-            rgba(198, 164, 90, 0.15),
-            transparent 50%),
-        linear-gradient(145deg,
-            #1a3020,
-            #101a13);
-}
-
-.team-photo::after {
-    position: absolute;
-    inset: 45% 0 0;
-
-    background: linear-gradient(to bottom,
-            transparent,
-            rgba(7, 11, 8, 0.55));
-
-    content: "";
-
-    pointer-events: none;
-}
-
-.team-photo img {
-    width: 100%;
-    height: 100%;
-
-    object-fit: cover;
-    object-position: center top;
-
-    transition: transform 0.65s cubic-bezier(.2, .7, .2, 1);
-}
-
-.team-card:hover .team-photo img {
-    transform: scale(1.07);
-}
-
-.team-placeholder {
-    display: flex;
-
-    width: 100%;
-    height: 100%;
-
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-
-    gap: 14px;
-
-    background:
-        radial-gradient(circle at center,
-            rgba(198, 164, 90, 0.16),
-            transparent 45%),
-        linear-gradient(145deg,
-            #172e1e,
-            #101a13);
-}
-
-.team-placeholder span {
-    color: var(--gold-light);
-
-    font-family: Georgia, "Times New Roman", serif;
-
-    font-size: 75px;
-    font-style: italic;
-    font-weight: 400;
-
-    text-shadow: 0 5px 30px rgba(198, 164, 90, 0.15);
-}
-
-.team-placeholder small {
-    color: rgba(226, 199, 127, 0.7);
-
-    font-size: 8px;
-    font-weight: 800;
-    letter-spacing: 3px;
-}
-
-.team-linkedin {
-    position: absolute;
-    right: 17px;
-    bottom: 17px;
-
-    z-index: 2;
-
-    display: grid;
-
-    width: 42px;
-    height: 42px;
-
-    place-items: center;
-
-    border: 1px solid rgba(198, 164, 90, 0.38);
-    border-radius: 7px;
-
-    background: rgba(7, 13, 9, 0.88);
-
-    color: var(--gold-light);
-
-    font-size: 12px;
-    font-weight: 800;
-
-    text-decoration: none;
-
-    backdrop-filter: blur(10px);
-
-    transition:
-        background 0.3s ease,
-        color 0.3s ease,
-        transform 0.3s ease;
-}
-
-.team-linkedin:hover {
-    transform: translateY(-3px);
-
-    background: var(--gold);
-
-    color: #11160f;
-}
-
-.team-details {
-    position: relative;
-
-    padding: 25px;
-}
-
-.team-details::before {
-    position: absolute;
-    top: 0;
-    left: 25px;
-
-    width: 35px;
-    height: 1px;
-
-    background: var(--gold);
-
-    content: "";
-}
-
-.team-details h3 {
-    margin: 0;
-
-    color: var(--text);
-
-    font-size: 17px;
-    font-weight: 600;
-    letter-spacing: -0.3px;
-}
-
-.team-details p {
-    margin: 9px 0 0;
-
-    color: var(--gold);
-
-    font-size: 10px;
-    font-weight: 600;
-    letter-spacing: 0.8px;
-}
 
 /* =========================================================
    12. SOCIAL LINKS
@@ -2046,10 +1816,6 @@ html {
         padding: 45px;
     }
 
-    .team-photo {
-        height: 270px;
-    }
-
     .social-inner {
         gap: 25px;
     }
@@ -2098,10 +1864,6 @@ html {
 
     .team-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .team-photo {
-        height: 270px;
     }
 
     .social-inner {
@@ -2284,9 +2046,6 @@ html {
 
     .hours-section,
     .location-section,
-    .team-section {
-        padding: 80px 0;
-    }
 
     .hours-intro h2 {
         font-size: 43px;
@@ -2329,10 +2088,6 @@ html {
     .team-grid {
         grid-template-columns: 1fr;
         gap: 20px;
-    }
-
-    .team-photo {
-        height: 320px;
     }
 
     .team-details {
@@ -2439,10 +2194,6 @@ html {
         font-size: 11px;
     }
 
-    .team-photo {
-        height: 280px;
-    }
-
     .social-links {
         grid-template-columns: 1fr;
     }
@@ -2466,4 +2217,661 @@ html {
         transition-duration: 0.01ms !important;
     }
 
+}
+
+/* =========================================================
+   21. CONTACT FORM — PREMIUM UI REFINEMENT
+   Polished form surfaces, hierarchy, feedback and interactions
+========================================================= */
+
+.contact-form-card {
+    padding: clamp(28px, 4vw, 48px);
+    border: 1px solid rgba(198, 164, 90, 0.22);
+    border-radius: 18px;
+    background:
+        radial-gradient(ellipse at 100% 0%, rgba(198, 164, 90, 0.085), transparent 34%),
+        radial-gradient(ellipse at 0% 100%, rgba(30, 82, 43, 0.12), transparent 42%),
+        linear-gradient(145deg, #111a14 0%, #0b120d 58%, #0a100c 100%);
+    box-shadow:
+        0 28px 80px rgba(0, 0, 0, 0.30),
+        inset 0 1px 0 rgba(255, 255, 255, 0.035);
+}
+
+.contact-form-card::before {
+    left: 8%;
+    right: 8%;
+    height: 1px;
+    opacity: 0.85;
+    background: linear-gradient(90deg, transparent, #e5c477 25%, #c6a45a 75%, transparent);
+}
+
+.form-heading {
+    position: relative;
+    margin-bottom: 38px;
+}
+
+.form-heading .section-label {
+    margin-bottom: 4px;
+}
+
+.form-heading h3 {
+    max-width: 520px;
+    margin: 17px 0 13px;
+    font-size: clamp(32px, 4vw, 43px);
+    line-height: 1.12;
+    letter-spacing: -1.9px;
+}
+
+.form-heading>p {
+    max-width: 460px;
+    color: #aeb7aa;
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+.contact-form-card form {
+    gap: 23px;
+}
+
+.form-row {
+    gap: 20px;
+}
+
+.form-field {
+    gap: 9px;
+}
+
+.form-field label {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 5px;
+    color: #e8e9df;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.25px;
+    line-height: 1.6;
+}
+
+.form-field label span {
+    color: var(--gold-light);
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+}
+
+.form-field input,
+.form-field select,
+.form-field textarea {
+    border: 1px solid rgba(205, 211, 197, 0.13);
+    border-radius: 8px;
+    background: rgba(5, 12, 7, 0.72);
+    color: #f4f2eb;
+    font-size: 13px;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.015);
+}
+
+.form-field input,
+.form-field select {
+    height: 56px;
+    padding-inline: 17px;
+}
+
+.form-field textarea {
+    min-height: 165px;
+    padding: 17px;
+    line-height: 1.75;
+}
+
+.form-field input::placeholder,
+.form-field textarea::placeholder {
+    color: #778277;
+}
+
+.form-field input:hover,
+.form-field select:hover,
+.form-field textarea:hover {
+    border-color: rgba(198, 164, 90, 0.42);
+    background: rgba(7, 16, 9, 0.9);
+}
+
+.form-field input:focus,
+.form-field select:focus,
+.form-field textarea:focus {
+    border-color: rgba(229, 196, 119, 0.9);
+    background: #0a140d;
+    box-shadow:
+        0 0 0 3px rgba(198, 164, 90, 0.10),
+        0 8px 24px rgba(0, 0, 0, 0.15);
+}
+
+.form-field select {
+    appearance: none;
+    padding-right: 42px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23e5c477' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 16px center;
+}
+
+.form-field select option {
+    background: #101a13;
+    color: #f4f2eb;
+}
+
+.field-error {
+    display: block;
+    margin-top: 1px;
+    color: #f0a99d;
+    font-size: 10px;
+    line-height: 1.5;
+}
+
+.form-field input.ng-invalid.ng-touched,
+.form-field select.ng-invalid.ng-touched,
+.form-field textarea.ng-invalid.ng-touched,
+.form-field input[aria-invalid="true"],
+.form-field select[aria-invalid="true"],
+.form-field textarea[aria-invalid="true"] {
+    border-color: rgba(230, 130, 115, 0.8);
+    box-shadow: 0 0 0 3px rgba(220, 110, 95, 0.08);
+}
+
+.character-count,
+.form-character-count {
+    display: block;
+    margin-top: -3px;
+    color: #879286;
+    font-size: 10px;
+    line-height: 1.5;
+    text-align: right;
+}
+
+/* Main submit action */
+.submit-button {
+    min-height: 58px;
+    border: 1px solid rgba(240, 217, 155, 0.8);
+    border-radius: 8px;
+    background: linear-gradient(110deg, #b18b48 0%, #e6ce91 52%, #c6a45a 100%);
+    color: #11170f;
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 2.1px;
+    box-shadow:
+        0 10px 28px rgba(198, 164, 90, 0.13),
+        inset 0 1px 0 rgba(255, 255, 255, 0.28);
+}
+
+.submit-button:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow:
+        0 16px 36px rgba(198, 164, 90, 0.20),
+        0 0 24px rgba(198, 164, 90, 0.08);
+}
+
+.submit-button:active:not(:disabled) {
+    transform: translateY(0);
+}
+
+.submit-button:disabled {
+    cursor: wait;
+    opacity: 0.68;
+    filter: saturate(0.72);
+    transform: none;
+    box-shadow: none;
+}
+
+.form-note {
+    max-width: 520px;
+    margin: -3px auto 0;
+    color: #929d90;
+    font-size: 10px;
+    line-height: 1.8;
+    text-align: center;
+}
+
+/* Success and error feedback panels.
+   These styles apply when the matching message element is rendered. */
+.form-success,
+.form-error,
+.submit-success,
+.submit-error,
+.success-message,
+.error-message,
+.success-state,
+.error-state-message {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    gap: 13px;
+    width: 100%;
+    margin: 0 0 24px;
+    padding: 17px 19px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    font-size: 12px;
+    line-height: 1.75;
+    overflow-wrap: anywhere;
+    animation: enquiryMessageIn 0.45s ease both;
+}
+
+.form-success,
+.submit-success,
+.success-message,
+.success-state {
+    border-color: rgba(126, 188, 128, 0.28);
+    background:
+        radial-gradient(circle at 0% 50%, rgba(126, 188, 128, 0.10), transparent 55%),
+        rgba(30, 75, 39, 0.20);
+    color: #d4ead5;
+}
+
+.form-error,
+.submit-error,
+.error-message,
+.error-state-message {
+    border-color: rgba(230, 154, 142, 0.30);
+    background: rgba(110, 43, 37, 0.18);
+    color: #f0c0b7;
+}
+
+.form-success strong,
+.submit-success strong,
+.success-message strong,
+.success-state strong {
+    display: block;
+    margin-bottom: 3px;
+    color: #e0f0df;
+    font-size: 13px;
+    font-weight: 750;
+}
+
+.form-success p,
+.submit-success p,
+.success-message p,
+.success-state p {
+    margin: 0;
+    color: #b6cdb7;
+    font-size: 11px;
+    line-height: 1.8;
+}
+
+.form-success svg,
+.form-error svg,
+.submit-success svg,
+.submit-error svg,
+.success-message svg,
+.error-message svg {
+    flex: 0 0 19px;
+    width: 19px;
+    height: 19px;
+    margin-top: 1px;
+}
+
+.success-icon,
+.form-success-icon {
+    display: grid;
+    flex: 0 0 34px;
+    width: 34px;
+    height: 34px;
+    place-items: center;
+    border: 1px solid rgba(126, 188, 128, 0.32);
+    border-radius: 50%;
+    background: rgba(126, 188, 128, 0.10);
+    color: #a9d8ad;
+    font-size: 16px;
+}
+
+.success-content {
+    min-width: 0;
+    flex: 1;
+}
+
+.success-content h4 {
+    margin: 0 0 4px;
+    color: #e4f0e2;
+    font-size: 14px;
+    font-weight: 750;
+}
+
+.success-content p {
+    margin: 0;
+    color: #b5c7b4;
+    font-size: 11px;
+    line-height: 1.8;
+}
+
+.submit-another,
+.submit-another-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    margin-top: 13px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--gold-light);
+    font-size: 9px;
+    font-weight: 850;
+    letter-spacing: 1.4px;
+    text-decoration: none;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: gap 0.25s ease, color 0.25s ease;
+}
+
+.submit-another:hover,
+.submit-another-button:hover {
+    gap: 14px;
+    color: #fff0bd;
+}
+
+/* Optional trust / security note */
+.form-security-note {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin: 2px 0 0;
+    color: #8d998d;
+    font-size: 10px;
+    line-height: 1.7;
+    text-align: center;
+}
+
+.form-security-note svg {
+    flex: 0 0 14px;
+    width: 14px;
+    height: 14px;
+    color: var(--gold);
+}
+
+/* Refined responsive form layout */
+@media (max-width: 600px) {
+    .contact-form-card {
+        padding: 27px 21px;
+        border-radius: 13px;
+    }
+
+    .form-heading {
+        margin-bottom: 28px;
+    }
+
+    .form-heading h3 {
+        font-size: 32px;
+        letter-spacing: -1.35px;
+    }
+
+    .form-heading>p {
+        font-size: 12px;
+    }
+
+    .contact-form-card form {
+        gap: 19px;
+    }
+
+    .form-row {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 18px;
+    }
+
+    .form-field input,
+    .form-field select {
+        height: 52px;
+    }
+
+    .form-field textarea {
+        min-height: 140px;
+    }
+
+    .submit-button {
+        min-height: 54px;
+        padding-inline: 15px;
+        font-size: 9px;
+        letter-spacing: 1.5px;
+    }
+
+    .form-success,
+    .form-error,
+    .submit-success,
+    .submit-error,
+    .success-message,
+    .error-message,
+    .success-state,
+    .error-state-message {
+        gap: 10px;
+        padding: 14px;
+        font-size: 11px;
+    }
+}
+
+@media (max-width: 380px) {
+    .contact-form-card {
+        padding: 23px 16px;
+    }
+
+    .form-heading h3 {
+        font-size: 29px;
+    }
+
+    .form-field input,
+    .form-field select,
+    .form-field textarea {
+        font-size: 12px;
+    }
+
+    .submit-button {
+        font-size: 8px;
+        letter-spacing: 1.1px;
+    }
+}
+
+@keyframes enquiryMessageIn {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .form-success,
+    .form-error,
+    .submit-success,
+    .submit-error,
+    .success-message,
+    .error-message,
+    .success-state,
+    .error-state-message {
+        animation: none !important;
+    }
+}
+
+/* =========================================================
+   21. CONTACT FORM DETAILS & FEEDBACK
+========================================================= */
+
+.form-process {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 22px;
+    color: #aab4a7;
+    font-size: 10px;
+    line-height: 1.7;
+}
+
+.process-dot {
+    width: 7px;
+    height: 7px;
+    flex: 0 0 7px;
+    border-radius: 50%;
+    background: #86bd89;
+    box-shadow: 0 0 0 4px rgba(126, 188, 128, 0.09);
+}
+
+.process-divider {
+    width: 1px;
+    height: 13px;
+    margin-inline: 3px;
+    background: rgba(198, 164, 90, 0.35);
+}
+
+.optional-label {
+    color: var(--gold-light) !important;
+    font-size: 9px !important;
+    font-weight: 800;
+    letter-spacing: 0.8px;
+}
+
+.message-label-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px 14px;
+}
+
+.message-label-row>small {
+    color: #9ca697;
+    font-size: 10px;
+}
+
+.input-invalid {
+    border-color: rgba(230, 130, 115, 0.8) !important;
+    box-shadow: 0 0 0 3px rgba(220, 110, 95, 0.08) !important;
+}
+
+.form-feedback {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    width: 100%;
+    margin: 0 0 25px;
+    padding: 19px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    animation: enquiryMessageIn 0.4s ease both;
+}
+
+.success-feedback {
+    border-color: rgba(126, 188, 128, 0.30);
+    background:
+        radial-gradient(circle at 0% 50%, rgba(126, 188, 128, 0.10), transparent 58%),
+        rgba(30, 75, 39, 0.20);
+}
+
+.error-feedback {
+    border-color: rgba(230, 154, 142, 0.32);
+    background: rgba(110, 43, 37, 0.18);
+}
+
+.feedback-icon {
+    display: grid;
+    flex: 0 0 34px;
+    width: 34px;
+    height: 34px;
+    place-items: center;
+    border: 1px solid rgba(126, 188, 128, 0.38);
+    border-radius: 50%;
+    background: rgba(126, 188, 128, 0.10);
+    color: #b9e0bd;
+    font-size: 16px;
+    font-weight: 800;
+}
+
+.error-feedback .feedback-icon {
+    border-color: rgba(230, 154, 142, 0.4);
+    background: rgba(230, 154, 142, 0.08);
+    color: #efb2a8;
+}
+
+.form-feedback>div {
+    min-width: 0;
+    flex: 1;
+}
+
+.form-feedback h4 {
+    margin: 0 0 5px;
+    color: #e4f0e2;
+    font-size: 14px;
+    font-weight: 750;
+    line-height: 1.5;
+}
+
+.error-feedback h4 {
+    color: #f0c0b7;
+}
+
+.form-feedback p {
+    margin: 0;
+    color: #b6cdb7;
+    font-size: 11px;
+    line-height: 1.8;
+}
+
+.error-feedback p {
+    color: #e6b8af;
+}
+
+.feedback-action {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 13px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--gold-light);
+    font-size: 9px;
+    font-weight: 850;
+    letter-spacing: 1.3px;
+    cursor: pointer;
+    transition: gap 0.25s ease, color 0.25s ease;
+}
+
+.feedback-action:hover {
+    gap: 13px;
+    color: #fff0bd;
+}
+
+@keyframes enquiryMessageIn {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 600px) {
+    .form-process {
+        gap: 8px;
+        font-size: 9px;
+    }
+
+    .form-feedback {
+        gap: 11px;
+        padding: 14px;
+    }
+
+    .message-label-row {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .form-feedback {
+        animation: none !important;
+    }
 }

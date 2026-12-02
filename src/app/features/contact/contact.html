@@ -169,101 +169,194 @@
                     </div>
                 </div>
 
-                <!-- CONTACT FORM -->
+                <!-- ================= PROJECT ENQUIRY FORM ================= -->
                 <div class="contact-form-card">
+
                     <div class="form-heading">
                         <span class="section-label">START A PROJECT</span>
-                        <h3>Tell us about<br /><span>your idea.</span></h3>
+
+                        <h3>
+                            Tell us about<br />
+                            <span>your idea.</span>
+                        </h3>
+
                         <p>
-                            Share a few details and we'll help you take
-                            the next step.
+                            Share a few details about your project.
+                            Our team will review your enquiry and get in touch.
                         </p>
+
+                        <div class="form-process">
+                            <span class="process-dot"></span>
+                            <span>Secure project enquiry</span>
+                            <span class="process-divider"></span>
+                            <span>Usually takes 2 minutes</span>
+                        </div>
                     </div>
 
-                    <form #contactForm="ngForm" (ngSubmit)="submitEnquiry(contactForm)">
+                    <!-- SUCCESS FEEDBACK -->
+                    @if (submitSuccess) {
+                    <div class="form-feedback success-feedback" role="status" aria-live="polite">
+                        <span class="feedback-icon">✓</span>
 
+                        <div>
+                            <h4>Thank you! Your enquiry is received.</h4>
+                            <p>
+                                Your project details have been submitted successfully
+                                to NAD Innovations. Our team will review your enquiry
+                                and get back to you.
+                            </p>
+
+                            <button type="button" class="feedback-action" (click)="startAnotherEnquiry()">
+                                SUBMIT ANOTHER ENQUIRY ↗
+                            </button>
+                        </div>
+                    </div>
+                    }
+
+                    <!-- ERROR FEEDBACK -->
+                    @if (submitError) {
+                    <div class="form-feedback error-feedback" role="alert" aria-live="assertive">
+                        <span class="feedback-icon">!</span>
+
+                        <div>
+                            <h4>Submission unsuccessful</h4>
+                            <p>{{ submitError }}</p>
+                        </div>
+                    </div>
+                    }
+
+                    <!-- FORM IS HIDDEN AFTER SUCCESS -->
+                    @if (!submitSuccess) {
+                    <form #contactForm="ngForm" (ngSubmit)="submitEnquiry(contactForm)" novalidate>
+
+                        <!-- NAME AND EMAIL -->
                         <div class="form-row">
+
                             <div class="form-field">
-                                <label for="fullName">Your name <span>*</span></label>
+                                <label for="fullName">
+                                    Full name <span>*</span>
+                                </label>
+
                                 <input id="fullName" type="text" name="fullName" [(ngModel)]="formData.fullName"
-                                    placeholder="Enter your name" autocomplete="name" required minlength="2"
-                                    #fullName="ngModel" />
+                                    placeholder="Enter your full name" autocomplete="name" required minlength="2"
+                                    maxlength="120" #fullName="ngModel"
+                                    [class.input-invalid]="fullName.invalid && fullName.touched" />
 
                                 @if (fullName.invalid && fullName.touched) {
-                                <small class="field-error">Please enter your name.</small>
+                                <small class="field-error">
+                                    Please enter your name (at least 2 characters).
+                                </small>
                                 }
                             </div>
 
                             <div class="form-field">
-                                <label for="email">Email address <span>*</span></label>
+                                <label for="email">
+                                    Email address <span>*</span>
+                                </label>
+
                                 <input id="email" type="email" name="email" [(ngModel)]="formData.email"
-                                    placeholder="you@example.com" autocomplete="email" required email
-                                    #email="ngModel" />
+                                    placeholder="you@example.com" autocomplete="email" required email maxlength="254"
+                                    #email="ngModel" [class.input-invalid]="email.invalid && email.touched" />
 
                                 @if (email.invalid && email.touched) {
-                                <small class="field-error">Enter a valid email address.</small>
+                                <small class="field-error">
+                                    Please enter a valid email address.
+                                </small>
                                 }
                             </div>
+
                         </div>
 
+                        <!-- PHONE AND SERVICE -->
                         <div class="form-row">
+
                             <div class="form-field">
-                                <label for="phone">Phone number</label>
+                                <label for="phone">
+                                    Phone number
+                                    <span class="optional-label">OPTIONAL</span>
+                                </label>
+
                                 <input id="phone" type="tel" name="phone" [(ngModel)]="formData.phone"
-                                    placeholder="+91 00000 00000" autocomplete="tel" />
+                                    placeholder="+91 00000 00000" autocomplete="tel" maxlength="30" />
                             </div>
 
                             <div class="form-field">
-                                <label for="service">What do you need?</label>
+                                <label for="service">
+                                    Service required
+                                    <span class="optional-label">OPTIONAL</span>
+                                </label>
+
                                 <select id="service" name="service" [(ngModel)]="formData.service">
-                                    <option value="">Select a service</option>
-                                    <option value="Web Development">Web Development</option>
-                                    <option value="Mobile App Development">Mobile App Development</option>
-                                    <option value="Software Development">Software Development</option>
-                                    <option value="UI/UX Design">UI/UX Design</option>
-                                    <option value="Cloud & DevOps">Cloud & DevOps</option>
-                                    <option value="Consulting">Technology Consulting</option>
-                                    <option value="Other">Other</option>
+                                    <option value="">Choose a service</option>
+
+                                    @for (service of services; track service.id) {
+                                    <option [value]="service.title">
+                                        {{ service.title }}
+                                    </option>
+                                    }
                                 </select>
                             </div>
+
                         </div>
 
+                        <!-- PROJECT TITLE -->
                         <div class="form-field">
-                            <label for="subject">Subject</label>
+                            <label for="subject">
+                                Project title
+                                <span class="optional-label">OPTIONAL</span>
+                            </label>
+
                             <input id="subject" type="text" name="subject" [(ngModel)]="formData.subject"
-                                placeholder="What is this regarding?" />
+                                placeholder="e.g. Business website development" maxlength="200" />
                         </div>
 
+                        <!-- PROJECT DESCRIPTION -->
                         <div class="form-field">
-                            <label for="message">Your message <span>*</span></label>
+                            <div class="message-label-row">
+                                <label for="message">
+                                    Tell us about your project <span>*</span>
+                                </label>
+                                <small>Minimum 10 characters</small>
+                            </div>
+
                             <textarea id="message" name="message" [(ngModel)]="formData.message" rows="5"
-                                placeholder="Tell us a little about your project..." required minlength="10"
-                                #message="ngModel"></textarea>
+                                placeholder="Describe your idea, requirements, goals or challenges..." required
+                                minlength="10" maxlength="5000" #message="ngModel"
+                                [class.input-invalid]="message.invalid && message.touched"></textarea>
 
                             @if (message.invalid && message.touched) {
                             <small class="field-error">
-                                Please enter at least 10 characters.
+                                Please provide at least 10 characters.
                             </small>
                             }
+
+                            <div class="character-count">
+                                {{ formData.message.length || 0 }} / 5000 characters
+                            </div>
                         </div>
 
+                        <!-- SUBMIT BUTTON -->
                         <button type="submit" class="submit-button" [disabled]="isSubmitting">
 
                             @if (isSubmitting) {
                             <span class="button-loader"></span>
-                            OPENING EMAIL...
+                            SUBMITTING YOUR ENQUIRY...
                             } @else {
-                            SEND YOUR ENQUIRY
+                            SEND PROJECT ENQUIRY
                             <span>↗</span>
                             }
                         </button>
 
+                        <!-- PRIVACY NOTE -->
                         <p class="form-note">
-                            Your email app will open with your enquiry prepared.
-                            You can review and send it from there.
+                            <span>✦</span>
+                            Your information is securely submitted to NAD Innovations
+                            and used to respond to your project enquiry.
                         </p>
 
                     </form>
+                    }
+
                 </div>
             </div>
             }
@@ -345,58 +438,6 @@
                         <strong>{{ contact?.city || 'Kerala' }}, {{ contact?.country || 'India' }}</strong>
                     </div>
                 </div>
-            </div>
-
-        </div>
-    </section>
-    }
-
-    <!-- ================= TEAM ================= -->
-    @if (!isLoading && !hasError && teamMembers.length) {
-    <section class="team-section">
-        <div class="container">
-
-            <div class="section-heading team-heading">
-                <div>
-                    <span class="section-label">THE PEOPLE BEHIND THE WORK</span>
-                    <h2>Meet the <span>team.</span></h2>
-                </div>
-
-                <p>
-                    A team driven by curiosity, collaboration and
-                    a shared passion for building meaningful technology.
-                </p>
-            </div>
-
-            <div class="team-grid">
-                @for (member of teamMembers; track member.id) {
-                <article class="team-card">
-
-                    <div class="team-photo">
-                        @if (member.photo_url) {
-                        <img [src]="member.photo_url" [alt]="member.name" loading="lazy" />
-                        } @else {
-                        <div class="team-placeholder">
-                            <span>{{ getInitials(member.name) }}</span>
-                            <small>NAD INNOVATIONS</small>
-                        </div>
-                        }
-
-                        @if (member.linkedin_url) {
-                        <a class="team-linkedin" [href]="member.linkedin_url" target="_blank" rel="noopener noreferrer"
-                            [attr.aria-label]="'Visit ' + member.name + ' on LinkedIn'">
-                            in ↗
-                        </a>
-                        }
-                    </div>
-
-                    <div class="team-details">
-                        <h3>{{ member.name }}</h3>
-                        <p>{{ member.designation }}</p>
-                    </div>
-
-                </article>
-                }
             </div>
 
         </div>

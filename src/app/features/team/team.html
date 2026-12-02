@@ -1,1 +1,170 @@
-<p>team works!</p>
+<main class="team-page">
+
+    <!-- HERO -->
+    <section class="team-hero">
+        <div class="hero-grid" aria-hidden="true"></div>
+        <div class="hero-glow hero-glow-one" aria-hidden="true"></div>
+        <div class="hero-glow hero-glow-two" aria-hidden="true"></div>
+
+        <div class="container hero-content">
+            <div class="eyebrow">
+                <span class="eyebrow-line"></span>
+                THE PEOPLE BEHIND THE PROGRESS
+                <span class="eyebrow-line"></span>
+            </div>
+
+            <h1>
+                Meet the minds<br>
+                <span>behind the vision.</span>
+            </h1>
+
+            <p>
+                Great work begins with great people. Get to know the thinkers,
+                creators and problem-solvers shaping what comes next at NAD.
+            </p>
+
+            <a routerLink="/team" fragment="our-people" class="hero-link">
+                MEET OUR TEAM <span aria-hidden="true">↓</span>
+            </a>
+        </div>
+
+        <div class="hero-bottom" aria-hidden="true">
+            <span>PEOPLE</span>
+            <span class="hero-bottom-line"></span>
+            <span>PURPOSE</span>
+            <span class="hero-bottom-line"></span>
+            <span>POSSIBILITY</span>
+        </div>
+    </section>
+
+    <!-- INTRO -->
+    <section class="team-intro section-padding" id="our-people">
+        <div class="container">
+            <div class="people-heading">
+                <div class="people-heading-top">
+                    <span class="section-label"><span class="label-dot"></span> THE PEOPLE OF NAD</span>
+                    <span class="people-index">01 <span>/</span> OUR PEOPLE</span>
+                </div>
+
+                <div class="people-heading-main">
+                    <div class="people-title-wrap">
+                        <h2>Meet the people<br><span>moving us forward.</span></h2>
+                        <div class="heading-ornament" aria-hidden="true">
+                            <span></span><i>✦</i><span></span>
+                        </div>
+                    </div>
+                    <div class="people-intro-copy">
+                        <p>
+                            Behind every meaningful idea is a team that believes in it.
+                            Meet the people bringing creativity, expertise and purpose
+                            to everything we build at NAD Innovations.
+                        </p>
+                        <div class="people-meta">
+                            <span class="meta-line"></span>
+                            <span>CREATIVITY · COLLABORATION · IMPACT</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            @if (isLoading) {
+            <div class="state-panel">
+                <span class="loader" aria-hidden="true"></span>
+                <p>Getting to know our team...</p>
+            </div>
+            } @else if (hasError) {
+            <div class="state-panel state-error">
+                <span class="state-icon" aria-hidden="true">!</span>
+                <h3>We couldn't load the team just now.</h3>
+                <p>Please try again in a moment.</p>
+                <button type="button" class="gold-button" (click)="loadTeamMembers()">
+                    TRY AGAIN <span aria-hidden="true">↗</span>
+                </button>
+            </div>
+            } @else if (teamMembers.length === 0) {
+            <div class="state-panel">
+                <span class="state-icon" aria-hidden="true">✦</span>
+                <h3>Our team is growing.</h3>
+                <p>Meet the people behind NAD Innovations here soon.</p>
+            </div>
+            } @else {
+            <div class="team-grid">
+                @for (member of teamMembers; track member.id; let index = $index) {
+                <article class="team-card">
+                    <div class="member-visual">
+                        <div class="member-number">
+                            {{ (index + 1).toString().padStart(2, '0') }}
+                        </div>
+
+                        @if (member.photo_url) {
+                        <img class="member-photo" [src]="member.photo_url" [alt]="member.name" loading="lazy"
+                            decoding="async">
+                        } @else {
+                        <div class="member-placeholder" aria-label="No profile photo">
+                            <span>{{ getInitials(member.name) }}</span>
+                        </div>
+                        }
+
+                        <div class="photo-shade"></div>
+
+                        @if (member.linkedin_url) {
+                        <a class="linkedin-link" [href]="member.linkedin_url" target="_blank" rel="noopener noreferrer"
+                            [attr.aria-label]="'View ' + member.name + ' on LinkedIn'">
+                            <span class="linkedin-mark">in</span>
+                            <span>CONNECT</span>
+                            <span class="linkedin-arrow" aria-hidden="true">↗</span>
+                        </a>
+                        }
+                    </div>
+
+                    <div class="member-info">
+                        <span class="member-kicker">NAD INNOVATIONS</span>
+                        <h3>{{ member.name }}</h3>
+                        <p>{{ member.designation }}</p>
+                        <span class="member-rule"></span>
+                    </div>
+                </article>
+                }
+            </div>
+
+            <div class="team-footnote">
+                <span class="footnote-star" aria-hidden="true">✦</span>
+                <p><strong>{{ teamMembers.length }}</strong> people. One shared ambition.</p>
+                <span class="footnote-rule"></span>
+            </div>
+            }
+        </div>
+    </section>
+
+    <!-- CULTURE STATEMENT -->
+    <section class="team-values">
+        <div class="container values-inner">
+            <div class="values-mark" aria-hidden="true">NAD<span>.</span></div>
+            <div class="values-copy">
+                <span class="section-label">BUILT TOGETHER</span>
+                <h2>Different strengths.<br><span>One direction.</span></h2>
+                <p>
+                    We believe the best solutions come from collaboration,
+                    open thinking and a commitment to doing meaningful work.
+                    That's the spirit we bring to every project.
+                </p>
+            </div>
+            <div class="values-orbit orbit-one" aria-hidden="true"></div>
+            <div class="values-orbit orbit-two" aria-hidden="true"></div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="team-cta">
+        <div class="container cta-inner">
+            <div>
+                <span class="section-label">LET'S CREATE SOMETHING GREAT</span>
+                <h2>Have a vision?<br><span>Let's build it together.</span></h2>
+            </div>
+            <a routerLink="/contact" fragment="contact-details" class="gold-button">
+                START A CONVERSATION <span aria-hidden="true">↗</span>
+            </a>
+        </div>
+    </section>
+
+</main>
