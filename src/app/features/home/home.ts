@@ -253,11 +253,7 @@ export class Home implements OnInit {
         contactResult.data as ContactDetails | null
       );
 
-      console.log('[Homepage] Content loaded successfully.');
-
     } catch (error: unknown) {
-
-      console.error('[Homepage] Data loading failed:', error);
 
       this.hasError.set(true);
 
@@ -265,7 +261,6 @@ export class Home implements OnInit {
 
       this.isLoading.set(false);
 
-      console.log('[Homepage] Loading completed.');
     }
   }
 
