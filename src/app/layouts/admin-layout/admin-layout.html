@@ -1,58 +1,203 @@
 <div class="admin-layout">
 
-    <!-- SIDEBAR -->
-    <aside class="admin-sidebar">
+    <!-- Mobile sidebar overlay -->
+    @if (sidebarOpen()) {
+    <button type="button" class="sidebar-overlay" aria-label="Close navigation menu" (click)="closeSidebar()">
+    </button>
+    }
 
-        <a routerLink="/admin/dashboard" class="admin-brand">
+    <!-- SIDEBAR -->
+    <aside class="admin-sidebar" [class.sidebar-open]="sidebarOpen()">
+
+        <!-- Brand -->
+        <a routerLink="/admin/dashboard" class="admin-brand" (click)="closeSidebar()">
+
             <span class="brand-icon">N</span>
+
             <span class="brand-content">
-                <strong>NAD</strong>
-                <small>ADMINISTRATION</small>
+                <strong>NAD <span>INNOVATIONS</span></strong>
+                <small>ADMINISTRATION PORTAL</small>
             </span>
+
         </a>
 
+        <div class="sidebar-divider"></div>
+
+        <!-- Main navigation -->
         <div class="sidebar-section">
-            MAIN MENU
+            <span class="section-label">WORKSPACE</span>
+            <span class="section-line"></span>
         </div>
 
         <nav class="sidebar-navigation">
 
-            <a routerLink="/admin/dashboard" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
-                Dashboard
+            @for (item of navigation; track item.route) {
+
+            <a [routerLink]="item.route" routerLinkActive="active"
+                [routerLinkActiveOptions]="{ exact: item.exact ?? false }" (click)="closeSidebar()">
+
+                <span class="nav-icon">
+
+                    @switch (item.icon) {
+
+                    @case ('dashboard') {
+                    <svg viewBox="0 0 24 24" fill="none">
+                        <rect x="3" y="3" width="8" height="8" rx="2" stroke="currentColor" stroke-width="1.6" />
+                        <rect x="13" y="3" width="8" height="5" rx="2" stroke="currentColor" stroke-width="1.6" />
+                        <rect x="13" y="10" width="8" height="11" rx="2" stroke="currentColor" stroke-width="1.6" />
+                        <rect x="3" y="13" width="8" height="8" rx="2" stroke="currentColor" stroke-width="1.6" />
+                    </svg>
+                    }
+
+                    @case ('services') {
+                    <svg viewBox="0 0 24 24" fill="none">
+                        <rect x="3" y="3" width="8" height="8" rx="2" stroke="currentColor" stroke-width="1.6" />
+                        <rect x="13" y="3" width="8" height="8" rx="2" stroke="currentColor" stroke-width="1.6" />
+                        <rect x="3" y="13" width="8" height="8" rx="2" stroke="currentColor" stroke-width="1.6" />
+                        <rect x="13" y="13" width="8" height="8" rx="2" stroke="currentColor" stroke-width="1.6" />
+                    </svg>
+                    }
+
+                    @case ('technologies') {
+                    <svg viewBox="0 0 24 24" fill="none">
+                        <path d="M8 8L4 12L8 16M16 8L20 12L16 16M14 5L10 19" stroke="currentColor" stroke-width="1.7"
+                            stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                    }
+
+                    @case ('portfolio') {
+                    <svg viewBox="0 0 24 24" fill="none">
+                        <rect x="3" y="3" width="18" height="18" rx="3" stroke="currentColor" stroke-width="1.6" />
+                        <path d="M3 9H21M9 9V21" stroke="currentColor" stroke-width="1.6" />
+                    </svg>
+                    }
+
+                    @case ('enquiries') {
+                    <svg viewBox="0 0 24 24" fill="none">
+                        <path d="M4 5H20V17H8L4 21V5Z" stroke="currentColor" stroke-width="1.6"
+                            stroke-linejoin="round" />
+                        <path d="M8 9H16M8 13H13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+                    </svg>
+                    }
+
+                    @case ('team') {
+                    <svg viewBox="0 0 24 24" fill="none">
+                        <circle cx="9" cy="8" r="3.5" stroke="currentColor" stroke-width="1.6" />
+                        <path d="M2.5 20C2.5 16.4 5.4 13.5 9 13.5C12.6 13.5 15.5 16.4 15.5 20" stroke="currentColor"
+                            stroke-width="1.6" stroke-linecap="round" />
+                        <path d="M16 5C17.8 5.3 19 6.6 19 8.2C19 9.8 17.8 11.1 16 11.4M17 14C19.6 14.7 21.5 17 21.5 20"
+                            stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+                    </svg>
+                    }
+
+                    @case ('careers') {
+                    <svg viewBox="0 0 24 24" fill="none">
+                        <rect x="3" y="7" width="18" height="14" rx="2" stroke="currentColor" stroke-width="1.6" />
+                        <path d="M9 7V5C9 3.9 9.9 3 11 3H13C14.1 3 15 3.9 15 5V7M3 12H21" stroke="currentColor"
+                            stroke-width="1.6" stroke-linejoin="round" />
+                    </svg>
+                    }
+
+                    @case ('settings') {
+                    <svg viewBox="0 0 24 24" fill="none">
+                        <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.6" />
+                        <path
+                            d="M19.4 15A1.7 1.7 0 0 0 19.7 17L19.8 17.1L17.1 19.8L17 19.7A1.7 1.7 0 0 0 15 19.4A1.7 1.7 0 0 0 14 21V21.2H10V21A1.7 1.7 0 0 0 9 19.4A1.7 1.7 0 0 0 7 19.7L6.9 19.8L4.2 17.1L4.3 17A1.7 1.7 0 0 0 4.6 15A1.7 1.7 0 0 0 3 14H2.8V10H3A1.7 1.7 0 0 0 4.6 9A1.7 1.7 0 0 0 4.3 7L4.2 6.9L6.9 4.2L7 4.3A1.7 1.7 0 0 0 9 4.6A1.7 1.7 0 0 0 10 3V2.8H14V3A1.7 1.7 0 0 0 15 4.6A1.7 1.7 0 0 0 17 4.3L17.1 4.2L19.8 6.9L19.7 7A1.7 1.7 0 0 0 19.4 9A1.7 1.7 0 0 0 21 10H21.2V14H21A1.7 1.7 0 0 0 19.4 15Z"
+                            stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" />
+                    </svg>
+                    }
+
+                    }
+
+                </span>
+
+                <span class="nav-label">{{ item.label }}</span>
+
+                @if (item.exact) {
+                <span class="nav-current-indicator"></span>
+                }
+
             </a>
 
-            <a routerLink="/admin/services" routerLinkActive="active">
-                Services
-            </a>
-
-            <a routerLink="/admin/technologies" routerLinkActive="active">
-                Technologies
-            </a>
-
-            <a routerLink="/admin/portfolio" routerLinkActive="active">
-                Portfolio
-            </a>
-
-            <a routerLink="/admin/enquiries" routerLinkActive="active">
-                Enquiries
-            </a>
-
-            <a routerLink="/admin/team" routerLinkActive="active">
-                Our Team
-            </a>
-
-            <a routerLink="/admin/careers" routerLinkActive="active">
-                Careers
-            </a>
-
-            <a routerLink="/admin/settings" routerLinkActive="active">
-                Settings
-            </a>
+            }
 
         </nav>
 
-        <div class="sidebar-footer">
-            NAD Innovations © 2026
+        <!-- Management -->
+        <div class="sidebar-section management-heading">
+            <span class="section-label">PREFERENCES</span>
+            <span class="section-line"></span>
+        </div>
+
+        <nav class="sidebar-navigation">
+
+            @for (item of managementNavigation; track item.route) {
+
+            <a [routerLink]="item.route" routerLinkActive="active" (click)="closeSidebar()">
+
+                <span class="nav-icon">
+                    <svg viewBox="0 0 24 24" fill="none">
+                        <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.6" />
+                        <path
+                            d="M19.4 15A1.7 1.7 0 0 0 19.7 17L19.8 17.1L17.1 19.8L17 19.7A1.7 1.7 0 0 0 15 19.4A1.7 1.7 0 0 0 14 21V21.2H10V21A1.7 1.7 0 0 0 9 19.4A1.7 1.7 0 0 0 7 19.7L6.9 19.8L4.2 17.1L4.3 17A1.7 1.7 0 0 0 4.6 15A1.7 1.7 0 0 0 3 14H2.8V10H3A1.7 1.7 0 0 0 4.6 9A1.7 1.7 0 0 0 4.3 7L4.2 6.9L6.9 4.2L7 4.3A1.7 1.7 0 0 0 9 4.6A1.7 1.7 0 0 0 10 3V2.8H14V3A1.7 1.7 0 0 0 15 4.6A1.7 1.7 0 0 0 17 4.3L17.1 4.2L19.8 6.9L19.7 7A1.7 1.7 0 0 0 19.4 9A1.7 1.7 0 0 0 21 10H21.2V14H21A1.7 1.7 0 0 0 19.4 15Z"
+                            stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" />
+                    </svg>
+                </span>
+
+                <span class="nav-label">{{ item.label }}</span>
+
+            </a>
+
+            }
+
+        </nav>
+
+        <!-- Account actions -->
+        <div class="sidebar-account-actions">
+            <div class="account-actions-divider"></div>
+
+            <button type="button" class="sidebar-logout-button" (click)="logout()" aria-label="Logout from admin panel">
+
+                <span class="logout-icon">
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <path d="M10 17L15 12L10 7M15 12H3" stroke="currentColor" stroke-width="1.7"
+                            stroke-linecap="round" stroke-linejoin="round" />
+                        <path d="M12 3H19C20.1 3 21 3.9 21 5V19C21 20.1 20.1 21 19 21H12" stroke="currentColor"
+                            stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                </span>
+
+                <span class="logout-copy">
+                    <strong>Sign Out</strong>
+                    <small>End your admin session</small>
+                </span>
+
+                <span class="logout-arrow" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none">
+                        <path d="M9 18L15 12L9 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                    </svg>
+                </span>
+            </button>
+        </div>
+
+        <!-- Sidebar bottom -->
+        <div class="sidebar-bottom">
+
+            <div class="sidebar-promo">
+                <div class="promo-icon">✦</div>
+                <strong>Build something exceptional.</strong>
+                <p>Manage your digital presence with NAD Innovations.</p>
+            </div>
+
+            <div class="sidebar-footer">
+                <span class="footer-mark">N</span>
+                <div>
+                    <strong>NAD INNOVATIONS</strong>
+                    <small>© {{ currentYear }}</small>
+                </div>
+            </div>
+
         </div>
 
     </aside>
@@ -60,11 +205,62 @@
     <!-- MAIN CONTENT -->
     <main class="admin-main">
 
+        <!-- Sticky navbar -->
         <header class="admin-header">
-            <span>Administration Panel</span>
-            <span class="header-brand">NAD INNOVATIONS</span>
+
+            <div class="header-left">
+
+                <button type="button" class="menu-toggle" aria-label="Toggle navigation"
+                    [attr.aria-expanded]="sidebarOpen()" (click)="toggleSidebar()">
+
+                    @if (sidebarOpen()) {
+                    <svg viewBox="0 0 24 24" fill="none">
+                        <path d="M6 6L18 18M18 6L6 18" stroke="currentColor" stroke-width="1.8"
+                            stroke-linecap="round" />
+                    </svg>
+                    } @else {
+                    <svg viewBox="0 0 24 24" fill="none">
+                        <path d="M4 6H20M4 12H20M4 18H20" stroke="currentColor" stroke-width="1.8"
+                            stroke-linecap="round" />
+                    </svg>
+                    }
+
+                </button>
+
+                <div class="header-title">
+                    <span class="header-kicker">NAD INNOVATIONS</span>
+                    <strong>Administration Panel</strong>
+                </div>
+
+            </div>
+
+            <div class="header-right">
+
+                <div class="workspace-status">
+                    <span class="status-dot"></span>
+                    <span>Workspace active</span>
+                </div>
+
+                <div class="header-divider"></div>
+
+                <div class="header-profile" aria-label="Signed-in administrator">
+                    <span class="profile-avatar">{{ adminInitials }}</span>
+                    <div class="profile-details">
+                        <span class="profile-caption">SIGNED IN AS</span>
+                        <strong>{{ adminName }}</strong>
+                        <small class="profile-email">{{ adminEmail }}</small>
+                        <span class="profile-role">
+                            <span class="profile-role-dot"></span>
+                            ACCOUNT ROLE · {{ adminRole }}
+                        </span>
+                    </div>
+                </div>
+
+            </div>
+
         </header>
 
+        <!-- Routed page -->
         <section class="admin-content">
             <router-outlet />
         </section>

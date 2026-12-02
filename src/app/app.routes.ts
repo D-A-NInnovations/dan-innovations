@@ -1,5 +1,8 @@
+
 import { Routes } from '@angular/router';
+
 import { authGuard } from './core/auth/auth-guard';
+import { guestGuard } from './core/auth/guest-guard';
 
 export const routes: Routes = [
 
@@ -71,30 +74,36 @@ export const routes: Routes = [
     },
 
     // ADMIN LOGIN - WITHOUT ADMIN SIDEBAR
+
     {
         path: 'admin/login',
         title: 'Admin Login | NAD Innovations',
+        canActivate: [guestGuard],
         loadComponent: () =>
             import('./admin/login/login')
                 .then(m => m.Login)
     },
 
+    // ADMIN AUTH CALLBACK
+
     {
         path: 'admin/auth-callback',
+        title: 'Admin Authentication | NAD Innovations',
         loadComponent: () =>
             import('./admin/auth-callback/auth-callback')
                 .then(m => m.AuthCallback)
     },
 
-    // PROTECTED ADMIN DASHBOARD
+    // PROTECTED ADMIN PANEL
+
     {
         path: 'admin',
         canActivate: [authGuard],
+
         loadComponent: () =>
             import('./layouts/admin-layout/admin-layout')
                 .then(m => m.AdminLayout),
 
-        // We'll add the auth guard here in Phase 5.
         children: [
 
             {

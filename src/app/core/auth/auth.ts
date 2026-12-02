@@ -1,4 +1,5 @@
 import { Injectable, signal } from '@angular/core';
+import { Router } from '@angular/router';
 
 import { SupabaseService } from '../services/supabase.service';
 import { AdminUser } from '../models/admin-user';
@@ -12,9 +13,29 @@ export class AuthService {
 
     readonly currentAdmin = this.adminState.asReadonly();
 
+    readonly authLoading = signal(false);
+
     constructor(
-        private readonly supabaseService: SupabaseService
-    ) { }
+        private readonly supabaseService: SupabaseService,
+        private readonly router: Router
+    ) {
+        // Listen for Supabase authentication changes.
+        this.supabaseService.client.auth.onAuthStateChange(
+            (event) => {
+                if (event === 'SIGNED_OUT') {
+                    this.adminState.set(null);
+
+                    // Redirect protected admin pages to login.
+                    if (
+                        this.router.url.startsWith('/admin') &&
+                        !this.router.url.startsWith('/admin/login')
+                    ) {
+                        void this.router.navigateByUrl('/admin/login');
+                    }
+                }
+            }
+        );
+    }
 
     /**
      * Send OTP to an existing Supabase Auth account.
@@ -31,12 +52,13 @@ export class AuthService {
             normalizedEmail
         );
 
-        if (error) throw error;
+        if (error) {
+            throw error;
+        }
     }
 
-
     /**
-     * Send a Magic Link to an existing email account.
+     * Send a Magic Link to an existing account.
      */
     async sendMagicLink(
         email: string,
@@ -49,13 +71,14 @@ export class AuthService {
             throw new Error('Please enter your email address.');
         }
 
-        const { error } =
-            await this.supabaseService.sendMagicLink(
-                normalizedEmail,
-                redirectTo
-            );
+        const { error } = await this.supabaseService.sendMagicLink(
+            normalizedEmail,
+            redirectTo
+        );
 
-        if (error) throw error;
+        if (error) {
+            throw error;
+        }
     }
 
     /**
@@ -79,15 +102,19 @@ export class AuthService {
                 normalizedToken
             );
 
-        if (error) throw error;
+        if (error) {
+            throw error;
+        }
 
         const user = data.user;
 
         if (!user) {
-            throw new Error('Authentication failed. Please try again.');
+            throw new Error(
+                'Authentication failed. Please try again.'
+            );
         }
 
-        // Verify the authenticated user's admin record.
+        // Check whether this authenticated user is an admin.
         const { data: admin, error: adminError } =
             await this.supabaseService.client
                 .from('admin_users')
@@ -97,10 +124,11 @@ export class AuthService {
 
         if (adminError) {
             await this.supabaseService.signOut();
+            this.adminState.set(null);
             throw adminError;
         }
 
-        // Reject users who are authenticated but not registered admins.
+        // Reject authenticated users who are not registered admins.
         if (!admin) {
             await this.supabaseService.signOut();
             this.adminState.set(null);
@@ -116,35 +144,70 @@ export class AuthService {
     }
 
     /**
-     * Restore the admin session after browser refresh.
+     * Restore and verify the admin session after browser refresh.
      */
     async getCurrentAdmin(): Promise<AdminUser | null> {
 
-        const user = await this.supabaseService.getCurrentUser();
+        this.authLoading.set(true);
 
-        if (!user) {
+        try {
+            // Check for an existing persisted session.
+            const session = await this.supabaseService.getSession();
+
+            if (!session) {
+                this.adminState.set(null);
+                return null;
+            }
+
+            // Verify the current user with Supabase Auth.
+            const user = await this.supabaseService.getCurrentUser();
+
+            if (!user) {
+                this.adminState.set(null);
+                return null;
+            }
+
+            // Verify the user's admin record.
+            const { data, error } =
+                await this.supabaseService.client
+                    .from('admin_users')
+                    .select('id, email, role, name, created_at, updated_at')
+                    .eq('id', user.id)
+                    .maybeSingle();
+
+            if (error) {
+                console.error(
+                    'Admin verification failed:',
+                    error.message
+                );
+
+                throw error;
+            }
+
+            // No admin record means access must be denied.
+            if (!data) {
+                await this.supabaseService.signOut();
+                this.adminState.set(null);
+                return null;
+            }
+
+            this.adminState.set(data as AdminUser);
+
+            return data as AdminUser;
+
+        } catch (error) {
+            console.error(
+                'Session restoration failed:',
+                error
+            );
+
             this.adminState.set(null);
+
             return null;
+
+        } finally {
+            this.authLoading.set(false);
         }
-
-        const { data, error } =
-            await this.supabaseService.client
-                .from('admin_users')
-                .select('id, email, role, name, created_at, updated_at')
-                .eq('id', user.id)
-                .maybeSingle();
-
-        if (error) throw error;
-
-        if (!data) {
-            await this.supabaseService.signOut();
-            this.adminState.set(null);
-            return null;
-        }
-
-        this.adminState.set(data as AdminUser);
-
-        return data as AdminUser;
     }
 
     /**
@@ -152,13 +215,9 @@ export class AuthService {
      */
     async isAuthenticatedAdmin(): Promise<boolean> {
 
-        try {
-            const admin = await this.getCurrentAdmin();
-            return !!admin;
-        } catch {
-            this.adminState.set(null);
-            return false;
-        }
+        const admin = await this.getCurrentAdmin();
+
+        return !!admin;
     }
 
     /**
@@ -170,6 +229,13 @@ export class AuthService {
 
         this.adminState.set(null);
 
-        if (error) throw error;
+        if (error) {
+            throw error;
+        }
+
+        // Explicit redirect after successful logout.
+        if (!this.router.url.startsWith('/admin/login')) {
+            await this.router.navigateByUrl('/admin/login');
+        }
     }
 }
