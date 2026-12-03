@@ -973,3 +973,28 @@
         transition-duration: .01ms !important;
     }
 }
+
+/* =========================================
+   CAREERS SECTION NAVIGATION
+   Keeps programmatic scrolling clear of sticky site navigation.
+========================================= */
+
+#open-positions,
+#application-form {
+    scroll-margin-top: 28px;
+}
+
+.text-button:focus-visible,
+.apply-button:focus-visible,
+.gold-button:focus-visible {
+    outline: 2px solid var(--career-gold-light);
+    outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    #open-positions,
+    #application-form {
+        scroll-behavior: auto;
+    }
+}

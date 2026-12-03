@@ -1,1 +1,351 @@
-<p>portfolio works!</p>
+<section class="portfolio-admin">
+
+    <header class="page-heading">
+        <div class="heading-copy">
+            <nav class="breadcrumb" aria-label="Breadcrumb">
+                <span>Workspace</span><span class="breadcrumb-separator">/</span><strong>Portfolio</strong>
+            </nav>
+            <span class="eyebrow"><span class="eyebrow-line"></span> NAD INNOVATIONS · PROJECT MANAGEMENT</span>
+            <h1>Our <span>work, curated.</span></h1>
+            <p>Showcase, organise and maintain the projects that bring our ideas to life.</p>
+        </div>
+        <button type="button" class="primary-button" (click)="openCreateForm()">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 5v14M5 12h14" />
+            </svg>
+            Add project
+        </button>
+    </header>
+
+    <section class="overview-grid" aria-label="Portfolio overview">
+        <article class="overview-card">
+            <span class="overview-icon icon-total">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <rect x="3" y="3" width="8" height="8" rx="2" />
+                    <rect x="13" y="3" width="8" height="8" rx="2" />
+                    <rect x="3" y="13" width="8" height="8" rx="2" />
+                    <rect x="13" y="13" width="8" height="8" rx="2" />
+                </svg>
+            </span>
+            <div class="overview-copy">
+                <span class="metric-label">TOTAL PROJECTS</span>
+                <strong>{{ projects().length }}</strong>
+                <small>Projects in your portfolio</small>
+            </div>
+        </article>
+        <article class="overview-card">
+            <span class="overview-icon icon-categories">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M4 5h6v6H4zM14 5h6v6h-6zM4 15h6v6H4zM14 15h6v6h-6z" />
+                </svg>
+            </span>
+            <div class="overview-copy">
+                <span class="metric-label">PROJECT CATEGORIES</span>
+                <strong>{{ categoryCount() }}</strong>
+                <small>Areas of expertise</small>
+            </div>
+        </article>
+        <article class="overview-card">
+            <span class="overview-icon icon-gallery">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <rect x="3" y="4" width="18" height="16" rx="2" />
+                    <circle cx="8.5" cy="9" r="1.5" />
+                    <path d="m21 15-5-5L5 20" />
+                </svg>
+            </span>
+            <div class="overview-copy">
+                <span class="metric-label">PROJECT VISUALS</span>
+                <strong>{{ totalImages() }}</strong>
+                <small>Images across all projects</small>
+            </div>
+        </article>
+    </section>
+
+    @if (successMessage()) {
+    <div class="feedback success-feedback" role="status">
+        <span class="feedback-symbol">✓</span><span>{{ successMessage() }}</span>
+        <button type="button" aria-label="Dismiss notification" (click)="successMessage.set('')">×</button>
+    </div>
+    }
+    @if (errorMessage()) {
+    <div class="feedback error-feedback" role="alert">
+        <span class="feedback-symbol">!</span><span>{{ errorMessage() }}</span>
+        <button type="button" aria-label="Dismiss notification" (click)="errorMessage.set('')">×</button>
+    </div>
+    }
+
+    <section class="management-panel">
+        <div class="panel-heading">
+            <div>
+                <span class="eyebrow">PROJECT DIRECTORY</span>
+                <h2>Manage portfolio</h2>
+                <p>Update project information, preview gallery images and manage public project links.</p>
+            </div>
+            <button type="button" class="refresh-button" (click)="loadProjects()" [disabled]="loading()">
+                <svg viewBox="0 0 24 24" aria-hidden="true" [class.spinning]="loading()">
+                    <path d="M20 7v5h-5M4 17v-5h5" />
+                    <path d="M5.6 9a7 7 0 0 1 11.8-2L20 12M4 12l2.6 5a7 7 0 0 0 11.8-2" />
+                </svg>
+                Refresh
+            </button>
+        </div>
+
+        <div class="toolbar">
+            <label class="search-field">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="11" cy="11" r="7" />
+                    <path d="m16 16 4 4" />
+                </svg>
+                <input type="search" [ngModel]="searchTerm()" (ngModelChange)="searchTerm.set($event)"
+                    placeholder="Search projects..." aria-label="Search projects">
+            </label>
+            <label class="category-filter">
+                <span>Category</span>
+                <select [ngModel]="selectedCategory()" (ngModelChange)="selectedCategory.set($event)">
+                    <option value="all">All categories</option>
+                    @for (category of categories(); track category) {
+                    <option [value]="category">{{ category }}</option>
+                    }
+                </select>
+            </label>
+            <span class="result-count">{{ filteredProjects().length }} {{ filteredProjects().length === 1 ? 'PROJECT' :
+                'PROJECTS' }}</span>
+        </div>
+
+        <div class="category-strip">
+            <button type="button" class="category-chip" [class.active]="selectedCategory() === 'all'"
+                (click)="selectedCategory.set('all')">
+                All <span>{{ projects().length }}</span>
+            </button>
+            @for (category of categories(); track category) {
+            <button type="button" class="category-chip" [class.active]="selectedCategory() === category"
+                (click)="selectedCategory.set(category)">
+                {{ category }} <span>{{ countByCategory(category) }}</span>
+            </button>
+            }
+        </div>
+
+        @if (loading()) {
+        <div class="state-panel">
+            <span class="loader"></span><strong>Loading your portfolio</strong>
+            <p>Retrieving project records and gallery details from Supabase...</p>
+        </div>
+        } @else if (loadFailed()) {
+        <div class="state-panel">
+            <span class="state-symbol">!</span><strong>Unable to load portfolio</strong>
+            <p>Check your connection and the portfolio table's read permissions, then try again.</p>
+            <button type="button" class="secondary-button" (click)="loadProjects()">Try again</button>
+        </div>
+        } @else if (filteredProjects().length === 0) {
+        <div class="state-panel">
+            <span class="state-symbol">✦</span>
+            <strong>{{ projects().length ? 'No matching projects' : 'Your portfolio starts here' }}</strong>
+            <p>{{ projects().length ? 'Try another search term or category.' : 'Add your first project to start building
+                your portfolio.' }}</p>
+            @if (!projects().length) {
+            <button type="button" class="primary-button" (click)="openCreateForm()">Add project</button>
+            }
+        </div>
+        } @else {
+        <div class="project-grid">
+            @for (project of filteredProjects(); track project.id; let i = $index) {
+            <article class="project-card">
+                <div class="project-cover">
+                    @if (getPrimaryImage(project)) {
+                    <img [src]="getPrimaryImage(project)!" [alt]="project.title + ' preview'" loading="lazy">
+                    } @else {
+                    <div class="cover-placeholder">
+                        <span class="placeholder-mark">N</span>
+                        <span>NAD INNOVATIONS</span>
+                    </div>
+                    }
+                    <span class="project-index">{{ (i + 1).toString().padStart(2, '0') }}</span>
+                    @if (getProjectImages(project).length > 1) {
+                    <span class="image-count">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <rect x="3" y="4" width="18" height="16" rx="2" />
+                            <path d="m21 15-5-5L5 20" />
+                        </svg>
+                        {{ getProjectImages(project).length }} images
+                    </span>
+                    }
+                    <button type="button" class="cover-edit" (click)="openEditForm(project)"
+                        [attr.aria-label]="'Edit ' + project.title">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="m14 5 5 5M4 20l4.5-1 10-10a2.1 2.1 0 0 0-3-3l-10 10L4 20Z" />
+                        </svg>
+                    </button>
+                </div>
+
+                <div class="project-content">
+                    <div class="project-meta">
+                        <span class="category-label">{{ project.category }}</span>
+                        <span class="project-date">{{ project.created_at | date:'MMM yyyy' }}</span>
+                    </div>
+                    <h3>{{ project.title }}</h3>
+                    <p class="project-description">{{ project.description }}</p>
+                    <div class="project-footer">
+                        @if (project.project_url) {
+                        <a class="visit-link" [href]="project.project_url" target="_blank" rel="noopener noreferrer">
+                            Visit project <span aria-hidden="true">↗</span>
+                        </a>
+                        } @else {
+                        <span class="no-link">No public link</span>
+                        }
+                        <div class="card-actions">
+                            <button type="button" class="edit-link" (click)="openEditForm(project)">Edit</button>
+                            <button type="button" class="delete-icon-button" (click)="requestDelete(project)"
+                                [attr.aria-label]="'Delete ' + project.title" title="Delete project">
+                                <svg viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M4 7h16M10 11v6m4-6v6M6 7l1 14h10l1-14M9 7V4h6v3" />
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </article>
+            }
+        </div>
+        }
+    </section>
+
+    <!-- Create / edit project -->
+    @if (formOpen()) {
+    <div class="modal-backdrop" (click)="closeForm()">
+        <section class="project-modal" role="dialog" aria-modal="true" aria-labelledby="project-modal-title"
+            (click)="$event.stopPropagation()">
+            <header class="modal-header">
+                <div>
+                    <span class="eyebrow">{{ editingProject() ? 'REFINE YOUR SHOWCASE' : 'ADD TO YOUR SHOWCASE'
+                        }}</span>
+                    <h2 id="project-modal-title">{{ editingProject() ? 'Edit project' : 'Create project' }}</h2>
+                    <p>Keep your portfolio details clear, accurate and visually engaging.</p>
+                </div>
+                <button type="button" class="modal-close" aria-label="Close dialog" (click)="closeForm()">×</button>
+            </header>
+
+            <form #projectForm="ngForm" (ngSubmit)="saveProject()">
+                <div class="modal-body">
+                    <div class="form-field">
+                        <label for="project-title">PROJECT TITLE <span>*</span></label>
+                        <input id="project-title" name="title" type="text" required minlength="3" maxlength="150"
+                            [(ngModel)]="formData.title" placeholder="e.g. Moon Star Trading">
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-field">
+                            <label for="project-category">CATEGORY <span>*</span></label>
+                            <input id="project-category" name="category" type="text" required maxlength="100"
+                                list="portfolio-category-options" [(ngModel)]="formData.category"
+                                placeholder="e.g. Web Application">
+                            <datalist id="portfolio-category-options">
+                                @for (category of categoryOptions; track category) {
+                                <option [value]="category"></option>
+                                }
+                            </datalist>
+                        </div>
+                        <div class="form-field">
+                            <label for="project-url">LIVE PROJECT URL</label>
+                            <input id="project-url" name="project_url" type="url" [(ngModel)]="formData.project_url"
+                                placeholder="https://example.com">
+                        </div>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="project-description">PROJECT DESCRIPTION <span>*</span></label>
+                        <textarea id="project-description" name="description" required minlength="10" maxlength="2000"
+                            rows="5" [(ngModel)]="formData.description"
+                            placeholder="Describe the project, its purpose and key features..."></textarea>
+                        <small class="character-count">{{ formData.description.length }}/2000 characters</small>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="project-image-url">COVER IMAGE URL</label>
+                        <input id="project-image-url" name="image_url" type="url" [(ngModel)]="formData.image_url"
+                            (ngModelChange)="onCoverUrlChange($event)" placeholder="https://.../project-cover.jpg">
+                        <small class="field-hint">You can use an existing public image URL or upload a new cover
+                            below.</small>
+                    </div>
+
+                    <div class="upload-section">
+                        <div class="upload-heading">
+                            <span>PROJECT GALLERY</span>
+                            <small>JPG, PNG, WEBP or AVIF · Max 5 MB per image</small>
+                        </div>
+
+                        <div class="gallery-preview">
+                            @for (image of currentGalleryPreviews(); track image.key) {
+                            <div class="gallery-thumb">
+                                <img [src]="image.url" [alt]="image.name">
+                                <button type="button" (click)="removeGalleryImage(image.key)"
+                                    [attr.aria-label]="'Remove ' + image.name">×</button>
+                            </div>
+                            }
+                            @if (currentGalleryPreviews().length === 0) {
+                            <div class="gallery-empty">No gallery images selected yet.</div>
+                            }
+                        </div>
+
+                        <label class="gallery-upload-button" for="project-gallery-files">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M12 16V4m-4 4 4-4 4 4M4 16v4h16v-4" />
+                            </svg>
+                            Add gallery images
+                        </label>
+                        <input id="project-gallery-files" class="visually-hidden" type="file" multiple
+                            accept="image/png,image/jpeg,image/webp,image/avif"
+                            (change)="onGalleryFilesSelected($event)">
+                        @if (uploadError()) {
+                        <small class="field-error">{{ uploadError() }}</small>
+                        }
+                        <small class="field-hint">Existing gallery images are retained when editing unless you remove
+                            them. Newly selected images upload when you save.</small>
+                    </div>
+
+                    @if (formError()) {
+                    <div class="form-error" role="alert">{{ formError() }}</div>
+                    }
+                </div>
+
+                <footer class="modal-footer">
+                    <button type="button" class="secondary-button" (click)="closeForm()"
+                        [disabled]="saving()">Cancel</button>
+                    <button type="submit" class="primary-button" [disabled]="saving() || projectForm.invalid">
+                        @if (saving()) {
+                        <span class="button-loader"></span> Saving...
+                        } @else {
+                        {{ editingProject() ? 'Save changes' : 'Create project' }} <span aria-hidden="true">↗</span>
+                        }
+                    </button>
+                </footer>
+            </form>
+        </section>
+    </div>
+    }
+
+    <!-- Delete confirmation -->
+    @if (projectToDelete()) {
+    <div class="modal-backdrop confirm-backdrop" (click)="cancelDelete()">
+        <section class="confirm-modal" role="alertdialog" aria-modal="true" aria-labelledby="delete-project-title"
+            (click)="$event.stopPropagation()">
+            <span class="confirm-icon">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 3 22 20H2L12 3Z" />
+                    <path d="M12 9v5m0 3h.01" />
+                </svg>
+            </span>
+            <span class="eyebrow">CONFIRM ACTION</span>
+            <h2 id="delete-project-title">Delete this project?</h2>
+            <p><strong>{{ projectToDelete()?.title }}</strong> will be removed from the portfolio database. Images in
+                the configured portfolio storage bucket will also be removed.</p>
+            <div class="confirm-actions">
+                <button type="button" class="secondary-button" (click)="cancelDelete()" [disabled]="deleting()">Keep
+                    project</button>
+                <button type="button" class="danger-button" (click)="confirmDelete()" [disabled]="deleting()">
+                    {{ deleting() ? 'Deleting...' : 'Delete project' }}
+                </button>
+            </div>
+        </section>
+    </div>
+    }
+</section>

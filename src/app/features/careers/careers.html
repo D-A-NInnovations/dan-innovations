@@ -49,7 +49,7 @@
     </section>
 
     <!-- OPEN POSITIONS -->
-    <section class="open-positions section-padding" id="open-positions">
+    <section class="open-positions section-padding" id="open-positions" aria-labelledby="open-positions-title">
         <div class="container">
             <div class="section-topline">
                 <span class="section-label">FIND YOUR PLACE</span>
@@ -58,7 +58,7 @@
 
             <div class="positions-heading">
                 <div>
-                    <h2>Open <span>positions.</span></h2>
+                    <h2 id="open-positions-title">Open <span>positions.</span></h2>
                     <p>Explore current opportunities and find the role that fits your ambition.</p>
                 </div>
                 @if (!isLoading && !loadError) {
@@ -127,11 +127,11 @@
 
     <!-- APPLICATION FORM -->
     @if (selectedJob) {
-    <section class="application-section section-padding" id="application-form">
+    <section class="application-section section-padding" id="application-form" aria-labelledby="application-title">
         <div class="container application-layout">
             <div class="application-aside">
                 <span class="section-label">TAKE THE NEXT STEP</span>
-                <h2>Your next chapter<br><span>starts here.</span></h2>
+                <h2 id="application-title">Your next chapter<br><span>starts here.</span></h2>
                 <p>
                     Tell us a little about yourself and share your resume.
                     Our team will review your application.
@@ -143,7 +143,8 @@
                     <small>{{ selectedJob.location }} · {{ selectedJob.job_type }}</small>
                 </div>
 
-                <button type="button" class="text-button" (click)="closeApplication()">
+                <button type="button" class="text-button" (click)="closeApplication()"
+                    aria-label="Close application and return to open positions">
                     <span aria-hidden="true">←</span> BACK TO OPEN POSITIONS
                 </button>
             </div>
