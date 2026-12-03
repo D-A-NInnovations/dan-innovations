@@ -830,3 +830,388 @@
         height: 15px;
     }
 }
+
+/* =========================================
+   PUBLIC WEBSITE SHORTCUT
+========================================= */
+
+.sidebar-website-button {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-height: 55px;
+    margin: 0 2px 25px;
+    padding: 8px 11px;
+
+    border: 1px solid rgba(214, 180, 108, .24);
+    border-radius: 10px;
+
+    background:
+        linear-gradient(110deg,
+            rgba(214, 180, 108, .12),
+            rgba(214, 180, 108, .035));
+
+    color: #e0c27d;
+    text-decoration: none;
+
+    transition:
+        background .25s ease,
+        border-color .25s ease,
+        transform .25s ease,
+        box-shadow .25s ease;
+
+    &:hover {
+        transform: translateY(-2px);
+
+        border-color: rgba(214, 180, 108, .55);
+
+        background:
+            linear-gradient(110deg,
+                rgba(214, 180, 108, .2),
+                rgba(214, 180, 108, .075));
+
+        box-shadow: 0 7px 20px rgba(0, 0, 0, .16);
+
+        .website-button-icon {
+            background: rgba(214, 180, 108, .2);
+            border-color: rgba(214, 180, 108, .55);
+            transform: scale(1.04);
+        }
+
+        .website-button-arrow {
+            transform: translate(2px, -2px);
+            color: #f2d997;
+        }
+    }
+
+    &:focus-visible {
+        outline: 2px solid #d8b66d;
+        outline-offset: 3px;
+    }
+
+    &:active {
+        transform: translateY(0);
+    }
+}
+
+.website-button-icon {
+    width: 35px;
+    height: 35px;
+    flex: 0 0 35px;
+
+    display: grid;
+    place-items: center;
+
+    border: 1px solid rgba(214, 180, 108, .27);
+    border-radius: 9px;
+
+    background: rgba(214, 180, 108, .09);
+    color: #dfc27e;
+
+    transition: .25s ease;
+
+    svg {
+        width: 17px;
+        height: 17px;
+    }
+}
+
+.website-button-copy {
+    min-width: 0;
+    flex: 1;
+
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+
+    strong {
+        color: #e8d5a6;
+        font-family: 'Space Grotesk', sans-serif;
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: .2px;
+    }
+
+    small {
+        color: #89978a;
+        font-size: 8px;
+        line-height: 1.4;
+    }
+}
+
+.website-button-arrow {
+    color: #a99461;
+    font-size: 15px;
+    font-weight: 600;
+
+    transition: transform .25s ease, color .25s ease;
+}
+
+/* =========================================
+   REFINED PREMIUM SIDEBAR ACTIONS
+   Website shortcut + account management
+========================================= */
+
+.sidebar-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+    margin: 19px 0 10px;
+    padding: 16px 2px 0;
+    border-top: 1px solid rgba(255, 255, 255, .065);
+}
+
+.sidebar-website-button {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 66px;
+    margin: 0;
+    padding: 10px 12px;
+    overflow: hidden;
+    border: 1px solid rgba(214, 180, 108, .24);
+    border-radius: 12px;
+    background:
+        linear-gradient(115deg,
+            rgba(214, 180, 108, .105),
+            rgba(20, 36, 23, .94) 58%,
+            rgba(14, 25, 17, .98));
+    color: #e3c47e;
+    text-decoration: none;
+    transition:
+        border-color .25s ease,
+        background .25s ease,
+        transform .25s ease,
+        box-shadow .25s ease;
+
+    &:hover {
+        transform: translateY(-2px);
+        border-color: rgba(225, 195, 122, .55);
+        background:
+            linear-gradient(115deg,
+                rgba(214, 180, 108, .17),
+                rgba(23, 41, 27, .97) 58%,
+                rgba(14, 25, 17, .99));
+        box-shadow: 0 9px 25px rgba(0, 0, 0, .22);
+
+        .website-button-icon {
+            border-color: rgba(214, 180, 108, .48);
+            background: rgba(214, 180, 108, .18);
+            transform: scale(1.05);
+        }
+
+        .website-button-arrow {
+            color: #f0d99f;
+            transform: translate(2px, -2px);
+        }
+    }
+
+    &:focus-visible {
+        outline: 2px solid #d8b66d;
+        outline-offset: 3px;
+    }
+
+    &:active {
+        transform: translateY(0);
+    }
+}
+
+.website-button-icon {
+    width: 39px;
+    height: 39px;
+    flex: 0 0 39px;
+    display: grid;
+    place-items: center;
+    border: 1px solid rgba(214, 180, 108, .27);
+    border-radius: 10px;
+    background: rgba(214, 180, 108, .09);
+    color: #dfc27e;
+    transition: all .25s ease;
+
+    svg {
+        width: 20px;
+        height: 20px;
+    }
+}
+
+.website-button-copy {
+    display: flex;
+    flex: 1;
+    min-width: 0;
+    flex-direction: column;
+    gap: 5px;
+
+    strong {
+        color: #e9d5a5;
+        font-family: 'Space Grotesk', sans-serif;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: .15px;
+    }
+
+    small {
+        color: #91a092;
+        font-size: 9px;
+        line-height: 1.4;
+    }
+}
+
+.website-button-arrow {
+    width: 27px;
+    height: 27px;
+    flex: 0 0 27px;
+    display: grid;
+    place-items: center;
+    border-radius: 8px;
+    background: rgba(214, 180, 108, .07);
+    color: #b99b5e;
+    transition: color .25s ease, transform .25s ease;
+
+    svg {
+        width: 15px;
+        height: 15px;
+    }
+}
+
+.sidebar-account-heading {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 2px 5px;
+
+    span:first-child {
+        color: #718174;
+        font-size: 8px;
+        font-weight: 800;
+        letter-spacing: 1.35px;
+        white-space: nowrap;
+    }
+}
+
+.account-heading-line {
+    height: 1px;
+    flex: 1;
+    background: rgba(255, 255, 255, .075);
+}
+
+.sidebar-logout-button {
+    width: 100%;
+    min-height: 59px;
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 9px 12px;
+    border: 1px solid rgba(215, 111, 99, .15);
+    border-radius: 11px;
+    background: linear-gradient(110deg,
+            rgba(124, 48, 43, .075),
+            rgba(124, 48, 43, .025));
+    color: #d99a91;
+    text-align: left;
+    cursor: pointer;
+    transition:
+        border-color .25s ease,
+        background .25s ease,
+        transform .25s ease,
+        color .25s ease;
+
+    &:hover {
+        transform: translateY(-1px);
+        border-color: rgba(215, 111, 99, .38);
+        background: linear-gradient(110deg,
+                rgba(124, 48, 43, .16),
+                rgba(124, 48, 43, .065));
+        color: #ffb0a5;
+
+        .logout-icon {
+            border-color: rgba(220, 117, 101, .38);
+            background: rgba(205, 105, 91, .17);
+        }
+
+        .logout-arrow {
+            opacity: 1;
+            transform: translateX(2px);
+        }
+    }
+
+    &:active {
+        transform: translateY(0);
+    }
+
+    &:focus-visible {
+        outline: 2px solid #d8b66d;
+        outline-offset: 3px;
+    }
+}
+
+.logout-icon {
+    width: 35px;
+    height: 35px;
+    flex: 0 0 35px;
+    display: grid;
+    place-items: center;
+    border: 1px solid rgba(205, 105, 91, .2);
+    border-radius: 9px;
+    background: rgba(205, 105, 91, .08);
+    transition: background .22s ease, border-color .22s ease;
+
+    svg {
+        width: 18px;
+        height: 18px;
+    }
+}
+
+.logout-copy {
+    min-width: 0;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+
+    strong {
+        color: inherit;
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: .2px;
+    }
+
+    small {
+        color: #8e7773;
+        font-size: 8px;
+        line-height: 1.4;
+    }
+}
+
+.logout-arrow {
+    width: 17px;
+    height: 17px;
+    flex: 0 0 17px;
+    display: grid;
+    place-items: center;
+    opacity: .48;
+    transition: opacity .22s ease, transform .22s ease;
+
+    svg {
+        width: 16px;
+        height: 16px;
+    }
+}
+
+@media (max-width: 700px) {
+    .sidebar-actions {
+        margin-top: 17px;
+        padding-top: 14px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .sidebar-website-button,
+    .sidebar-website-button *,
+    .sidebar-logout-button,
+    .sidebar-logout-button * {
+        transition-duration: .01ms !important;
+    }
+}
