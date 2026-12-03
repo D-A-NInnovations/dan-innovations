@@ -1,1 +1,218 @@
-<p>careers works!</p>
+<div class="careers-page">
+
+    <header class="page-heading">
+        <div class="heading-content">
+            <div class="eyebrow">
+                <span class="eyebrow-line"></span>
+                <span class="eyebrow-text">
+                    NAD INNOVATIONS · TALENT & RECRUITMENT
+                </span>
+            </div>
+
+            <h1>
+                Careers <em>workspace</em>
+            </h1>
+
+            <p>
+                Manage opportunities, review candidates and move great people forward.
+            </p>
+        </div>
+
+        <button class="primary-button heading-create-button" type="button" (click)="openCreate()">
+
+            <span class="button-plus">+</span>
+            <span>Create job opening</span>
+        </button>
+    </header>
+
+    @if (errorMessage) {
+    <div class="notice notice-error" role="alert"><span class="notice-icon">!</span><span>{{ errorMessage
+            }}</span><button type="button" aria-label="Dismiss error" (click)="errorMessage = ''">×</button></div>
+    }
+    @if (successMessage) {
+    <div class="notice notice-success" role="status"><span class="notice-icon">✓</span><span>{{ successMessage
+            }}</span><button type="button" aria-label="Dismiss message" (click)="successMessage = ''">×</button></div>
+    }
+
+    <section class="stats-grid" aria-label="Careers overview">
+        <article class="stat-card stat-gold">
+            <div class="stat-top"><span class="stat-icon">▤</span><span class="stat-label">TOTAL OPENINGS</span></div>
+            <strong>{{ openings.length }}</strong><small>All published and saved roles</small>
+        </article>
+        <article class="stat-card stat-green">
+            <div class="stat-top"><span class="stat-icon">◉</span><span class="stat-label">ACTIVE POSITIONS</span></div>
+            <strong>{{ activeOpenings }}</strong><small>Currently visible to candidates</small>
+        </article>
+        <article class="stat-card stat-blue">
+            <div class="stat-top"><span class="stat-icon">♧</span><span class="stat-label">APPLICATIONS</span></div>
+            <strong>{{ totalApplications }}</strong><small>Candidate submissions received</small>
+        </article>
+        <article class="stat-card stat-violet">
+            <div class="stat-top"><span class="stat-icon">✧</span><span class="stat-label">SHORTLISTED</span></div>
+            <strong>{{ shortlistedApplications }}</strong><small>{{ newApplications }} new applications awaiting
+                review</small>
+        </article>
+    </section>
+
+    <nav class="workspace-tabs" aria-label="Careers sections">
+        <button type="button" [class.active]="activeTab === 'openings'" (click)="setTab('openings')">Job openings
+            <span>{{ openings.length }}</span></button>
+        <button type="button" [class.active]="activeTab === 'applications'"
+            (click)="setTab('applications')">Applications <span>{{ applications.length }}</span></button>
+    </nav>
+
+    <section class="content-panel">
+        <div class="panel-heading">
+            <div>
+                <span class="section-kicker">{{ activeTab === 'openings' ? 'OPPORTUNITIES' : 'CANDIDATE PIPELINE'
+                    }}</span>
+                <h2>{{ activeTab === 'openings' ? 'Job openings' : 'Applications' }}</h2>
+                <p>{{ activeTab === 'openings' ? 'Create, update and publish roles across your organisation.' : 'Review
+                    resumes and update each candidate’s application status.' }}</p>
+            </div>
+            <div class="toolbar">
+                <label class="search-box"><span>⌕</span><input type="search" [(ngModel)]="searchTerm"
+                        (ngModelChange)="applyFilters()"
+                        [placeholder]="activeTab === 'openings' ? 'Search roles...' : 'Search candidates...'" /></label>
+                @if (activeTab === 'openings') {
+                <select class="filter-select" [(ngModel)]="openingFilter" (ngModelChange)="applyFilters()"
+                    aria-label="Filter job openings">
+                    <option value="all">All roles</option>
+                    <option value="active">Active</option>
+                    <option value="inactive">Inactive</option>
+                </select>
+                } @else {
+                <select class="filter-select" [(ngModel)]="applicationFilter" (ngModelChange)="applyFilters()"
+                    aria-label="Filter applications">
+                    <option value="all">All statuses</option>@for (status of applicationStatuses; track status) {<option
+                        [value]="status">{{ statusLabel(status) }}</option>}
+                </select>
+                }
+            </div>
+        </div>
+
+        @if (loading) {
+        <div class="loading-state"><span class="spinner"></span><strong>Loading careers
+                workspace</strong><small>Connecting to your recruitment data...</small></div>
+        } @else if (activeTab === 'openings') {
+        @if (filteredOpenings.length) {
+        <div class="opening-list">
+            @for (job of filteredOpenings; track job.id) {
+            <article class="opening-card">
+                <div class="opening-mark">N<span>•</span></div>
+                <div class="opening-main">
+                    <div class="opening-title-row">
+                        <h3>{{ job.title }}</h3><span class="status-pill" [class.status-active]="job.is_active"
+                            [class.status-inactive]="!job.is_active"><i></i>{{ job.is_active ? 'Active' : 'Inactive'
+                            }}</span>
+                    </div>
+                    <div class="opening-meta"><span>⌖ {{ job.location }}</span><span>◷ {{ job.job_type }}</span><span>▣
+                            {{ job.application_count ?? 0 }} applications</span><span>Posted {{ job.created_at |
+                            date:'dd MMM yyyy' }}</span></div>
+                    <p class="opening-description">{{ job.description }}</p>
+                </div>
+                <div class="opening-actions">
+                    <button class="text-action" type="button" (click)="viewApplications(job)">View applicants
+                        <span>↗</span></button>
+                    <div class="action-row"><button type="button" class="icon-button" title="Edit opening"
+                            aria-label="Edit opening" (click)="openEdit(job)">✎</button><button type="button"
+                            class="icon-button" [title]="job.is_active ? 'Deactivate opening' : 'Activate opening'"
+                            (click)="toggleOpening(job)">{{ job.is_active ? 'Ⅱ' : '▶' }}</button><button type="button"
+                            class="icon-button danger-action" title="Delete opening" [disabled]="deletingId === job.id"
+                            (click)="deleteOpening(job)">⌫</button></div>
+                </div>
+            </article>
+            }
+        </div>
+        } @else {
+        <div class="empty-state"><span class="empty-icon">▤</span>
+            <h3>{{ searchTerm ? 'No matching positions' : 'Your next opportunity starts here' }}</h3>
+            <p>{{ searchTerm ? 'Try another search term or change the status filter.' : 'Create your first job opening
+                to invite talented people to NAD Innovations.' }}</p>@if (!searchTerm) {<button class="primary-button"
+                type="button" (click)="openCreate()">＋ Create job opening</button>}
+        </div>
+        }
+        } @else {
+        @if (filteredApplications.length) {
+        <div class="application-list">
+            @for (application of filteredApplications; track application.id) {
+            @if (!selectedOpening || application.job_id === selectedOpening.id) {
+            <article class="application-card">
+                <div class="candidate-avatar">{{ application.name.charAt(0).toUpperCase() }}</div>
+                <div class="candidate-main">
+                    <h3>{{ application.name }}</h3><a [href]="'mailto:' + application.email">{{ application.email }}</a>
+                    <p>{{ application.job_title }} <span>·</span> Applied {{ application.created_at | date:'dd MMM yyyy,
+                        h:mm a' }}</p>
+                </div>
+                <div class="candidate-controls"><label class="sr-only" [for]="'status-' + application.id">Application
+                        status</label><select [id]="'status-' + application.id" [ngModel]="application.status"
+                        (ngModelChange)="updateApplicationStatus(application, $event)"
+                        [disabled]="applicationStatusSavingId === application.id">
+                        <option value="submitted">Submitted</option>
+                        <option value="reviewing">Reviewing</option>
+                        <option value="shortlisted">Shortlisted</option>
+                        <option value="rejected">Rejected</option>
+                        <option value="hired">Hired</option>
+                    </select><button class="resume-button" type="button" (click)="openResume(application)">↗ View
+                        resume</button></div>
+            </article>
+            }
+            }
+        </div>
+        } @else {
+        <div class="empty-state"><span class="empty-icon">♧</span>
+            <h3>No applications found</h3>
+            <p>{{ selectedOpening ? 'There are no applications for this position yet.' : 'Candidate applications will
+                appear here when people apply for your roles.' }}</p>@if (selectedOpening) {<button
+                class="secondary-button" type="button" (click)="closeApplicationPanel()">View all applications</button>}
+        </div>
+        }
+        }
+    </section>
+
+    @if (selectedOpening) {
+    <div class="selection-bar"><span>Showing applications for <strong>{{ selectedOpening.title }}</strong></span><button
+            type="button" (click)="closeApplicationPanel()">Clear position filter ×</button></div>
+    }
+
+    @if (editorOpen) {
+    <div class="modal-backdrop" (click)="closeEditor()">
+        <section class="editor-modal" role="dialog" aria-modal="true" aria-labelledby="career-editor-title"
+            (click)="$event.stopPropagation()">
+            <header class="modal-header">
+                <div><span class="section-kicker">{{ editingId ? 'UPDATE OPPORTUNITY' : 'NEW OPPORTUNITY' }}</span>
+                    <h2 id="career-editor-title">{{ editingId ? 'Edit job opening' : 'Create a position' }}</h2>
+                    <p>Provide clear details so the right people can find this opportunity.</p>
+                </div><button class="modal-close" type="button" aria-label="Close" (click)="closeEditor()">×</button>
+            </header>
+            <form class="career-form" (ngSubmit)="saveOpening()">
+                <div class="form-field"><label for="job-title">Job title <span>*</span></label><input id="job-title"
+                        name="title" [(ngModel)]="form.title" maxlength="200" required
+                        placeholder="e.g. Java Backend Developer" /></div>
+                <div class="form-grid">
+                    <div class="form-field"><label for="job-location">Location <span>*</span></label><input
+                            id="job-location" name="location" [(ngModel)]="form.location" maxlength="150" required
+                            placeholder="e.g. Remote / Kerala, India" /></div>
+                    <div class="form-field"><label for="job-type">Employment type <span>*</span></label><select
+                            id="job-type" name="job_type" [(ngModel)]="form.job_type" required>@for (type of jobTypes;
+                            track type) {<option [value]="type">{{ type }}</option>}</select></div>
+                </div>
+                <div class="form-field"><label for="job-description">Role description <span>*</span></label><textarea
+                        id="job-description" name="description" [(ngModel)]="form.description" rows="7" required
+                        placeholder="Describe the role, responsibilities, skills and experience..."></textarea><small>Use
+                        clear, candidate-friendly language. You can include responsibilities and requirements.</small>
+                </div>
+                <label class="publish-toggle"><input type="checkbox" name="is_active"
+                        [(ngModel)]="form.is_active" /><span class="toggle-track"></span><span><strong>Publish this
+                            opening</strong><small>Active roles can be displayed on your public careers
+                            page.</small></span></label>
+                @if (errorMessage) {<div class="inline-error" role="alert">{{ errorMessage }}</div>}
+                <footer class="modal-footer"><button class="secondary-button" type="button" [disabled]="saving"
+                        (click)="closeEditor()">Cancel</button><button class="primary-button" type="submit"
+                        [disabled]="saving">{{ saving ? 'Saving...' : editingId ? 'Save changes' : 'Create opening'
+                        }}</button></footer>
+            </form>
+        </section>
+    </div>
+    }
+</div>

@@ -1,1 +1,294 @@
-<p>settings works!</p>
+<div class="settings-page">
+    <header class="settings-heading">
+        <div class="heading-copy">
+            <div class="eyebrow"><span class="eyebrow-line"></span>NAD INNOVATIONS · WORKSPACE CONFIGURATION</div>
+            <h1>Platform <em>settings</em></h1>
+            <p>Control your website identity, company information and digital assets from one place.</p>
+        </div>
+        <button class="refresh-button" type="button" (click)="loadAll()" [disabled]="loading">
+            <span>↻</span>{{ loading ? 'Refreshing...' : 'Refresh settings' }}
+        </button>
+    </header>
+
+    @if (errorMessage) {
+    <div class="notice notice-error" role="alert"><span>!</span>
+        <p>{{ errorMessage }}</p><button type="button" (click)="errorMessage = ''" aria-label="Dismiss">×</button>
+    </div>
+    }
+    @if (successMessage) {
+    <div class="notice notice-success" role="status"><span>✓</span>
+        <p>{{ successMessage }}</p><button type="button" (click)="successMessage = ''" aria-label="Dismiss">×</button>
+    </div>
+    }
+
+    <section class="settings-stats">
+        <article class="summary-card gold"><span class="summary-icon">⚙</span>
+            <div><small>WEBSITE SETTINGS</small><strong>{{ settings.length }}</strong><span>Stored configuration
+                    records</span></div>
+        </article>
+        <article class="summary-card green"><span class="summary-icon">◉</span>
+            <div><small>PUBLIC SETTINGS</small><strong>{{ publicSettingsCount }}</strong><span>Available to the public
+                    website</span></div>
+        </article>
+        <article class="summary-card blue"><span class="summary-icon">▣</span>
+            <div><small>STORAGE BUCKETS</small><strong>{{ buckets.length }}</strong><span>{{ publicBucketsCount }}
+                    public · {{ buckets.length - publicBucketsCount }} private</span></div>
+        </article>
+        <article class="summary-card violet"><span class="summary-icon">⌂</span>
+            <div><small>CONTACT PROFILE</small><strong>{{ contactExists ? 'Ready' : 'Setup' }}</strong><span>{{
+                    contact.is_public ? 'Public contact details' : 'Private contact details' }}</span></div>
+        </article>
+    </section>
+
+    <nav class="settings-tabs" aria-label="Settings sections">
+        @for (tab of tabs; track tab.id) {
+        <button type="button" [class.active]="activeTab === tab.id" (click)="setTab(tab.id)">
+            <span>{{ tab.label }}</span>
+        </button>
+        }
+    </nav>
+
+    @if (loading) {
+    <section class="loading-panel"><span class="spinner"></span><strong>Loading workspace
+            settings</strong><small>Connecting to your Supabase project...</small></section>
+    } @else {
+    @if (activeTab === 'overview') {
+    <section class="overview-grid">
+        <article class="feature-panel">
+            <span class="section-kicker">CONFIGURATION CENTRE</span>
+            <h2>Your platform, <em>under control.</em></h2>
+            <p>Manage dynamic website content, company contact information and media storage. Changes are saved directly
+                to your Supabase project.</p>
+            <div class="overview-actions">
+                <button class="gold-button" type="button" (click)="setTab('website')">Manage website settings
+                    <span>↗</span></button>
+                <button class="quiet-button" type="button" (click)="setTab('contact')">Edit company profile</button>
+            </div>
+        </article>
+        <article class="quick-panel">
+            <span class="section-kicker">SYSTEM SNAPSHOT</span>
+            <div class="snapshot-row"><span>Website configuration</span><strong>{{ settings.length }} records</strong>
+            </div>
+            <div class="snapshot-row"><span>Public configuration</span><strong>{{ publicSettingsCount }}
+                    records</strong></div>
+            <div class="snapshot-row"><span>Contact profile</span><strong>{{ contactExists ? 'Configured' : 'Not
+                    configured' }}</strong></div>
+            <div class="snapshot-row"><span>Storage buckets</span><strong>{{ buckets.length }} detected</strong></div>
+            <small class="last-updated">Last checked {{ lastLoadedAt | date:'dd MMM yyyy, h:mm a' }}</small>
+        </article>
+    </section>
+    <section class="info-grid">
+        <article class="info-card"><span class="info-symbol">{{ '{ }' }}</span>
+            <h3>Dynamic website content</h3>
+            <p>Manage JSON settings such as homepage hero, about, why-choose-us and statistics content.</p><button
+                type="button" (click)="setTab('website')">Open website settings ↗</button>
+        </article>
+        <article class="info-card"><span class="info-symbol">⌖</span>
+            <h3>Company contact profile</h3>
+            <p>Maintain company email, phone, WhatsApp, address, business hours and social links.</p><button
+                type="button" (click)="setTab('contact')">Manage contact details ↗</button>
+        </article>
+        <article class="info-card"><span class="info-symbol">▧</span>
+            <h3>Media storage</h3>
+            <p>Inspect configured Supabase buckets and upload or manage website image assets.</p><button type="button"
+                (click)="setTab('storage')">Explore storage ↗</button>
+        </article>
+    </section>
+    }
+
+    @if (activeTab === 'website') {
+    <section class="workspace-panel">
+        <div class="panel-heading">
+            <div><span class="section-kicker">DYNAMIC CONTENT</span>
+                <h2>Website settings</h2>
+                <p>Each record stores a JSON value under a unique setting key.</p>
+            </div><span class="record-count">{{ settings.length }} RECORDS</span>
+        </div>
+        <div class="settings-layout">
+            <div class="settings-list-panel">
+                <div class="list-toolbar"><label class="search-field"><span>⌕</span><input type="search"
+                            [(ngModel)]="searchTerm" placeholder="Search setting keys..."></label><select
+                        [(ngModel)]="settingFilter" aria-label="Filter settings">
+                        <option value="all">All visibility</option>
+                        <option value="public">Public</option>
+                        <option value="private">Private</option>
+                    </select></div>
+                @if (filteredSettings.length) {
+                <div class="setting-records">
+                    @for (item of filteredSettings; track item.id) {
+                    <article class="setting-record" [class.selected]="editingSettingId === item.id">
+                        <div class="record-copy"><strong>{{ item.setting_key }}</strong><span>{{ item.is_public ?
+                                'Public on website' : 'Admin only' }}</span><small>Updated {{ item.updated_at | date:'dd
+                                MMM yyyy' }}</small></div>
+                        <div class="record-actions"><span class="visibility-dot"
+                                [class.is-public]="item.is_public"></span><button type="button"
+                                (click)="editSetting(item)">Edit</button><button class="delete-text" type="button"
+                                (click)="deleteSetting(item)">Delete</button></div>
+                    </article>
+                    }
+                </div>
+                } @else {<div class="empty-state"><span>◇</span>
+                    <h3>No settings found</h3>
+                    <p>Create a setting or adjust your search and visibility filter.</p>
+                </div>}
+            </div>
+            <form class="editor-panel" (ngSubmit)="saveSetting()">
+                <div class="editor-title"><span class="section-kicker">{{ editingSettingId ? 'EDIT RECORD' : 'NEW
+                        RECORD' }}</span>
+                    <h3>{{ editingSettingId ? 'Update setting' : 'Create setting' }}</h3>
+                    <p>Use valid JSON for the setting value.</p>
+                </div>
+                <label class="field-label" for="setting-key">Setting key</label><input id="setting-key"
+                    class="text-input" name="settingKey" [(ngModel)]="settingKey" maxlength="150" required
+                    placeholder="e.g. home_hero">
+                <label class="field-label" for="setting-json">JSON value</label><textarea id="setting-json"
+                    class="json-input" name="settingValueJson" [(ngModel)]="settingValueJson" rows="11"
+                    spellcheck="false" required></textarea>
+                <label class="check-row"><input type="checkbox" name="settingIsPublic"
+                        [(ngModel)]="settingIsPublic"><span class="check-ui"></span><span><strong>Public
+                            setting</strong><small>Allow the public website to read this setting, subject to your
+                            Supabase RLS policy.</small></span></label>
+                <div class="editor-actions"><button class="quiet-button" type="button"
+                        (click)="resetSettingEditor()">Clear</button><button class="gold-button" type="submit"
+                        [disabled]="saving">{{ saving ? 'Saving...' : editingSettingId ? 'Save changes' : 'Add setting'
+                        }}</button></div>
+            </form>
+        </div>
+    </section>
+    }
+
+    @if (activeTab === 'contact') {
+    <section class="workspace-panel">
+        <div class="panel-heading">
+            <div><span class="section-kicker">COMPANY PROFILE</span>
+                <h2>Contact details</h2>
+                <p>Information used by your website contact and footer sections.</p>
+            </div><span class="record-count">SINGLE PROFILE · ID 1</span>
+        </div>
+        <form class="contact-form" (ngSubmit)="saveContactDetails()">
+            <div class="form-section-title"><span>01</span>
+                <div>
+                    <h3>Company information</h3>
+                    <p>Primary identity and contact channels.</p>
+                </div>
+            </div>
+            <div class="form-grid two-columns">
+                <label class="form-field"><span>Company name <b>*</b></span><input name="company_name"
+                        [(ngModel)]="contact.company_name" required maxlength="200"></label>
+                <label class="form-field"><span>Company email <b>*</b></span><input type="email" name="email"
+                        [(ngModel)]="contact.email" required maxlength="255"
+                        placeholder="hello@nadinnovations.com"></label>
+                <label class="form-field"><span>Phone number</span><input name="phone" [(ngModel)]="contact.phone"
+                        placeholder="+91..."></label>
+                <label class="form-field"><span>WhatsApp number</span><input name="whatsapp"
+                        [(ngModel)]="contact.whatsapp" placeholder="+91..."></label>
+            </div>
+            <div class="form-section-title"><span>02</span>
+                <div>
+                    <h3>Business address</h3>
+                    <p>Location and map information.</p>
+                </div>
+            </div>
+            <div class="form-grid two-columns">
+                <label class="form-field full-width"><span>Street address</span><input name="address"
+                        [(ngModel)]="contact.address"></label>
+                <label class="form-field"><span>City</span><input name="city" [(ngModel)]="contact.city"></label>
+                <label class="form-field"><span>State</span><input name="state" [(ngModel)]="contact.state"></label>
+                <label class="form-field"><span>Country</span><input name="country"
+                        [(ngModel)]="contact.country"></label>
+                <label class="form-field"><span>Postal code</span><input name="postal_code"
+                        [(ngModel)]="contact.postal_code"></label>
+                <label class="form-field full-width"><span>Google Maps URL</span><input type="url"
+                        name="google_maps_url" [(ngModel)]="contact.google_maps_url"
+                        placeholder="https://maps.google.com/..."></label>
+            </div>
+            <div class="form-section-title"><span>03</span>
+                <div>
+                    <h3>Business hours & social links</h3>
+                    <p>These fields are stored as JSON objects.</p>
+                </div>
+            </div>
+            <div class="form-grid two-columns json-fields">
+                <label class="form-field"><span>Business hours · JSON</span><textarea name="businessHoursJson"
+                        [(ngModel)]="businessHoursJson" rows="8" spellcheck="false"></textarea></label>
+                <label class="form-field"><span>Social links · JSON</span><textarea name="socialLinksJson"
+                        [(ngModel)]="socialLinksJson" rows="8" spellcheck="false"></textarea></label>
+            </div>
+            <label class="check-row contact-public"><input type="checkbox" name="contactPublic"
+                    [(ngModel)]="contact.is_public"><span class="check-ui"></span><span><strong>Publish company contact
+                        details</strong><small>Make this contact profile available to the public website, subject to
+                        RLS.</small></span></label>
+            <div class="form-submit"><span>Changes are saved to <code>contact_details</code>.</span><button
+                    class="gold-button" type="submit" [disabled]="saving">{{ saving ? 'Saving...' : 'Save contact
+                    profile' }}</button></div>
+        </form>
+    </section>
+    }
+
+    @if (activeTab === 'storage') {
+    <section class="workspace-panel">
+        <div class="panel-heading">
+            <div><span class="section-kicker">SUPABASE STORAGE</span>
+                <h2>Asset library</h2>
+                <p>Review available buckets and manage image assets used by the website.</p>
+            </div><span class="record-count">{{ buckets.length }} BUCKETS DETECTED</span>
+        </div>
+        <div class="bucket-grid">
+            @for (bucket of buckets; track bucket.id) {
+            <button type="button" class="bucket-card" [class.bucket-selected]="selectedBucket === bucket.name"
+                (click)="selectedBucket = bucket.name; changeBucket()">
+                <span class="bucket-symbol">▧</span><span class="bucket-name">{{ bucket.name }}</span><span
+                    class="bucket-visibility" [class.private]="!bucket.public">{{ bucketVisibility(bucket) }}</span>
+                <small>{{ bucket.file_size_limit ? 'Limit ' + formatBytes(bucket.file_size_limit) : 'Configured storage
+                    bucket' }}</small>
+            </button>
+            }
+            @if (!buckets.length) {<div class="empty-state"><span>▧</span>
+                <h3>No buckets returned</h3>
+                <p>Check Storage permissions and confirm that buckets exist in your Supabase project.</p>
+            </div>}
+        </div>
+        <div class="storage-divider"></div>
+        <div class="storage-toolbar">
+            <div><span class="section-kicker">BUCKET CONTENTS</span>
+                <h3>{{ selectedBucket || 'Select a bucket' }}</h3>
+                <p>Files in the selected bucket's root folder.</p>
+            </div><button class="quiet-button" type="button" (click)="changeBucket()"
+                [disabled]="!selectedBucket">Refresh files ↻</button>
+        </div>
+        @if (canManageSelectedBucket) {
+        <div class="upload-panel">
+            <div class="upload-copy"><strong>Upload a website asset</strong><small>Images only · Maximum 8 MB · Upload
+                    uses your authenticated Supabase session.</small></div>
+            <div class="upload-controls"><label class="file-picker" for="settings-asset-file">＋ Choose
+                    image</label><input id="settings-asset-file" type="file" accept="image/*"
+                    (change)="onFileSelected($event)"><span class="selected-file">{{ selectedFile?.name || 'No file
+                    selected' }}</span><button class="gold-button" type="button" (click)="uploadAsset()"
+                    [disabled]="uploading || !selectedFile || !selectedBucket">{{ uploading ? 'Uploading...' : 'Upload
+                    asset' }}</button></div>
+        </div>
+        } @else {
+        <div class="storage-note"><strong>Private resume storage:</strong> This bucket is read-only in Settings. Manage
+            candidate resume access from the Careers workspace using signed URLs.</div>
+        }
+        @if (assets.length) {
+        <div class="asset-list">@for (asset of assets; track asset.name) {<article class="asset-row"><span
+                    class="asset-icon">▧</span>
+                <div class="asset-copy"><strong>{{ asset.name }}</strong><small>{{ formatBytes(asset.metadata?.size) }}
+                        · {{ asset.metadata?.mimetype || 'File' }}</small></div>
+                <div class="asset-actions"><button type="button" (click)="openAsset(asset)">{{ selectedBucket ===
+                        'resumes' ? 'Secure link' : 'View' }} ↗</button>@if (canManageSelectedBucket) {<button
+                        class="delete-text" type="button" (click)="deleteAsset(asset)">Delete</button>}</div>
+            </article>}</div>
+        } @else {<div class="empty-state compact-empty"><span>◇</span>
+            <h3>No files in this bucket</h3>
+            <p>Upload an image or select another bucket to view its files.</p>
+        </div>}
+        <p class="storage-note"><strong>Security note:</strong> The <code>resumes</code> bucket should remain private.
+            Candidate resumes should be opened using short-lived signed URLs, not public URLs. Bucket creation, deletion
+            and privacy changes are intentionally not exposed on this page.</p>
+    </section>
+    }
+
+    }
+</div>
