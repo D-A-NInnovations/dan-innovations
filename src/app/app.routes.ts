@@ -125,7 +125,7 @@ export const routes: Routes = [
                 title: 'Manage Services | NAD Innovations',
                 loadComponent: () =>
                     import('./admin/services/services')
-                        .then(m => m.Services)
+                        .then(m => m.AdminServices)
             },
 
             {
@@ -133,7 +133,7 @@ export const routes: Routes = [
                 title: 'Manage Technologies | NAD Innovations',
                 loadComponent: () =>
                     import('./admin/technologies/technologies')
-                        .then(m => m.Technologies)
+                        .then(m => m.AdminTechnologies)
             },
 
             {

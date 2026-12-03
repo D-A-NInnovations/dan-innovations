@@ -1,1 +1,336 @@
-<p>services works!</p>
+<section class="services-admin">
+
+    <!-- Page heading -->
+    <header class="page-heading">
+        <div class="heading-copy">
+            <div class="breadcrumb">
+                <span>Workspace</span>
+                <span class="breadcrumb-separator">/</span>
+                <strong>Services</strong>
+            </div>
+
+            <span class="eyebrow"><span class="eyebrow-line"></span> NAD INNOVATIONS · CONTENT MANAGEMENT</span>
+            <h1>Our <span>services.</span></h1>
+            <p>Manage the services displayed across your NAD Innovations website.</p>
+        </div>
+
+        <button type="button" class="primary-button" (click)="openCreateForm()">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 5v14M5 12h14" />
+            </svg>
+            <span>Add service</span>
+        </button>
+    </header>
+
+    <!-- Summary -->
+    <div class="summary-grid">
+        <article class="summary-card">
+            <span class="summary-icon total-icon">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <rect x="3" y="3" width="8" height="8" rx="2" />
+                    <rect x="13" y="3" width="8" height="8" rx="2" />
+                    <rect x="3" y="13" width="8" height="8" rx="2" />
+                    <rect x="13" y="13" width="8" height="8" rx="2" />
+                </svg>
+            </span>
+            <div>
+                <span class="summary-label">TOTAL SERVICES</span>
+                <strong>{{ services().length }}</strong>
+                <small>All service records</small>
+            </div>
+        </article>
+
+        <article class="summary-card">
+            <span class="summary-icon published-icon">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="m5 12 4 4L19 6" />
+                </svg>
+            </span>
+            <div>
+                <span class="summary-label">PUBLISHED</span>
+                <strong>{{ publishedCount() }}</strong>
+                <small>Visible on the website</small>
+            </div>
+        </article>
+
+        <article class="summary-card">
+            <span class="summary-icon draft-icon">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 3v10m0 0 4-4m-4 4-4-4M5 17v3h14v-3" />
+                </svg>
+            </span>
+            <div>
+                <span class="summary-label">HIDDEN</span>
+                <strong>{{ hiddenCount() }}</strong>
+                <small>Not currently published</small>
+            </div>
+        </article>
+    </div>
+
+    <!-- Feedback -->
+    @if (successMessage()) {
+    <div class="feedback success-feedback" role="status">
+        <span class="feedback-mark">✓</span>
+        {{ successMessage() }}
+        <button type="button" aria-label="Dismiss message" (click)="successMessage.set('')">×</button>
+    </div>
+    }
+
+    @if (errorMessage()) {
+    <div class="feedback error-feedback" role="alert">
+        <span class="feedback-mark">!</span>
+        {{ errorMessage() }}
+        <button type="button" aria-label="Dismiss message" (click)="errorMessage.set('')">×</button>
+    </div>
+    }
+
+    <!-- Services list -->
+    <section class="management-panel">
+        <div class="panel-heading">
+            <div>
+                <span class="eyebrow">SERVICE DIRECTORY</span>
+                <h2>Manage your services</h2>
+                <p>Review, update and control the services shown on your public website.</p>
+            </div>
+            <button type="button" class="text-button" (click)="loadServices()" [disabled]="loading()">
+                <svg viewBox="0 0 24 24" aria-hidden="true" [class.spinning]="loading()">
+                    <path d="M20 7v5h-5M4 17v-5h5" />
+                    <path d="M5.6 9a7 7 0 0 1 11.8-2L20 12M4 12l2.6 5a7 7 0 0 0 11.8-2" />
+                </svg>
+                Refresh
+            </button>
+        </div>
+
+        <div class="toolbar">
+            <label class="search-box">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="11" cy="11" r="7" />
+                    <path d="m16 16 4 4" />
+                </svg>
+                <input type="search" [ngModel]="searchTerm()" (ngModelChange)="searchTerm.set($event)"
+                    placeholder="Search services..." aria-label="Search services">
+            </label>
+
+            <div class="filter-control">
+                <label for="service-filter">Status</label>
+                <select id="service-filter" [ngModel]="statusFilter()" (ngModelChange)="statusFilter.set($event)">
+                    <option value="all">All services</option>
+                    <option value="published">Published</option>
+                    <option value="hidden">Hidden</option>
+                </select>
+            </div>
+
+            <span class="result-count">
+                {{ filteredServices().length }} {{ filteredServices().length === 1 ? 'SERVICE' : 'SERVICES' }}
+            </span>
+        </div>
+
+        @if (loading()) {
+        <div class="state-panel">
+            <span class="loader"></span>
+            <strong>Loading services</strong>
+            <p>Connecting to your Supabase workspace...</p>
+        </div>
+        } @else if (loadError()) {
+        <div class="state-panel">
+            <span class="state-symbol">!</span>
+            <strong>We couldn't load your services.</strong>
+            <p>Check your connection and Supabase permissions, then try again.</p>
+            <button type="button" class="secondary-button" (click)="loadServices()">Try again</button>
+        </div>
+        } @else if (filteredServices().length === 0) {
+        <div class="state-panel empty-state">
+            <span class="state-symbol">✦</span>
+            <strong>{{ services().length ? 'No matching services' : 'Your service list is ready' }}</strong>
+            <p>{{ services().length ? 'Try changing your search or status filter.' : 'Add your first service to start
+                building your service catalogue.' }}</p>
+            @if (!services().length) {
+            <button type="button" class="primary-button" (click)="openCreateForm()">Add your first service</button>
+            }
+        </div>
+        } @else {
+        <div class="service-grid">
+            @for (service of filteredServices(); track service.id; let i = $index) {
+            <article class="service-card">
+                <div class="service-visual">
+                    @if (service.image_url) {
+                    <img [src]="service.image_url" [alt]="service.title" loading="lazy">
+                    } @else {
+                    <div class="image-placeholder">
+                        <span>N</span>
+                        <small>NAD INNOVATIONS</small>
+                    </div>
+                    }
+
+                    <span class="service-index">{{ (i + 1).toString().padStart(2, '0') }}</span>
+                    <span class="status-pill" [class.is-published]="service.is_active"
+                        [class.is-hidden]="!service.is_active">
+                        <span></span>
+                        {{ service.is_active ? 'Published' : 'Hidden' }}
+                    </span>
+                </div>
+
+                <div class="service-card-content">
+                    <div class="service-card-topline">
+                        <span class="card-kicker">COMPANY SERVICE</span>
+                        <span class="date-label">{{ service.created_at | date:'dd MMM yyyy' }}</span>
+                    </div>
+                    <h3>{{ service.title }}</h3>
+                    <p class="service-description">{{ service.description }}</p>
+
+                    <div class="service-card-actions">
+                        <button type="button" class="card-action edit-action" (click)="openEditForm(service)">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="m14 5 5 5M4 20l4.5-1 10-10a2.1 2.1 0 0 0-3-3l-10 10L4 20Z" />
+                            </svg>
+                            Edit
+                        </button>
+
+                        <button type="button" class="card-action visibility-action" (click)="togglePublished(service)"
+                            [disabled]="busyServiceId() === service.id">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                @if (service.is_active) {
+                                <path d="M3 12s3.2-6 9-6 9 6 9 6-3.2 6-9 6-9-6-9-6Z" />
+                                <circle cx="12" cy="12" r="2.5" />
+                                } @else {
+                                <path
+                                    d="m3 3 18 18M10.6 6.2A9.8 9.8 0 0 1 12 6c5.8 0 9 6 9 6a14 14 0 0 1-3 3.5M6.2 6.3C4.1 7.7 3 12 3 12s3.2 6 9 6a9 9 0 0 0 3-.5" />
+                                }
+                            </svg>
+                            {{ service.is_active ? 'Unpublish' : 'Publish' }}
+                        </button>
+
+                        <button type="button" class="icon-action delete-action" (click)="requestDelete(service)"
+                            [attr.aria-label]="'Delete ' + service.title" title="Delete service">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M4 7h16M10 11v6m4-6v6M6 7l1 14h10l1-14M9 7V4h6v3" />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </article>
+            }
+        </div>
+        }
+    </section>
+
+    <!-- Create / edit dialog -->
+    @if (formOpen()) {
+    <div class="modal-backdrop" (click)="closeForm()">
+        <section class="service-modal" role="dialog" aria-modal="true" aria-labelledby="service-modal-title"
+            (click)="$event.stopPropagation()">
+            <header class="modal-header">
+                <div>
+                    <span class="eyebrow">{{ editingService() ? 'UPDATE CONTENT' : 'NEW CONTENT' }}</span>
+                    <h2 id="service-modal-title">{{ editingService() ? 'Edit service' : 'Create a service' }}</h2>
+                    <p>{{ editingService() ? 'Refine the service details and publish status.' : 'Add a new offering to
+                        your company service catalogue.' }}</p>
+                </div>
+                <button type="button" class="modal-close" aria-label="Close form" (click)="closeForm()">×</button>
+            </header>
+
+            <form (ngSubmit)="saveService()" #serviceForm="ngForm">
+                <div class="modal-body">
+                    <div class="form-field">
+                        <label for="service-title">SERVICE TITLE <span>*</span></label>
+                        <input id="service-title" name="title" type="text" required minlength="2" maxlength="150"
+                            [(ngModel)]="formData.title" placeholder="e.g. Custom Software Development">
+                    </div>
+
+                    <div class="form-field">
+                        <label for="service-description">DESCRIPTION <span>*</span></label>
+                        <textarea id="service-description" name="description" required minlength="10" maxlength="5000"
+                            rows="5" [(ngModel)]="formData.description"
+                            placeholder="Describe the service, its value and what clients can expect..."></textarea>
+                        <small class="field-hint">{{ formData.description.length }}/5000 characters</small>
+                    </div>
+
+                    <div class="form-field">
+                        <label>SERVICE IMAGE</label>
+                        <div class="image-upload" [class.has-image]="imagePreview()">
+                            @if (imagePreview()) {
+                            <img [src]="imagePreview()!" alt="Service image preview">
+                            } @else {
+                            <div class="upload-placeholder">
+                                <svg viewBox="0 0 24 24" aria-hidden="true">
+                                    <rect x="3" y="3" width="18" height="18" rx="2" />
+                                    <circle cx="8.5" cy="8.5" r="1.5" />
+                                    <path d="m21 15-5-5L5 21" />
+                                </svg>
+                                <strong>Upload a service image</strong>
+                                <small>JPG, PNG, WEBP or GIF · Up to 5 MB</small>
+                            </div>
+                            }
+                            <label class="upload-trigger" for="service-image">
+                                {{ imagePreview() ? 'Change image' : 'Choose image' }}
+                            </label>
+                            <input id="service-image" type="file" accept="image/jpeg,image/png,image/webp,image/gif"
+                                (change)="onImageSelected($event)">
+                        </div>
+                        @if (imageError()) {
+                        <small class="field-error">{{ imageError() }}</small>
+                        }
+                        @if (imagePreview()) {
+                        <button type="button" class="remove-image" (click)="removeSelectedImage()">Remove selected
+                            image</button>
+                        }
+                    </div>
+
+                    <label class="publish-toggle">
+                        <span class="toggle-copy">
+                            <strong>Publish this service</strong>
+                            <small>Published services are visible on the public website.</small>
+                        </span>
+                        <input type="checkbox" name="is_active" [(ngModel)]="formData.is_active">
+                        <span class="toggle-track"></span>
+                    </label>
+
+                    @if (formError()) {
+                    <div class="form-error" role="alert">{{ formError() }}</div>
+                    }
+                </div>
+
+                <footer class="modal-footer">
+                    <button type="button" class="secondary-button" (click)="closeForm()"
+                        [disabled]="saving()">Cancel</button>
+                    <button type="submit" class="primary-button" [disabled]="saving() || serviceForm.invalid">
+                        @if (saving()) {
+                        <span class="button-loader"></span> Saving...
+                        } @else {
+                        {{ editingService() ? 'Save changes' : 'Create service' }}
+                        <span aria-hidden="true">↗</span>
+                        }
+                    </button>
+                </footer>
+            </form>
+        </section>
+    </div>
+    }
+
+    <!-- Delete confirmation -->
+    @if (serviceToDelete()) {
+    <div class="modal-backdrop confirm-backdrop" (click)="cancelDelete()">
+        <section class="confirm-modal" role="alertdialog" aria-modal="true" aria-labelledby="delete-title"
+            (click)="$event.stopPropagation()">
+            <span class="confirm-icon">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 3 22 20H2L12 3Z" />
+                    <path d="M12 9v5m0 3h.01" />
+                </svg>
+            </span>
+            <span class="eyebrow">CONFIRM ACTION</span>
+            <h2 id="delete-title">Delete this service?</h2>
+            <p><strong>{{ serviceToDelete()?.title }}</strong> will be removed from your service catalogue. Its image
+                will also be removed from the service-images bucket when it belongs to that bucket.</p>
+            <div class="confirm-actions">
+                <button type="button" class="secondary-button" (click)="cancelDelete()" [disabled]="deleting()">Keep
+                    service</button>
+                <button type="button" class="danger-button" (click)="confirmDelete()" [disabled]="deleting()">
+                    {{ deleting() ? 'Deleting...' : 'Delete service' }}
+                </button>
+            </div>
+        </section>
+    </div>
+    }
+
+</section>

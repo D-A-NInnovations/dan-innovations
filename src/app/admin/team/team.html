@@ -1,1 +1,177 @@
-<p>team works!</p>
+<section class="team-page">
+    <header class="page-heading">
+        <div>
+            <div class="breadcrumb"><span>Workspace</span><span class="crumb-separator">/</span><strong>Our
+                    Team</strong></div>
+            <span class="eyebrow"><span class="eyebrow-line"></span>NAD INNOVATIONS · PEOPLE</span>
+            <h1>Meet the <em>people</em> behind the vision.</h1>
+            <p class="page-description">Manage the leadership and people who shape our work, culture and direction.</p>
+        </div>
+        <button class="primary-button" type="button" (click)="openCreate()">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+            </svg>
+            Add team member
+        </button>
+    </header>
+
+    @if (successMessage) { <div class="alert success-alert" role="status">{{ successMessage }}</div> }
+    @if (errorMessage && !editorOpen) { <div class="alert error-alert" role="alert">{{ errorMessage }}</div> }
+
+    <div class="overview-row">
+        <article class="overview-card">
+            <span class="overview-icon gold-icon"><svg viewBox="0 0 24 24" fill="none">
+                    <path
+                        d="M16 20v-1.5a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4V20M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM16 3.2a4 4 0 0 1 0 7.6M18 14.5a4 4 0 0 1 4 4V20"
+                        stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+                </svg></span>
+            <div><span class="metric-label">TOTAL TEAM MEMBERS</span><strong>{{ members.length }}</strong><small>People
+                    in your organisation</small></div>
+        </article>
+        <article class="overview-card">
+            <span class="overview-icon green-icon"><svg viewBox="0 0 24 24" fill="none">
+                    <path d="M4 20V7l8-4 8 4v13M2 20h20M9 20v-6h6v6M8 9h.01M16 9h.01" stroke="currentColor"
+                        stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                </svg></span>
+            <div><span class="metric-label">LEADERSHIP</span><strong>{{ members.length }}</strong><small>Profiles
+                    managed here</small></div>
+        </article>
+        <article class="overview-card storage-card">
+            <span class="overview-icon blue-icon"><svg viewBox="0 0 24 24" fill="none">
+                    <rect x="3" y="4" width="18" height="16" rx="2" stroke="currentColor" stroke-width="1.6" />
+                    <circle cx="8.5" cy="9" r="1.5" stroke="currentColor" stroke-width="1.4" />
+                    <path d="m21 15-5-5L5 20" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
+                        stroke-linejoin="round" />
+                </svg></span>
+            <div><span class="metric-label">TEAM PHOTOS</span><strong>{{ photoCount }}</strong><small>Images linked to
+                    profiles</small></div>
+        </article>
+    </div>
+
+    <div class="section-toolbar">
+        <div><span class="eyebrow">THE PEOPLE</span>
+            <h2>Team directory</h2>
+            <p>View, update and organise your team profiles.</p>
+        </div>
+        <label class="search-box">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" stroke-width="1.6" />
+                <path d="m16 16 5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+            </svg>
+            <input type="search" placeholder="Search team members..." [(ngModel)]="searchTerm"
+                (ngModelChange)="applySearch()" aria-label="Search team members" />
+        </label>
+    </div>
+
+    @if (loading) {
+    <div class="loading-state"><span class="loader"></span>
+        <p>Loading your team...</p>
+    </div>
+    } @else if (filteredMembers.length === 0) {
+    <div class="empty-state">
+        <span class="empty-icon"><svg viewBox="0 0 24 24" fill="none">
+                <path
+                    d="M16 20v-1.5a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4V20M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM17 11a3.5 3.5 0 1 0 0-7"
+                    stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+            </svg></span>
+        <h3>{{ searchTerm ? 'No matching team members' : 'Your team directory is ready' }}</h3>
+        <p>{{ searchTerm ? 'Try another name or designation.' : 'Add your first team profile to introduce the people
+            behind NAD Innovations.' }}</p>
+        @if (!searchTerm) { <button class="primary-button" type="button" (click)="openCreate()">Add team member</button>
+        }
+    </div>
+    } @else {
+    <div class="team-grid">
+        @for (member of filteredMembers; track member.id; let i = $index) {
+        <article class="member-card">
+            <div class="card-topline"><span class="member-index">PROFILE {{ (i + 1).toString().padStart(2, '0')
+                    }}</span><span class="member-status"><i></i> Published</span></div>
+            <div class="member-portrait">
+                @if (member.photo_url) {
+                <img [src]="member.photo_url" [alt]="member.name" loading="lazy" />
+                } @else {
+                <div class="portrait-placeholder">{{ member.name.charAt(0) }}</div>
+                }
+                <span class="portrait-orbit"></span>
+            </div>
+            <div class="member-information">
+                <h3>{{ member.name }}</h3>
+                <p>{{ member.designation }}</p>
+            </div>
+            <div class="member-meta">
+                <span>ADDED {{ member.created_at | date:'dd MMM yyyy' | uppercase }}</span>
+                @if (member.linkedin_url) {
+                <a [href]="member.linkedin_url" target="_blank" rel="noopener noreferrer"
+                    aria-label="Open LinkedIn profile for {{ member.name }}" class="linkedin-link">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path
+                            d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.44-2.13 2.94v5.67H9.35V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.26 2.37 4.26 5.45v6.29ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0Z" />
+                    </svg>
+                    LinkedIn
+                </a>
+                } @else { <span class="no-linkedin">No social link</span> }
+            </div>
+            <div class="card-actions">
+                <button type="button" class="edit-button" (click)="openEdit(member)"><svg viewBox="0 0 24 24"
+                        fill="none">
+                        <path d="m14 5 5 5M4 20l4.2-.8L19 8.4a2.1 2.1 0 0 0-3-3L5.2 16.2 4 20Z" stroke="currentColor"
+                            stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>Edit profile</button>
+                <button type="button" class="delete-icon-button" [disabled]="deletingId === member.id"
+                    (click)="deleteMember(member)" [attr.aria-label]="'Delete ' + member.name"><svg viewBox="0 0 24 24"
+                        fill="none">
+                        <path d="M4 7h16M10 11v6M14 11v6M5.5 7l1 14h11l1-14M9 7V4h6v3" stroke="currentColor"
+                            stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg></button>
+            </div>
+        </article>
+        }
+    </div>
+    }
+
+    <footer class="page-footnote"><span class="footnote-dot"></span> Team information is managed securely through your
+        NAD Innovations Supabase workspace.</footer>
+</section>
+
+@if (editorOpen) {
+<div class="modal-backdrop" (click)="closeEditor()">
+    <section class="editor-modal" role="dialog" aria-modal="true" aria-labelledby="editor-title"
+        (click)="$event.stopPropagation()">
+        <header class="modal-header">
+            <div><span class="eyebrow">TEAM MANAGEMENT</span>
+                <h2 id="editor-title">{{ editingId ? 'Edit team profile' : 'Add a team member' }}</h2>
+                <p>Keep your leadership profiles clear, current and consistent.</p>
+            </div>
+            <button type="button" class="modal-close" (click)="closeEditor()" aria-label="Close dialog">×</button>
+        </header>
+        <form class="member-form" (ngSubmit)="saveMember()">
+            <div class="photo-upload-row">
+                <div class="photo-preview">
+                    @if (previewUrl) { <img [src]="previewUrl" alt="Team member preview" /> }
+                    @else { <span>{{ form.name ? form.name.charAt(0).toUpperCase() : '?' }}</span> }
+                </div>
+                <div class="photo-upload-copy"><strong>Profile photograph</strong>
+                    <p>JPG, PNG or WebP · Maximum 5 MB</p><label class="upload-button">{{ selectedFile ? 'Choose another
+                        image' : 'Upload image' }}<input type="file" accept="image/jpeg,image/png,image/webp"
+                            (change)="onPhotoSelected($event)" /></label>
+                </div>
+            </div>
+            <label class="field-label">FULL NAME <span>*</span><input name="name" type="text" [(ngModel)]="form.name"
+                    placeholder="e.g. Ajmal A T" maxlength="120" required /></label>
+            <label class="field-label">DESIGNATION <span>*</span><input name="designation" type="text"
+                    [(ngModel)]="form.designation" placeholder="e.g. Chief Technology Officer" maxlength="120"
+                    required /></label>
+            <label class="field-label">LINKEDIN PROFILE <small>OPTIONAL</small><input name="linkedin_url" type="url"
+                    [(ngModel)]="form.linkedin_url" placeholder="https://www.linkedin.com/in/username" /></label>
+            @if (errorMessage) { <div class="alert error-alert" role="alert">{{ errorMessage }}</div> }
+            <div class="modal-actions"><button type="button" class="secondary-button" (click)="closeEditor()"
+                    [disabled]="saving">Cancel</button><button type="submit" class="primary-button"
+                    [disabled]="saving"><span>{{ saving ? 'Saving...' : (editingId ? 'Save changes' : 'Create profile')
+                        }}</span><svg viewBox="0 0 24 24" fill="none">
+                        <path d="m5 12 4 4L19 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                    </svg></button></div>
+        </form>
+    </section>
+</div>
+}

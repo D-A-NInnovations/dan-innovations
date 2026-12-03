@@ -1,1 +1,311 @@
-<p>enquiries works!</p>
+<section class="enquiries-admin">
+    <header class="page-heading">
+        <div class="heading-copy">
+            <nav class="breadcrumb" aria-label="Breadcrumb">
+                <span>Workspace</span><span class="breadcrumb-separator">/</span><strong>Enquiries</strong>
+            </nav>
+            <span class="eyebrow"><span class="eyebrow-line"></span> NAD INNOVATIONS · CLIENT COMMUNICATION</span>
+            <h1>Every conversation <span>matters.</span></h1>
+            <p>Review incoming messages, follow up with potential clients and keep every enquiry organised.</p>
+        </div>
+        <button type="button" class="refresh-button" (click)="loadEnquiries()" [disabled]="loading()">
+            <svg viewBox="0 0 24 24" aria-hidden="true" [class.spinning]="loading()">
+                <path d="M20 7v5h-5M4 17v-5h5" />
+                <path d="M5.6 9a7 7 0 0 1 11.8-2L20 12M4 12l2.6 5a7 7 0 0 0 11.8-2" />
+            </svg>
+            Refresh enquiries
+        </button>
+    </header>
+
+    @if (successMessage()) {
+    <div class="feedback success-feedback" role="status">
+        <span class="feedback-symbol">✓</span><span>{{ successMessage() }}</span>
+        <button type="button" aria-label="Dismiss notification" (click)="successMessage.set('')">×</button>
+    </div>
+    }
+    @if (errorMessage()) {
+    <div class="feedback error-feedback" role="alert">
+        <span class="feedback-symbol">!</span><span>{{ errorMessage() }}</span>
+        <button type="button" aria-label="Dismiss notification" (click)="errorMessage.set('')">×</button>
+    </div>
+    }
+
+    <section class="stats-grid" aria-label="Enquiry statistics">
+        <article class="stat-card">
+            <span class="stat-icon stat-total">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M4 5h16v12H8l-4 3V5Z" />
+                    <path d="M8 9h8M8 13h5" />
+                </svg>
+            </span>
+            <div><span class="stat-label">TOTAL ENQUIRIES</span><strong>{{ enquiries().length }}</strong><small>All
+                    received messages</small></div>
+        </article>
+        <article class="stat-card">
+            <span class="stat-icon stat-new">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 3v4m0 10v4M3 12h4m10 0h4" />
+                    <circle cx="12" cy="12" r="6" />
+                </svg>
+            </span>
+            <div><span class="stat-label">NEW ENQUIRIES</span><strong>{{ countByStatus('new') }}</strong><small>Awaiting
+                    your review</small></div>
+        </article>
+        <article class="stat-card">
+            <span class="stat-icon stat-progress">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M4 12a8 8 0 1 0 2.34-5.66L4 8.5" />
+                    <path d="M4 4v4.5h4.5" />
+                </svg>
+            </span>
+            <div><span class="stat-label">IN PROGRESS</span><strong>{{ countByStatus('in_progress')
+                    }}</strong><small>Follow-up required</small></div>
+        </article>
+        <article class="stat-card">
+            <span class="stat-icon stat-completed">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="m5 12 4 4L19 6" />
+                </svg>
+            </span>
+            <div><span class="stat-label">COMPLETED</span><strong>{{ countByStatus('completed')
+                    }}</strong><small>Successfully handled</small></div>
+        </article>
+    </section>
+
+    <section class="inbox-panel">
+        <div class="panel-heading">
+            <div>
+                <span class="eyebrow">INBOX OVERVIEW</span>
+                <h2>Client enquiries</h2>
+                <p>Messages submitted through the NAD Innovations website contact form.</p>
+            </div>
+            <span class="live-indicator"><span></span> DATABASE CONNECTED</span>
+        </div>
+
+        <div class="toolbar">
+            <label class="search-field">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="11" cy="11" r="7" />
+                    <path d="m16 16 4 4" />
+                </svg>
+                <input type="search" [ngModel]="searchTerm()" (ngModelChange)="searchTerm.set($event)"
+                    placeholder="Search name, email, subject..." aria-label="Search enquiries">
+            </label>
+            <label class="status-filter">
+                <span>Status</span>
+                <select [ngModel]="selectedStatus()" (ngModelChange)="selectedStatus.set($event)">
+                    <option value="all">All statuses</option>
+                    @for (status of statusOptions; track status.value) {
+                    <option [value]="status.value">{{ status.label }}</option>
+                    }
+                </select>
+            </label>
+            <span class="result-count">{{ filteredEnquiries().length }} RESULTS</span>
+        </div>
+
+        <div class="status-tabs" aria-label="Filter by enquiry status">
+            <button type="button" [class.active]="selectedStatus() === 'all'" (click)="selectedStatus.set('all')">
+                All <span>{{ enquiries().length }}</span>
+            </button>
+            <button type="button" [class.active]="selectedStatus() === 'new'" (click)="selectedStatus.set('new')">
+                New <span>{{ countByStatus('new') }}</span>
+            </button>
+            <button type="button" [class.active]="selectedStatus() === 'in_progress'"
+                (click)="selectedStatus.set('in_progress')">
+                In progress <span>{{ countByStatus('in_progress') }}</span>
+            </button>
+            <button type="button" [class.active]="selectedStatus() === 'completed'"
+                (click)="selectedStatus.set('completed')">
+                Completed <span>{{ countByStatus('completed') }}</span>
+            </button>
+            <button type="button" [class.active]="selectedStatus() === 'archived'"
+                (click)="selectedStatus.set('archived')">
+                Archived <span>{{ countByStatus('archived') }}</span>
+            </button>
+        </div>
+
+        @if (loading()) {
+        <div class="state-panel">
+            <span class="loader"></span><strong>Loading enquiries</strong>
+            <p>Retrieving client messages from your Supabase database...</p>
+        </div>
+        } @else if (loadFailed()) {
+        <div class="state-panel">
+            <span class="state-symbol">!</span><strong>Unable to load enquiries</strong>
+            <p>Check your connection and confirm that authenticated administrators can read the project_enquiries table.
+            </p>
+            <button type="button" class="secondary-button" (click)="loadEnquiries()">Try again</button>
+        </div>
+        } @else if (filteredEnquiries().length === 0) {
+        <div class="state-panel">
+            <span class="state-symbol">✦</span>
+            <strong>{{ enquiries().length ? 'No matching enquiries' : 'Your inbox is clear' }}</strong>
+            <p>{{ enquiries().length ? 'Try changing your search or status filter.' : 'New website enquiries will appear
+                here when visitors contact NAD Innovations.' }}</p>
+        </div>
+        } @else {
+        <div class="table-wrap">
+            <table class="enquiry-table">
+                <thead>
+                    <tr>
+                        <th>CONTACT</th>
+                        <th>SERVICE / SUBJECT</th>
+                        <th>RECEIVED</th>
+                        <th>STATUS</th>
+                        <th class="actions-heading">ACTION</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @for (item of filteredEnquiries(); track item.id) {
+                    <tr [class.unread-row]="item.status === 'new'">
+                        <td>
+                            <div class="contact-cell">
+                                <span class="contact-avatar">{{ initials(item.full_name) }}</span>
+                                <div class="contact-info">
+                                    <strong>{{ item.full_name }}</strong>
+                                    <a [href]="'mailto:' + item.email">{{ item.email }}</a>
+                                    @if (item.phone) {
+                                    <a class="phone-link" [href]="'tel:' + item.phone">{{ item.phone }}</a>
+                                    }
+                                </div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="subject-cell">
+                                <strong>{{ item.subject || 'No subject' }}</strong>
+                                <span>{{ item.service || 'General enquiry' }}</span>
+                                <p>{{ item.message }}</p>
+                            </div>
+                        </td>
+                        <td class="date-cell">
+                            <strong>{{ item.created_at | date:'dd MMM yyyy' }}</strong>
+                            <span>{{ item.created_at | date:'h:mm a' }}</span>
+                        </td>
+                        <td>
+                            <span class="status-badge" [ngClass]="'status-' + item.status">
+                                <span></span>{{ statusLabel(item.status) }}
+                            </span>
+                        </td>
+                        <td>
+                            <div class="row-actions">
+                                <button type="button" class="view-button" (click)="openDetails(item)">View
+                                    details</button>
+                                <button type="button" class="more-button" (click)="openDetails(item)"
+                                    [attr.aria-label]="'Open enquiry from ' + item.full_name">
+                                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                                        <circle cx="5" cy="12" r="1" />
+                                        <circle cx="12" cy="12" r="1" />
+                                        <circle cx="19" cy="12" r="1" />
+                                    </svg>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+        <div class="table-footer">
+            <span>Showing <strong>{{ filteredEnquiries().length }}</strong> of <strong>{{ enquiries().length }}</strong>
+                enquiries</span>
+            <span>Sorted by most recent</span>
+        </div>
+        }
+    </section>
+
+    @if (selectedEnquiry()) {
+    <div class="modal-backdrop" (click)="closeDetails()">
+        <section class="details-modal" role="dialog" aria-modal="true" aria-labelledby="enquiry-modal-title"
+            (click)="$event.stopPropagation()">
+            <header class="modal-header">
+                <div>
+                    <span class="eyebrow">ENQUIRY DETAILS · #{{ selectedEnquiry()?.id }}</span>
+                    <h2 id="enquiry-modal-title">Client message</h2>
+                    <p>Review the message and update its follow-up status.</p>
+                </div>
+                <button type="button" class="modal-close" aria-label="Close dialog" (click)="closeDetails()">×</button>
+            </header>
+
+            <div class="details-body">
+                <div class="sender-card">
+                    <span class="sender-avatar">{{ initials(selectedEnquiry()!.full_name) }}</span>
+                    <div class="sender-info">
+                        <strong>{{ selectedEnquiry()?.full_name }}</strong>
+                        <a [href]="'mailto:' + selectedEnquiry()?.email">{{ selectedEnquiry()?.email }}</a>
+                    </div>
+                    <span class="status-badge" [ngClass]="'status-' + selectedEnquiry()?.status">
+                        <span></span>{{ statusLabel(selectedEnquiry()!.status) }}
+                    </span>
+                </div>
+
+                <div class="detail-grid">
+                    <div class="detail-item"><span>PHONE NUMBER</span>
+                        @if (selectedEnquiry()?.phone) {
+                        <a [href]="'tel:' + selectedEnquiry()?.phone">{{ selectedEnquiry()?.phone }}</a>
+                        } @else { <strong>Not provided</strong> }
+                    </div>
+                    <div class="detail-item"><span>SERVICE INTEREST</span><strong>{{ selectedEnquiry()?.service ||
+                            'General enquiry' }}</strong></div>
+                    <div class="detail-item"><span>DATE RECEIVED</span><strong>{{ selectedEnquiry()?.created_at |
+                            date:'dd MMMM yyyy, h:mm a' }}</strong></div>
+                    <div class="detail-item"><span>SUBJECT</span><strong>{{ selectedEnquiry()?.subject || 'No subject'
+                            }}</strong></div>
+                </div>
+
+                <div class="message-block">
+                    <span class="detail-label">MESSAGE</span>
+                    <p>{{ selectedEnquiry()?.message || 'No message content.' }}</p>
+                </div>
+
+                <div class="status-editor">
+                    <label for="enquiry-status">UPDATE ENQUIRY STATUS</label>
+                    <select id="enquiry-status" [ngModel]="detailStatus()" (ngModelChange)="detailStatus.set($event)">
+                        @for (status of statusOptions; track status.value) {
+                        <option [value]="status.value">{{ status.label }}</option>
+                        }
+                    </select>
+                </div>
+                @if (detailError()) {
+                <div class="form-error" role="alert">{{ detailError() }}</div>
+                }
+            </div>
+
+            <footer class="modal-footer">
+                <button type="button" class="danger-outline-button"
+                    (click)="requestDelete(selectedEnquiry()!)">Delete</button>
+                <div class="footer-right">
+                    <button type="button" class="secondary-button" (click)="closeDetails()">Close</button>
+                    <button type="button" class="primary-button" (click)="saveStatus()" [disabled]="updatingStatus()">
+                        {{ updatingStatus() ? 'Updating...' : 'Save status' }}
+                    </button>
+                </div>
+            </footer>
+        </section>
+    </div>
+    }
+
+    @if (enquiryToDelete()) {
+    <div class="modal-backdrop confirm-backdrop" (click)="cancelDelete()">
+        <section class="confirm-modal" role="alertdialog" aria-modal="true" aria-labelledby="delete-enquiry-title"
+            (click)="$event.stopPropagation()">
+            <span class="confirm-icon">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 3 22 20H2L12 3Z" />
+                    <path d="M12 9v5m0 3h.01" />
+                </svg>
+            </span>
+            <span class="eyebrow">CONFIRM ACTION</span>
+            <h2 id="delete-enquiry-title">Delete this enquiry?</h2>
+            <p>The message from <strong>{{ enquiryToDelete()?.full_name }}</strong> will be permanently removed from
+                your enquiries database.</p>
+            <div class="confirm-actions">
+                <button type="button" class="secondary-button" (click)="cancelDelete()" [disabled]="deleting()">Keep
+                    enquiry</button>
+                <button type="button" class="danger-button" (click)="confirmDelete()" [disabled]="deleting()">
+                    {{ deleting() ? 'Deleting...' : 'Delete enquiry' }}
+                </button>
+            </div>
+        </section>
+    </div>
+    }
+</section>
