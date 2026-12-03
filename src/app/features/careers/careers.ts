@@ -50,8 +50,9 @@ export class Careers implements OnInit {
   // Applications with these statuses cannot submit another application.
   private readonly blockingApplicationStatuses = [
     'submitted',
-    'active',
-    'selected'
+    'reviewing',
+    'shortlisted',
+    'hired'
   ];
 
   jobs: JobOpening[] = [];
