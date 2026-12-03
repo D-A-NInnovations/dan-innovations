@@ -152,12 +152,43 @@
 
         </nav>
 
-        <!-- Account actions -->
-        <div class="sidebar-account-actions">
-            <div class="account-actions-divider"></div>
+        <!-- PREMIUM SIDEBAR ACTIONS -->
+        <div class="sidebar-actions">
 
-            <button type="button" class="sidebar-logout-button" (click)="logout()" aria-label="Logout from admin panel">
+            <!-- Public Website Shortcut -->
+            <a routerLink="/" class="sidebar-website-button" (click)="closeSidebar()"
+                aria-label="Visit NAD Innovations public website">
+                <span class="website-button-icon">
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.5" />
+                        <path
+                            d="M3 12H21M12 3C14.3 5.5 15.5 8.7 15.5 12C15.5 15.3 14.3 18.5 12 21M12 3C9.7 5.5 8.5 8.7 8.5 12C8.5 15.3 9.7 18.5 12 21"
+                            stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+                    </svg>
+                </span>
 
+                <span class="website-button-copy">
+                    <strong>Visit Website</strong>
+                    <small>Explore our public website</small>
+                </span>
+
+                <span class="website-button-arrow" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none">
+                        <path d="M7 17L17 7M7 7H17V17" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                    </svg>
+                </span>
+            </a>
+
+            <!-- Account Section -->
+            <div class="sidebar-account-heading">
+                <span>ACCOUNT MANAGEMENT</span>
+                <span class="account-heading-line"></span>
+            </div>
+
+            <!-- Sign Out -->
+            <button type="button" class="sidebar-logout-button" (click)="logout()"
+                aria-label="Sign out from administration panel">
                 <span class="logout-icon">
                     <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
                         <path d="M10 17L15 12L10 7M15 12H3" stroke="currentColor" stroke-width="1.7"
@@ -169,7 +200,7 @@
 
                 <span class="logout-copy">
                     <strong>Sign Out</strong>
-                    <small>End your admin session</small>
+                    <small>End your secure admin session</small>
                 </span>
 
                 <span class="logout-arrow" aria-hidden="true">
@@ -179,6 +210,7 @@
                     </svg>
                 </span>
             </button>
+
         </div>
 
         <!-- Sidebar bottom -->
