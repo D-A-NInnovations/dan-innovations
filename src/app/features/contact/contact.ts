@@ -23,14 +23,15 @@ interface ContactDetails {
   country: string | null;
   postal_code: string | null;
   google_maps_url: string | null;
-  business_hours: Record<string, string>;
-  social_links: Record<string, string>;
+  business_hours: Record<string, string> | string | null;
+  social_links: Record<string, unknown> | string | null;
   is_public: boolean;
 }
 
 interface SocialLink {
   name: string;
   url: string;
+  icon: string;
 }
 
 interface ServiceOption {
@@ -50,6 +51,7 @@ interface ServiceOption {
   styleUrl: './contact.scss'
 })
 export class Contact implements OnInit {
+
   private readonly supabase = inject(SupabaseService);
   private readonly cdr = inject(ChangeDetectorRef);
 
@@ -79,10 +81,12 @@ export class Contact implements OnInit {
   async loadPageData(): Promise<void> {
     this.isLoading = true;
     this.hasError = false;
+
     this.cdr.markForCheck();
 
     try {
       const [contactResult, servicesResult] = await Promise.all([
+
         this.supabase.client
           .from('contact_details')
           .select(`
@@ -110,6 +114,7 @@ export class Contact implements OnInit {
           .select('id, title')
           .eq('is_active', true)
           .order('title', { ascending: true })
+
       ]);
 
       if (contactResult.error) {
@@ -119,40 +124,77 @@ export class Contact implements OnInit {
       this.contact = contactResult.data as ContactDetails | null;
 
       if (this.contact) {
-        this.contact.business_hours =
-          this.contact.business_hours ?? {};
+        this.contact.business_hours = this.parseRecord(
+          this.contact.business_hours
+        ) as Record<string, string>;
 
-        this.contact.social_links =
-          this.contact.social_links ?? {};
+        this.contact.social_links = this.parseRecord(
+          this.contact.social_links
+        );
       }
 
-      // Service loading is independent of contact information.
-      // A services query error should not break the entire contact page.
       if (servicesResult.error) {
         console.error(
           '[Contact] Failed to load services:',
           servicesResult.error
         );
+
         this.services = [];
       } else {
         this.services = (servicesResult.data ?? []) as ServiceOption[];
       }
 
       this.hasError = false;
+
     } catch (error) {
-      console.error('[Contact] Failed to load contact data:', error);
+      console.error(
+        '[Contact] Failed to load contact data:',
+        error
+      );
 
       this.hasError = true;
       this.contact = null;
       this.services = [];
+
     } finally {
       this.isLoading = false;
       this.cdr.detectChanges();
     }
   }
 
+  /**
+   * Converts a JSON string or object into a safe object.
+   */
+  private parseRecord(value: unknown): Record<string, any> {
+    if (!value) {
+      return {};
+    }
+
+    if (typeof value === 'string') {
+      try {
+        const parsed = JSON.parse(value);
+
+        return parsed && typeof parsed === 'object'
+          ? parsed
+          : {};
+
+      } catch {
+        console.warn('[Contact] Invalid JSON value:', value);
+        return {};
+      }
+    }
+
+    if (typeof value === 'object' && !Array.isArray(value)) {
+      return value as Record<string, any>;
+    }
+
+    return {};
+  }
+
   get businessHours(): Record<string, string> {
-    return this.contact?.business_hours ?? {};
+    return this.parseRecord(
+      this.contact?.business_hours
+    ) as Record<string, string>;
   }
 
   get phoneLink(): string {
@@ -161,7 +203,10 @@ export class Contact implements OnInit {
 
   get whatsappLink(): string {
     const number = (this.contact?.whatsapp ?? '').replace(/\D/g, '');
-    return number ? `https://wa.me/${number}` : '';
+
+    return number
+      ? `https://wa.me/${number}`
+      : '';
   }
 
   get contactAddress(): string {
@@ -176,7 +221,10 @@ export class Contact implements OnInit {
       this.contact.postal_code,
       this.contact.country
     ]
-      .filter((part): part is string => Boolean(part?.trim()))
+      .filter(
+        (part): part is string =>
+          Boolean(part?.trim())
+      )
       .join(', ');
   }
 
@@ -188,28 +236,85 @@ export class Contact implements OnInit {
     }
 
     const query = encodeURIComponent(
-      this.contactAddress || 'Kerala, India'
+      this.contactAddress || 'Manjeri, Kerala, India'
     );
 
     return `https://www.google.com/maps/search/?api=1&query=${query}`;
   }
 
+  /**
+   * Supports this Supabase structure:
+   *
+   * {
+   *   "instagram": {
+   *     "url": "https://www.instagram.com/nad_innovations/",
+   *     "icon": "instagram",
+   *     "name": "Instagram"
+   *   }
+   * }
+   */
   get socialLinks(): SocialLink[] {
-    const links = this.contact?.social_links ?? {};
+    const links = this.parseRecord(
+      this.contact?.social_links
+    );
 
     const supportedPlatforms = [
-      'linkedin',
       'instagram',
+      'linkedin',
       'facebook',
       'github'
     ];
 
     return supportedPlatforms
-      .filter(platform => Boolean(links[platform]?.trim()))
-      .map(platform => ({
-        name: this.capitalize(platform),
-        url: links[platform].trim()
-      }));
+      .map(platform => {
+        const item = links[platform];
+
+        if (!item) {
+          return null;
+        }
+
+        // Supports both object values and older plain URL strings.
+        const url =
+          typeof item === 'string'
+            ? item
+            : item.url;
+
+        const name =
+          typeof item === 'object' && item?.name
+            ? String(item.name)
+            : this.capitalize(platform);
+
+        const icon =
+          typeof item === 'object' && item?.icon
+            ? String(item.icon)
+            : platform;
+
+        if (
+          typeof url !== 'string' ||
+          !this.isValidExternalUrl(url)
+        ) {
+          return null;
+        }
+
+        return {
+          name,
+          url: url.trim(),
+          icon
+        };
+      })
+      .filter((item): item is SocialLink => item !== null);
+  }
+
+  private isValidExternalUrl(value: string): boolean {
+    try {
+      const url = new URL(value.trim());
+
+      return url.protocol === 'https:' ||
+        url.protocol === 'http:';
+
+    } catch {
+      return false;
+    }
   }
 
   private capitalize(value: string): string {
@@ -267,14 +372,8 @@ export class Contact implements OnInit {
 
       form.resetForm();
 
-      this.formData = {
-        fullName: '',
-        email: '',
-        phone: '',
-        service: '',
-        subject: '',
-        message: ''
-      };
+      this.resetFormData();
+
     } catch (error) {
       console.error(
         '[Contact] Project enquiry submission failed:',
@@ -282,8 +381,10 @@ export class Contact implements OnInit {
       );
 
       this.submitSuccess = false;
+
       this.submitError =
         'We could not submit your enquiry right now. Please try again. If the problem continues, contact us directly using the details on this page.';
+
     } finally {
       this.isSubmitting = false;
       this.cdr.detectChanges();
@@ -294,6 +395,12 @@ export class Contact implements OnInit {
     this.submitSuccess = false;
     this.submitError = '';
 
+    this.resetFormData();
+
+    this.cdr.markForCheck();
+  }
+
+  private resetFormData(): void {
     this.formData = {
       fullName: '',
       email: '',
@@ -302,7 +409,5 @@ export class Contact implements OnInit {
       subject: '',
       message: ''
     };
-
-    this.cdr.markForCheck();
   }
 }
