@@ -1,81 +1,273 @@
 <footer class="site-footer">
+
+    <div class="footer-glow footer-glow-one" aria-hidden="true"></div>
+    <div class="footer-glow footer-glow-two" aria-hidden="true"></div>
+
+    <!-- MAIN FOOTER -->
     <div class="footer-main">
         <div class="container footer-layout">
 
             <!-- BRAND -->
-            <div class="footer-brand">
-                <a routerLink="/" class="footer-logo" aria-label="NAD Innovations home">
-                    <span class="logo-mark" aria-hidden="true">N</span>
+            <section class="footer-brand">
+
+                <a routerLink="/" class="footer-logo" [attr.aria-label]="displayCompanyName + ' home'">
+
+                    <span class="logo-mark" aria-hidden="true">
+                        <span>N</span>
+                    </span>
+
                     <span class="logo-wordmark">
                         <strong>NAD</strong>
                         <small>INNOVATIONS</small>
                     </span>
+
                 </a>
 
                 <p class="brand-description">
-                    We create thoughtful digital solutions that help businesses move
-                    forward and turn ambitious ideas into meaningful technology.
+                    {{ description }}
                 </p>
+
+
+                <!-- CONTACT & SOCIAL -->
+                <div class="footer-connect">
+
+                    <span class="connect-label">LET'S CONNECT</span>
+
+                    <!-- CONTACT METHODS -->
+                    <div class="connect-group">
+
+                        <span class="connect-group-label">GET IN TOUCH</span>
+
+                        @if (isLoading) {
+                        <p class="connect-empty">Loading contact options...</p>
+                        } @else if (contactMethods.length > 0) {
+
+                        <div class="connect-links">
+
+                            @for (method of contactMethods; track method.icon) {
+
+                            <a class="connect-link" [class.whatsapp-link]="method.icon === 'whatsapp'"
+                                [href]="method.url" [attr.target]="method.icon === 'whatsapp' ? '_blank' : null"
+                                [attr.rel]="method.icon === 'whatsapp' ? 'noopener noreferrer' : null"
+                                [attr.aria-label]="method.label" [title]="method.name">
+
+                                @if (method.icon === 'mail') {
+                                <svg viewBox="0 0 24 24" aria-hidden="true">
+                                    <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+                                    <path d="m3 7 9 6 9-6"></path>
+                                </svg>
+                                }
+
+                                @if (method.icon === 'phone') {
+                                <svg viewBox="0 0 24 24" aria-hidden="true">
+                                    <path
+                                        d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.4 19.4 0 0 1-6-6 19.8 19.8 0 0 1-3.1-8.6A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8 10a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2Z">
+                                    </path>
+                                </svg>
+                                }
+
+                                @if (method.icon === 'whatsapp') {
+                                <svg viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M20.2 11.7a8.2 8.2 0 0 1-12.1 7.2L3 20l1.2-4.9a8.2 8.2 0 1 1 16-3.4Z">
+                                    </path>
+                                    <path
+                                        d="M8.5 8.1c.2-.4.4-.5.7-.5h.5c.2 0 .4.1.5.4l.7 1.7c.1.2.1.4-.1.6l-.5.6c-.2.2-.2.4-.1.6.5 1 1.3 1.8 2.3 2.3.2.1.4.1.6-.1l.7-.8c.2-.2.4-.2.6-.1l1.6.8c.3.1.4.3.4.5 0 .3-.2 1-.7 1.4-.5.4-1.1.6-1.8.5-1.1-.2-2.5-.9-3.8-2.1-1.2-1.1-2-2.5-2.2-3.5-.2-.9.1-1.7.6-2.3Z">
+                                    </path>
+                                </svg>
+                                }
+
+                                <span class="sr-only">{{ method.name }}</span>
+                            </a>
+                            }
+
+                        </div>
+
+                        } @else {
+                        <p class="connect-empty">
+                            Contact details will be available soon.
+                        </p>
+                        }
+
+                    </div>
+
+                    <!-- SOCIAL LINKS -->
+                    <div class="connect-group">
+
+                        <span class="connect-group-label">FOLLOW OUR JOURNEY</span>
+
+                        @if (isLoading) {
+                        <p class="connect-empty">Loading social links...</p>
+                        } @else if (socialLinksList.length > 0) {
+
+                        <div class="connect-links">
+
+                            @for (social of socialLinksList; track social.key) {
+
+                            <a class="connect-link social-link" [class.instagram-link]="social.icon === 'instagram'"
+                                [class.facebook-link]="social.icon === 'facebook'"
+                                [class.linkedin-link]="social.icon === 'linkedin'"
+                                [class.github-link]="social.icon === 'github'" [href]="social.url" target="_blank"
+                                rel="noopener noreferrer"
+                                [attr.aria-label]="'Follow ' + displayCompanyName + ' on ' + social.name"
+                                [title]="social.name">
+
+                                <svg viewBox="0 0 24 24" aria-hidden="true">
+
+                                    @switch (social.icon) {
+
+                                    @case ('instagram') {
+                                    <rect x="3" y="3" width="18" height="18" rx="5"></rect>
+                                    <circle cx="12" cy="12" r="4"></circle>
+                                    <circle class="instagram-dot" cx="17.5" cy="6.5" r="1"></circle>
+                                    }
+
+                                    @case ('facebook') {
+                                    <path d="M14 8h3V4h-3a5 5 0 0 0-5 5v3H6v4h3v5h4v-5h3l1-4h-4V9a1 1 0 0 1 1-1Z">
+                                    </path>
+                                    }
+
+                                    @case ('linkedin') {
+                                    <path
+                                        d="M5 9H2v12h3V9Zm-1.5-6a1.8 1.8 0 1 0 0 3.6 1.8 1.8 0 0 0 0-3.6ZM22 14.5c0-3.2-1.7-5.5-4.5-5.5-1.4 0-2.4.7-3 1.5V9h-3v12h3v-6.5c0-1.7.5-2.8 2-2.8s2 1.1 2 2.8V21h3v-6.5Z">
+                                    </path>
+                                    }
+
+                                    @case ('github') {
+                                    <path
+                                        d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.8c-2.8.6-3.4-1.2-3.4-1.2-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.7.4-1.1.6-1.4-2.2-.2-4.5-1.1-4.5-5a3.9 3.9 0 0 1 1-2.7c-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.7 9.7 0 0 1 5.1 0c2-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7a3.9 3.9 0 0 1 1 2.7c0 3.9-2.3 4.8-4.5 5 .4.3.7.9.7 1.8V21c0 .3.2.6.7.5A10 10 0 0 0 12 2Z">
+                                    </path>
+                                    }
+
+                                    @default {
+                                    <circle cx="12" cy="12" r="9"></circle>
+                                    <path d="M10 8l5 4-5 4"></path>
+                                    }
+                                    }
+
+                                </svg>
+
+                                <span class="sr-only">{{ social.name }}</span>
+                            </a>
+                            }
+
+                        </div>
+
+                        } @else {
+                        <p class="connect-empty">
+                            Follow us on social media — links coming soon.
+                        </p>
+                        }
+
+                    </div>
+
+                </div>
 
                 <div class="brand-signature">
                     <span class="signature-line"></span>
                     <span>Innovation. Excellence. Technology.</span>
                 </div>
-            </div>
+            </section>
 
-            <!-- QUICK LINKS -->
-            <nav class="footer-column" aria-label="Quick links">
-                <h2>Explore</h2>
+            <!-- EXPLORE -->
+            <nav class="footer-column" aria-label="Explore">
+
+                <h2 class="column-title">Explore</h2>
+
                 <a routerLink="/">Home</a>
                 <a routerLink="/services">Services</a>
                 <a routerLink="/technologies">Technologies</a>
                 <a routerLink="/portfolio">Portfolio</a>
                 <a routerLink="/contact">Contact</a>
+
+            </nav>
+
+            <!-- SERVICES -->
+            <nav class="footer-column" aria-label="Our services">
+
+                <h2 class="column-title">What We Do</h2>
+
+                @if (services.length) {
+
+                @for (service of services; track service.id) {
+                <a routerLink="/services">
+                    {{ service.title }}
+                </a>
+                }
+
+                } @else {
+
+                <a routerLink="/services">Explore Our Services</a>
+
+                }
+
             </nav>
 
             <!-- COMPANY -->
-            <nav class="footer-column" aria-label="Company links">
-                <h2>Company</h2>
+            <nav class="footer-column" aria-label="Company">
+
+                <h2 class="column-title">Company</h2>
+
                 <a routerLink="/team">Our Team</a>
                 <a routerLink="/careers">Careers</a>
-                <a routerLink="/contact">Get in Touch</a>
+                <a routerLink="/contact" fragment="contact-details">Get in Touch</a>
+
             </nav>
 
-            <!-- CONTACT CTA -->
-            <div class="footer-cta">
+            <!-- CTA -->
+            <section class="footer-cta">
+
+                <span class="cta-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M7 17 17 7M7 7h10v10"></path>
+                    </svg>
+                </span>
 
                 <span class="footer-eyebrow">HAVE A PROJECT IN MIND?</span>
 
                 <h2>
-                    Let's build something
-                    <span>meaningful.</span>
+                    Let's build
+                    <span>something meaningful.</span>
                 </h2>
 
                 <p>
-                    Have an idea? Let's turn it into reality.
+                    Have an idea? Let's turn it into reality with thoughtful design and technology.
                 </p>
 
                 <a routerLink="/contact" fragment="contact-details" class="footer-cta-link">
 
-                    Start a Project
-                    <span class="cta-arrow" aria-hidden="true">↗</span>
+                    <span>Start a Project</span>
 
+                    <span class="cta-arrow" aria-hidden="true">↗</span>
                 </a>
 
-            </div>
+                <span class="cta-decoration" aria-hidden="true"></span>
+
+            </section>
 
         </div>
     </div>
 
     <!-- BOTTOM BAR -->
     <div class="footer-bottom">
-        <div class="container footer-bottom-inner">
-            <p>© {{ currentYear }} <strong>NAD Innovations.</strong> All rights reserved.</p>
 
-            <a routerLink="/" class="back-to-top" aria-label="Back to home">
-                <span>BACK TO TOP</span>
-                <span class="top-arrow" aria-hidden="true">↑</span>
-            </a>
+        <div class="container footer-bottom-inner">
+
+            <p>
+                © {{ currentYear }}
+                <strong>{{ displayCompanyName }}.</strong>
+                All rights reserved.
+            </p>
+
+            <div class="footer-bottom-right">
+                <span>Crafted with purpose.</span>
+
+                <a routerLink="/" class="back-to-top" aria-label="Back to home">
+                    <span>BACK TO TOP</span>
+                    <span class="top-arrow" aria-hidden="true">↑</span>
+                </a>
+            </div>
+
         </div>
     </div>
+
 </footer>
